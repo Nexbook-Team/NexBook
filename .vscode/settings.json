@@ -1,0 +1,6 @@
+{
+    "liveServer.settings.port": 5503,
+    "css.validate": false,
+    "css.lint.unknownAtRules": "ignore",
+    "css.lint.emptyRules": "ignore"
+}
