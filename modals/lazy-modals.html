@@ -1,0 +1,255 @@
+<!-- Lazy-loaded modal fragments for heavy dialogs -->
+
+<!-- syllabusModal -->
+<div id="syllabusModal" class="modal-overlay" role="dialog" aria-modal="true">
+            <div class="modal-backdrop" data-close-modal></div>
+            <div class="modal-content modal-content--fullscreen flex flex-col">
+                 <div class="flex-shrink-0 flex items-center justify-between p-4 border-b sticky top-0 bg-white/80 backdrop-blur-md z-10">
+                    <h2 class="text-xl font-bold logo-font flex-1">Syllabus Directory</h2>
+                    <button id="closeSyllabusModalBtn" class="flex-shrink-0 bg-gray-100 rounded-full p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-200 transition-all button-animation ml-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    </button>
+                </div>
+                <div id="syllabusContent" class="p-8 overflow-y-auto">
+                    <!-- Syllabus content will be injected here -->
+                </div>
+            </div>
+        </div>
+
+<!-- pyqModal -->
+<div id="pyqModal" class="modal-overlay" role="dialog" aria-modal="true">
+            <div class="modal-backdrop" data-close-modal></div>
+            <div class="modal-content modal-content--fullscreen flex flex-col">
+                 <div class="flex-shrink-0 flex items-center justify-between p-4 border-b sticky top-0 bg-white/80 backdrop-blur-md z-10">
+                    <h2 class="text-xl font-bold logo-font flex-1">PYQ Directory</h2>
+                    <button id="closePyqModalBtn" class="flex-shrink-0 bg-gray-100 rounded-full p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-200 transition-all button-animation ml-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    </button>
+                </div>
+                <div id="pyqContent" class="p-8 overflow-y-auto">
+                    <!-- PYQ content will be injected here -->
+                </div>
+            </div>
+        </div>
+
+<!-- invoiceModal -->
+<div id="invoiceModal" class="modal-overlay" role="dialog" aria-modal="true">
+            <div class="modal-backdrop" data-close-modal></div>
+            <div class="modal-content modal-content--fullscreen max-w-3xl flex flex-col">
+                <!-- Content will be injected by JS -->
+            </div>
+        </div>
+<!-- settingsModal -->
+<div id="settingsModal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+            <div class="modal-backdrop" data-close-modal=""></div>
+            <div class="modal-content max-w-md">
+                <div class="flex-shrink-0 flex items-center justify-between p-4 border-b sticky top-0 bg-white/80 backdrop-blur-md z-10">
+                    <h2 class="text-xl font-bold logo-font flex-1">Settings</h2>
+                    <button id="closeSettingsModalBtn" class="flex-shrink-0 bg-gray-100 rounded-full p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-200 transition-all button-animation ml-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    </button>
+                </div>
+                <div class="p-8 space-y-4">
+                    <div class="flex justify-between items-center p-4 border rounded-lg">
+                        <label for="notifToggle" class="font-semibold text-gray-700">Push Notifications</label>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" value="" id="notifToggle" class="sr-only peer" checked="">
+                            <div class="w-11 h-6 bg-gray-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                        </label>
+                    </div>
+                    <button id="legalAboutBtn" class="w-full text-left p-4 border rounded-lg hover:bg-gray-50 button-animation font-semibold text-gray-700">Legal & About</button>
+                </div>
+            </div>
+        </div>
+
+<!-- joinUsModal -->
+<div id="joinUsModal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+            <div class="modal-backdrop" data-close-modal></div>
+            <div class="modal-content modal-content--fullscreen max-w-4xl flex flex-col">
+                <div class="flex-shrink-0 flex items-center justify-between p-4 border-b sticky top-0 bg-white/80 backdrop-blur-md z-10">
+                    <h2 class="text-xl font-bold logo-font flex-1">Join the Nexbook Revolution</h2>
+                    <button id="closeJoinUsModalBtn" class="flex-shrink-0 bg-gray-100 rounded-full p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-200 transition-all button-animation ml-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    </button>
+                </div>
+                <div id="joinUsContent" class="p-8 overflow-y-auto">
+                    <!-- Content from the old section will be moved here -->
+                    <p class="text-lg text-gray-600 max-w-3xl mx-auto text-center mb-16">Be part of a community that's changing how students learn, share, and grow.</p>
+
+                    <!-- 2. Why Join Us? -->
+                    <div class="mb-16">
+                        <h3 class="text-3xl font-bold text-center mb-10 text-gray-800">Why Join Us?</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                            <div class="text-center p-6 bg-gray-50 rounded-2xl border border-gray-200"><h4 class="font-bold text-lg mb-2 text-blue-600">Make a Difference</h4><p class="text-gray-600 text-sm">Help fellow students access affordable books and quality education.</p></div>
+                            <div class="text-center p-6 bg-gray-50 rounded-2xl border border-gray-200"><h4 class="font-bold text-lg mb-2 text-blue-600">Be an Innovator</h4><p class="text-gray-600 text-sm">Work on real problems, build real solutions.</p></div>
+                            <div class="text-center p-6 bg-gray-50 rounded-2xl border border-gray-200"><h4 class="font-bold text-lg mb-2 text-blue-600">Grow Together</h4><p class="text-gray-600 text-sm">Learn from peers, mentors, and industry leaders.</p></div>
+                            <div class="text-center p-6 bg-gray-50 rounded-2xl border border-gray-200"><h4 class="font-bold text-lg mb-2 text-blue-600">Flexible Commitment</h4><p class="text-gray-600 text-sm">Contribute as per your schedule and skills.</p></div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Open Positions -->
+                    <div class="mb-16">
+                        <h3 class="text-3xl font-bold text-center mb-10 text-gray-800">Open Positions/Roles</h3>
+                        <div class="space-y-4 role-accordion">
+                            <!-- Role 1: Campus Ambassador -->
+                            <details><summary>Campus Ambassador</summary><div class="p-6 border-t"><h4 class="font-bold text-lg">What's This Role About?</h4><p class="text-gray-600 mb-4">Be the face of Nexbook on campus! Spread the word, organize events, and help students discover affordable books.</p><h5 class="font-semibold">What You'll Do:</h5><ul class="list-disc list-inside text-gray-600 mb-4"><li>📢 Promote Nexbook through social media & campus events</li><li>🎉 Organize book exchange drives and workshops</li><li>👥 Build student communities and WhatsApp groups</li><li>📸 Share success stories and user experiences</li><li>🎯 Help students use the app and trade books</li></ul><h5 class="font-semibold">Perfect For You If:</h5><ul class="list-disc list-inside text-gray-600 mb-4"><li>✅ You're a natural leader and people listen to you</li><li>✅ Active on Instagram, WhatsApp, or LinkedIn</li><li>✅ Good at talking to people and making friends</li><li>✅ Want to make education affordable for students</li><li>✅ Can give 5-7 hours/week (mostly online work)</li></ul><h5 class="font-semibold">What You Get:</h5><ul class="list-disc list-inside text-gray-600 mb-4"><li>🎓 Official Certificate for your resume</li><li> Early Access to new features before public launch</li><li>🤝 Networking Opportunities with other campus leaders</li><li>🎁 Exclusive Perks - Free premium features, special badges</li><li>🌟 Early Access to new features</li><li>📱 Direct Contact with Nexbook team</li><li>🎯 Leadership Experience for resume and LinkedIn</li><li>🏆 Monthly Recognition - Top performers get featured!</li></ul><div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg my-4"><p class="font-semibold">🎓 Learn directly from the founder who invested 5 years & Lakh+ in university AI courses (Machine Learning, Deep Learning, LangChain) - get complete knowledge transfer, premium AI tools access & hands-on training on 11+ live production apps and websites, absolutely FREE.</p><p class="mt-2 font-semibold">🚀📚 FREE access to Lakh+ premium courses founder personally resources: AI, Machine Learning, Deep Learning, NLP, LangChain, Prompt Engineering, Video Editing, Graphic Design, Music & Video Production - zero cost for you.</p></div><p class="font-semibold">Time Needed: <span class="font-normal">5-7 hours/week | Flexible schedule | Mostly online</span></p></div></details>
+                            <!-- Role 2: Content Creator -->
+                            <details><summary>Content Creator</summary><div class="p-6 border-t"><h4 class="font-bold text-lg">What's This Role About?</h4><p class="text-gray-600 mb-4">Create cool reels, designs, and posts that make Nexbook go viral! Show your creative side.</p><h5 class="font-semibold">What You'll Do:</h5><ul class="list-disc list-inside text-gray-600 mb-4"><li>🎥 Make Instagram reels, YouTube shorts, and videos</li><li>🎨 Design posters, stories, and carousel posts</li><li>✍️ Write blogs, book reviews, and study tips</li><li>📷 Capture campus events and behind-the-scenes</li><li>😂 Create memes and relatable student content</li></ul><h5 class="font-semibold">Perfect For You If:</h5><ul class="list-disc list-inside text-gray-600 mb-4"><li>✅ You love making videos or designing graphics</li><li>✅ Know how to use CapCut, Canva, Figma, or Photoshop</li><li>✅ Understand what students like and share</li><li>✅ Have your own Instagram/YouTube/portfolio</li><li>✅ Can post consistently (8-12 hours/week)</li></ul><h5 class="font-semibold">What You Get:</h5><ul class="list-disc list-inside text-gray-600 mb-4"><li>🎓 Official Certificate & Letter of Recommendation (LOR)</li><li>👕 Free Nexbook Merchandise (T-shirts, stickers, badges)</li><li>🤝 Networking with campus leaders, tech community & recruiters</li><li>🌟 Early Access to new features & exclusive perks</li><li>🏆 Monthly Recognition & "Performer of the Month" awards</li><li>🎯 Real-world Leadership Experience for your resume</li><li>💼 Build a Strong Portfolio with live work samples</li><li>📱 Direct Contact with the Nexbook founding team</li><li>💡 Innovation Freedom to pitch and build your own ideas</li><li>💰 Performance-based Incentives & stipends (for select roles)</li><li>🚀 We Promote You Too - Grow your personal brand!</li><li>📊 Access to platform analytics & impact metrics</li></ul><div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg my-4"><p class="font-semibold">🎓 Learn directly from the founder who invested 5 years & Lakh+ in university AI courses (Machine Learning, Deep Learning, LangChain) - get complete knowledge transfer, premium AI tools access & hands-on training on 11+live production apps and websites, absolutely FREE.</p><p class="mt-2 font-semibold">🚀📚 FREE access to Lakh+ premium courses founder personally resources: AI, Machine Learning, Deep Learning, NLP, LangChain, Prompt Engineering, Video Editing, Graphic Design, Music & Video Production - zero cost for you.</p></div><p class="font-semibold">Time Needed: <span class="font-normal">8-12 hours/week | Work from anywhere | Flexible deadlines</span></p></div></details>
+                            <!-- Role 3: Tech Contributor -->
+                            <details><summary>Tech Contributor</summary><div class="p-6 border-t"><h4 class="font-bold text-lg">What's This Role About?</h4><p class="text-gray-600 mb-4">Help build and improve Nexbook's website and app! Perfect for coding enthusiasts.</p><h5 class="font-semibold">What You'll Do:</h5><ul class="list-disc list-inside text-gray-600 mb-4"><li>🐛 Fix bugs and technical issues</li><li>🔧 Build new features (search, notifications, etc.)</li><li>🎨 Improve UI/UX and animations</li><li>⚡ Make the site faster and smoother</li><li>📚 Write code documentation and guides</li></ul><h5 class="font-semibold">Perfect For You If:</h5><ul class="list-disc list-inside text-gray-600 mb-4"><li>✅ Know HTML, CSS, JavaScript basics</li><li>✅ Have used React or Firebase (or want to learn)</li><li>✅ Have a GitHub account</li><li>✅ Love solving coding problems</li><li>✅ Can work 5-10 hours/week independently</li></ul><h5 class="font-semibold">What You Get:</h5><ul class="list-disc list-inside text-gray-600 mb-4"><li>🎓 Official Certificate & Letter of Recommendation (LOR)</li><li>👕 Free Nexbook Merchandise (T-shirts, stickers, badges)</li><li>🤝 Networking with campus leaders, tech community & recruiters</li><li>🌟 Early Access to new features & exclusive perks</li><li>🏆 Monthly Recognition & "Performer of the Month" awards</li><li>🎯 Real-world Leadership Experience for your resume</li><li>💼 Build a Strong Portfolio with live work samples</li><li>📱 Direct Contact with the Nexbook founding team</li><li>💡 Innovation Freedom to pitch and build your own ideas</li><li>💰 Performance-based Incentives & stipends (for select roles)</li><li>🚀 We Promote You Too - Grow your personal brand!</li><li>📊 Access to platform analytics & impact metrics</li></ul><div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg my-4"><p class="font-semibold">🎓 Learn directly from the founder who invested 5 years & Lakh+ in university AI courses (Machine Learning, Deep Learning, LangChain) - get complete knowledge transfer, premium AI tools access & hands-on training on 11+live production apps and websites, absolutely FREE.</p><p class="mt-2 font-semibold">🚀📚 FREE access to Lakh+ premium courses founder personally resources: AI, Machine Learning, Deep Learning, NLP, LangChain, Prompt Engineering, Video Editing, Graphic Design, Music & Video Production - zero cost for you.</p></div><p class="font-semibold">Time Needed: <span class="font-normal">5-10 hours/week | Flexible | Work on your schedule</span></p></div></details>
+                            <!-- Role 4: Community Moderator -->
+                            <details><summary>Community Moderator</summary><div class="p-6 border-t"><h4 class="font-bold text-lg">What's This Role About?</h4><p class="text-gray-600 mb-4">Keep Nexbook safe and fair! Review listings, solve problems, and help users.</p><h5 class="font-semibold">What You'll Do:</h5><ul class="list-disc list-inside text-gray-600 mb-4"><li>✅ Review and approve book listings</li><li>⚖️ Solve disputes between buyers and sellers</li><li>🚫 Remove spam and fake listings</li><li>💬 Answer student queries and help them</li><li>📊 Report issues to the admin team</li></ul><h5 class="font-semibold">Perfect For You If:</h5><ul class="list-disc list-inside text-gray-600 mb-4"><li>✅ You're mature, responsible, and fair</li><li>✅ Good at solving arguments peacefully</li><li>✅ Patient and understanding</li><li>✅ Can spare 1-2 hours daily (flexible timing)</li><li>✅ Quick to respond and reliable</li></ul><h5 class="font-semibold">What You Get:</h5><ul class="list-disc list-inside text-gray-600 mb-4"><li>🎓 Official Certificate & Letter of Recommendation (LOR)</li><li>👕 Free Nexbook Merchandise (T-shirts, stickers, badges)</li><li>🤝 Networking with campus leaders, tech community & recruiters</li><li>🌟 Early Access to new features & exclusive perks</li><li>🏆 Monthly Recognition & "Performer of the Month" awards</li><li>🎯 Real-world Leadership Experience for your resume</li><li>💼 Build a Strong Portfolio with live work samples</li><li>📱 Direct Contact with the Nexbook founding team</li><li>💡 Innovation Freedom to pitch and build your own ideas</li><li>💰 Performance-based Incentives & stipends (for select roles)</li><li>🚀 We Promote You Too - Grow your personal brand!</li><li>📊 Access to platform analytics & impact metrics</li></ul><div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg my-4"><p class="font-semibold">🎓 Learn directly from the founder who invested 5 years & Lakh+ in university AI courses (Machine Learning, Deep Learning, LangChain) - get complete knowledge transfer, premium AI tools access & hands-on training on 11+live production apps and websites, absolutely FREE.</p><p class="mt-2 font-semibold">🚀📚 FREE access to Lakh+ premium courses founder personally resources: AI, Machine Learning, Deep Learning, NLP, LangChain, Prompt Engineering, Video Editing, Graphic Design, Music & Video Production - zero cost for you.</p></div><p class="font-semibold">Time Needed: <span class="font-normal">7-10 hours/week | 1-2 hours daily | Flexible timings</span></p></div></details>
+                            <!-- Role 5: Design Volunteer -->
+                            <details><summary>Design Volunteer</summary><div class="p-6 border-t"><h4 class="font-bold text-lg">What's This Role About?</h4><p class="text-gray-600 mb-4">Design beautiful graphics, logos, and UI elements for Nexbook! Make it look stunning.</p><h5 class="font-semibold">What You'll Do:</h5><ul class="list-disc list-inside text-gray-600 mb-4"><li>🎨 Design Instagram posts, banners, and ads</li><li>🖼️ Create icons, buttons, and UI elements</li><li>🎁 Design T-shirts, stickers, and merchandise</li><li>📊 Make infographics and data visualizations</li><li>🎬 Create animations and motion graphics (bonus!)</li></ul><h5 class="font-semibold">Perfect For You If:</h5><ul class="list-disc list-inside text-gray-600 mb-4"><li>✅ Portfolio Required (Behance, Dribbble, Instagram)</li><li>✅ Know Figma, Photoshop, Illustrator, or Canva</li><li>✅ Love modern, clean, Apple-style designs</li><li>✅ Pay attention to small details</li><li>✅ Can work 6-10 hours/week on projects</li></ul><h5 class="font-semibold">What You Get:</h5><ul class="list-disc list-inside text-gray-600 mb-4"><li>🎓 Official Certificate & Letter of Recommendation (LOR)</li><li>👕 Free Nexbook Merchandise (T-shirts, stickers, badges)</li><li>🤝 Networking with campus leaders, tech community & recruiters</li><li>🌟 Early Access to new features & exclusive perks</li><li>🏆 Monthly Recognition & "Performer of the Month" awards</li><li>🎯 Real-world Leadership Experience for your resume</li><li>💼 Build a Strong Portfolio with live work samples</li><li>📱 Direct Contact with the Nexbook founding team</li><li>💡 Innovation Freedom to pitch and build your own ideas</li><li>💰 Performance-based Incentives & stipends (for select roles)</li><li>🚀 We Promote You Too - Grow your personal brand!</li><li>📊 Access to platform analytics & impact metrics</li></ul><div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg my-4"><p class="font-semibold">🎓 Learn directly from the founder who invested 5 years & Lakh+ in university AI courses (Machine Learning, Deep Learning, LangChain) - get complete knowledge transfer, premium AI tools access & hands-on training on 11+live production apps and websites, absolutely FREE.</p><p class="mt-2 font-semibold">🚀📚 FREE access to Lakh+ premium courses founder personally resources: AI, Machine Learning, Deep Learning, NLP, LangChain, Prompt Engineering, Video Editing, Graphic Design, Music & Video Production - zero cost for you.</p></div><p class="font-semibold">Time Needed: <span class="font-normal">6-10 hours/week | Project-based | Remote work</span></p></div></details>
+                            <!-- Role 6: Campus Operations Associate -->
+                            <details><summary>Campus Operations Associate</summary><div class="p-6 border-t"><h4 class="font-bold text-lg">What's This Role About?</h4><p class="text-gray-600 mb-4">Deliver books across campus! Earn money while helping students get their books on time.</p><h5 class="font-semibold">What You'll Do:</h5><ul class="list-disc list-inside text-gray-600 mb-4"><li>📦 Pick up books from sellers on campus</li><li>🚴 Deliver books to buyers safely</li><li>📱 Coordinate timing with both parties</li><li>✅ Check book condition before pickup</li><li>💬 Handle queries professionally</li></ul><h5 class="font-semibold">Perfect For You If:</h5><ul class="list-disc list-inside text-gray-600 mb-4"><li>✅ Know the campus well</li><li>✅ Punctual and reliable</li><li>✅ Have a college ID</li><li>✅ Available 1-2 hours daily (flexible)</li><li>✅ Good communication skills</li><li>✅ Honest and trustworthy</li></ul><h5 class="font-semibold">What You Get:</h5><ul class="list-disc list-inside text-gray-600 mb-4"><li>🎓 Official Certificate & Letter of Recommendation (LOR)</li><li>👕 Free Nexbook Merchandise (T-shirts, stickers, badges)</li><li>🤝 Networking with campus leaders, tech community & recruiters</li><li>🌟 Early Access to new features & exclusive perks</li><li>🏆 Monthly Recognition & "Performer of the Month" awards</li><li>🎯 Real-world Leadership Experience for your resume</li><li>💼 Build a Strong Portfolio with live work samples</li><li>📱 Direct Contact with the Nexbook founding team</li><li>💡 Innovation Freedom to pitch and build your own ideas</li><li>💰 Performance-based Incentives & stipends (for select roles)</li><li>🚀 We Promote You Too - Grow your personal brand!</li><li>📊 Access to platform analytics & impact metrics</li></ul><div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg my-4"><p class="font-semibold">🎓 Learn directly from the founder who invested 5 years & Lakh+ in university AI courses (Machine Learning, Deep Learning, LangChain) - get complete knowledge transfer, premium AI tools access & hands-on training on 11+live production apps and websites, absolutely FREE.</p><p class="mt-2 font-semibold">🚀📚 FREE access to Lakh+ premium courses founder personally resources: AI, Machine Learning, Deep Learning, NLP, LangChain, Prompt Engineering, Video Editing, Graphic Design, Music & Video Production - zero cost for you.</p></div><h5 class="font-semibold">How It Works:</h5><ul class="list-disc list-inside text-gray-600 mb-4"><li>📲 Get notification for delivery</li><li>✅ Accept if you're free</li><li>📦 Pick up book from seller</li><li>🚴 Deliver to buyer</li><li>✔️ Mark complete in app</li><li>💰 Get paid instantly!</li></ul><p class="font-semibold">Time Needed: <span class="font-normal">1-2 hours/day | Morning (9 AM - 2 PM) | Choose your slots</span></p></div></details>
+                        </div>
+                    </div>
+
+                    <!-- 4 & 5. Application Form with Story Section -->
+                    <div id="joinUsFormWrapper" class="bg-gray-50 rounded-3xl p-6 md:p-10 border border-gray-200">
+                        <form id="joinUsForm" class="space-y-8">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div><label for="join_fullName" class="font-semibold text-gray-700">Full Name</label><input id="join_fullName" name="fullName" required="" class="w-full mt-1 p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"></div>
+                                <div><label for="join_email" class="font-semibold text-gray-700">Email Address</label><input id="join_email" name="email" type="email" required="" class="w-full mt-1 p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"></div>
+                                <div><label for="join_phone" class="font-semibold text-gray-700">Phone Number</label><input id="join_phone" name="phone" required="" class="w-full mt-1 p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"></div>
+                                <div><label for="join_roll_number" class="font-semibold text-gray-700">Roll Number / Registration Number</label><input id="join_roll_number" name="rollNumber" required="" class="w-full mt-1 p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"></div>
+                                <div><label for="join_course" class="font-semibold text-gray-700">Course & Year</label><input id="join_course" name="courseAndYear" required="" placeholder="e.g., B.Sc. 2nd Year" class="w-full mt-1 p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"></div>
+                                <div><label for="join_role" class="font-semibold text-gray-700">Role You're Interested In</label><select id="join_role" name="role" required="" class="w-full mt-1 p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"><option value="">Select a Role</option><option>Campus Ambassador</option><option>Content Creator</option><option>Tech Contributor</option><option>Community Moderator</option><option>Design Volunteer</option><option>Event Coordinator</option></select></div>
+                            </div>
+                            <div><label for="join_why_role" class="font-semibold text-gray-700">Why do you want to join this role? (100-200 words)</label><textarea id="join_why_role" name="whyJoinRole" rows="4" required="" class="w-full mt-1 p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea></div>
+                            <div><label for="join_achievement" class="font-semibold text-gray-700">Tell us about your most impressive achievement or something extraordinary you've done that makes you proud. This could be academic, creative, technical, social, or personal. (150-300 words)</label><textarea id="join_achievement" name="achievement" rows="5" required="" class="w-full mt-1 p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea></div>
+                            <div><label for="join_experience" class="font-semibold text-gray-700">Relevant experience/skills</label><textarea id="join_experience" name="experience" rows="3" class="w-full mt-1 p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea></div>
+                            <div><label for="join_portfolio" class="font-semibold text-gray-700">Portfolio/Social Media links (if applicable)</label><input id="join_portfolio" name="portfolio" type="url" class="w-full mt-1 p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"></div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div><label for="join_availability" class="font-semibold text-gray-700">Availability (hours per week)</label><input id="join_availability" name="availability" type="number" required="" class="w-full mt-1 p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"></div>
+                                <div><label for="join_start_date" class="font-semibold text-gray-700">Expected start date</label><input id="join_start_date" name="startDate" type="date" required="" class="w-full mt-1 p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"></div>
+                            </div>
+                            <div><label for="join_prior_experience" class="font-semibold text-gray-700">Any prior volunteer/work experience</label><textarea id="join_prior_experience" name="priorExperience" rows="3" class="w-full mt-1 p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea></div>
+                            <div><label for="join_how_hear" class="font-semibold text-gray-700">How did you hear about Nexbook?</label><input id="join_how_hear" name="howHear" class="w-full mt-1 p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"></div>
+                            <div class="pt-4 border-t border-gray-200">
+                                <label class="flex items-center gap-3 cursor-pointer">
+                                    <input type="checkbox" name="agreeTerms" required="" class="h-5 w-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                                    <span class="text-gray-700">I agree to the terms & conditions.</span>
+                                </label>
+                            </div>
+                            <div class="text-center pt-6"><h3 class="text-2xl font-bold text-gray-800 mb-4">Ready to Make an Impact?</h3><button type="submit" class="w-full md:w-auto h-12 px-10 text-lg bg-blue-600 text-white rounded-lg font-semibold button-animation">Submit Application</button><p class="text-sm text-gray-500 mt-4">Questions? Reach out to us at <a href="mailto:contact@nexbook.tech" class="font-semibold text-blue-600 hover:underline">contact@nexbook.tech</a></p></div>
+                        </form>
+                    </div>
+
+                    <!-- 8. FAQ Section -->
+                    <div class="mt-16">
+                        <h3 class="text-3xl font-bold text-center mb-10 text-gray-800">Frequently Asked Questions</h3>
+                        <div id="faq-wrapper" class="expandable-content-wrapper max-w-3xl mx-auto" data-expanded="false">
+                            <div class="space-y-4">
+                                <details class="p-4 border rounded-lg bg-gray-50"><summary class="font-semibold cursor-pointer">I'm a first-year student. Can I still apply?</summary><p class="mt-2 text-gray-600">Absolutely! We welcome students from all years—first year to final year. Fresh perspectives and new energy are always valued.</p></details>
+                                <details class="p-4 border rounded-lg bg-gray-50"><summary class="font-semibold cursor-pointer">Is this a paid opportunity?</summary><p class="mt-2 text-gray-600">No, this is a volunteer program. Roles provide certificates, learning opportunities, and exclusive perks. Check individual role descriptions for specific benefits.</p></details>
+                                <details class="p-4 border rounded-lg bg-gray-50"><summary class="font-semibold cursor-pointer">Can I work remotely?</summary><p class="mt-2 text-gray-600">Yes! Most roles (Ambassador, Content Creator, Tech Contributor, Moderator, Designer) are completely remote. Only Campus Operations Associate requires on-campus presence for deliveries.</p></details>
+                                <details class="p-4 border rounded-lg bg-gray-50"><summary class="font-semibold cursor-pointer">Will I get a certificate?</summary><p class="mt-2 text-gray-600">Yes! All team members receive official certificates upon successful completion of their tenure. These certificates mention your role, duration, and contributions—perfect for resumes and LinkedIn.</p></details>
+                                <details class="p-4 border rounded-lg bg-gray-50"><summary class="font-semibold cursor-pointer">What is the selection process?</summary><div class="mt-2 text-gray-600"><p>Simple 4-step process:</p><ol class="list-decimal list-inside mt-2 space-y-1"><li>Submit your application online</li><li>Our team reviews it (1-2 days)</li><li>Shortlisted candidates get an interview call</li><li>Selected candidates receive onboarding details</li></ol></div></details>
+                                <details class="p-4 border rounded-lg bg-gray-50"><summary class="font-semibold cursor-pointer">How long does the selection process take?</summary><p class="mt-2 text-gray-600">Typically 1-2 days from application submission to final decision. We'll keep you updated via email/WhatsApp throughout the process.</p></details>
+                                <details class="p-4 border rounded-lg bg-gray-50"><summary class="font-semibold cursor-pointer">What if I can't meet the time commitment due to exams?</summary><p class="mt-2 text-gray-600">We completely understand! Academics come first. Just inform us in advance, and we can adjust your workload or put your role on pause during exam periods.</p></details>
+                                <details class="p-4 border rounded-lg bg-gray-50"><summary class="font-semibold cursor-pointer">What are these Lakh+ premium courses?</summary><p class="mt-2 text-gray-600">Our founder personally invested over ₹2 lakhs in premium courses from platforms like Coursera, Udemy, and specialized AI/ML programs. As a team member, you get FREE access to all these courses—including Machine Learning, Deep Learning, LangChain, NLP, Prompt Engineering, Video Editing, Graphic Design, and Music Production.</p></details>
+                                <details class="p-4 border rounded-lg bg-gray-50"><summary class="font-semibold cursor-pointer">What does "hands-on training on 11+live apps" mean?</summary><p class="mt-2 text-gray-600">You'll get direct training on 11+real production-level applications and websites that our founder has built/worked on. This includes AI tools, automation systems, web apps, and more—giving you practical, industry-level experience.</p></details>
+                            </div>
+                        </div>
+                        <div class="text-center mt-8">
+                            <button class="view-toggle-btn" data-toggle="expand" data-controls="faq-wrapper" data-view-more-text="View More FAQs" data-view-less-text="Show Less">View More FAQs</button>
+                        </div>
+                    </div>
+
+                    <!-- NEW: Founder Message Card -->
+                    <div class="mt-16 text-center">
+                        <div id="founderMessageCard" class="max-w-2xl mx-auto bg-blue-50 border border-blue-200 rounded-2xl p-8 shadow-sm cursor-pointer transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+                            <h4 class="text-2xl font-bold">💬 From Founder</h4>
+                            <p class="text-lg text-gray-700 mt-4 italic">"I'm giving away 5 years of AI expertise and Lakhs+ worth of Premium courses — FREE."</p>
+                            <span class="mt-6 font-semibold text-blue-600 hover:underline button-animation inline-block">Join NEXBOOK →</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+<!-- profile-modal-NEXBOOK -->
+<div id="profile-modal-NEXBOOK" class="modal-container-nexbook" onclick="hideProfileModalNEXBOOK(event)">
+        <div class="modal-backdrop-nexbook"></div>
+        <div class="modal-content-nexbook" onclick="event.stopPropagation()">
+            
+            <!-- Modal Header -->
+            <div class="flex items-center gap-4 p-6 md:p-8 border-b border-gray-200 relative">
+                <div class="relative flex-shrink-0">
+                    <img id="modal-avatar-NEXBOOK" src="https://placehold.co/80x80/4f46e5/ffffff?text=YOU" alt="Donor Avatar" class="w-16 h-16 md:w-20 md:h-20 rounded-full object-cover">
+                    <div id="modal-avatar-loader-NEXBOOK" class="loader-nexbook loader-hidden-nexbook"></div>
+                </div>
+                <div>
+                    <h2 id="modal-name-NEXBOOK" class="text-2xl md:text-3xl font-bold text-black">Donor Name</h2>
+                    <p id="modal-badge-NEXBOOK" class="text-lg md:text-xl font-medium text-gray-900">Badge</p>
+                    <!-- Avatar Upload (Sirf "YOU" ke liye) -->
+                    <div id="avatar-upload-section-NEXBOOK" class="hidden mt-2">
+                        <label for="avatar-upload-input-NEXBOOK" class="text-sm font-medium text-indigo-600 hover:text-indigo-800 cursor-pointer">
+                            Change Photo
+                        </label>
+                        <input type="file" id="avatar-upload-input-NEXBOOK" class="hidden" accept="image/png, image/jpeg" onchange="uploadImageNEXBOOK(event)">
+                        <p id="avatar-upload-status-NEXBOOK" class="text-sm text-gray-500 h-4 mt-1"></p>
+                    </div>
+                </div>
+                <!-- Close Button -->
+                <button onclick="hideProfileModalNEXBOOK()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 bg-gray-200/50 hover:bg-gray-300/60 transition-all rounded-full p-1.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5">
+                        <path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z" />
+                    </svg>                  
+                </button>
+            </div>
+            
+            <!-- Modal Body -->
+            <div class="p-6 md:p-8 space-y-6 max-h-[70vh] overflow-y-auto">
+
+                <!-- Next Badge Goal Card -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5">
+                    <h3 class="text-lg font-semibold text-gray-700 mb-3">Next Goal</h3>
+                    <div class="flex justify-between text-sm font-medium text-gray-600 mb-1">
+                        <span id="modal-goal-text-NEXBOOK">Next: Crown Prince (10 books)</span>
+                        <span id="modal-goal-progress-text-NEXBOOK">5 / 10</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-3">
+                        <div id="modal-progress-bar-NEXBOOK" class="bg-blue-600 h-3 rounded-full transition-all duration-500" style="width: 50%"></div>
+                    </div>
+                    <p id="modal-goal-remaining-NEXBOOK" class="text-sm text-gray-500 mt-2">Need more books!</p>
+                </div>
+
+                <!-- Donation History Card -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5">
+                    <h3 class="text-lg font-semibold text-gray-700 mb-3">Donation History</h3>
+                    <div class="mb-4 h-40">
+                        <canvas id="modal-donation-chart-NEXBOOK"></canvas>
+                    </div>
+                    <h4 class="text-sm font-semibold text-gray-600 mb-2">This Month's Donations</h4>
+                    <ul id="modal-history-list-NEXBOOK" class="space-y-2 max-h-40 overflow-y-auto pr-2">
+                        <!-- JS dynamically fills this -->
+                    </ul>
+                </div>
+
+                <!-- Profile Bio Card -->
+                <div id="modal-bio-section-NEXBOOK" class="bg-white rounded-lg shadow-sm border border-gray-200 p-5">
+                    <h3 class="text-lg font-semibold text-gray-700 mb-3">Profile Bio</h3>
+                    <!-- Locked State -->
+                    <div id="modal-bio-locked-NEXBOOK" class="text-center py-4 hidden">
+                        <div class="flex justify-center mb-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-8 h-8 text-gray-400">
+                                <path fill-rule="evenodd" d="M10 1a4.5 4.5 0 0 0-4.5 4.5V9H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-.5V5.5A4.5 4.5 0 0 0 10 1Zm3 8V5.5a3 3 0 1 0-6 0V9h6Z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                        <p class="font-medium text-gray-700">Bio Locked</p>
+                        <p class="text-sm text-gray-500">Reach the Top 5 to set your profile bio.</p>
+                    </div>
+                    <!-- Unlocked State -->
+                    <div id="modal-bio-unlocked-NEXBOOK" class="hidden">
+                        <div id="modal-bio-text-NEXBOOK" class="text-gray-800 p-4 bg-gray-100 rounded-lg min-h-[50px] text-base">
+                            <!-- JS will fill this -->
+                        </div>
+                    </div>
+                </div>
+            </div> <!-- End Modal Body -->
+        </div>
+    </div>

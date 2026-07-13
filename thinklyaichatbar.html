@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- Using viewport-fit=cover and dynamic viewport heights for perfect mobile rendering -->
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Thinkly AI Premium Chat</title>
+    <style>
+        :root {
+            --bg-pure-black: #000000;
+            --solid-light: #f4f4f5;
+            --solid-white: #ffffff;
+            --text-main: #111827;
+            --text-muted: #8e8e93;
+            --icon-color: #86868b;
+
+            /* Menu Variables */
+            --menu-bg: #ffffff;
+            --menu-text: #1d1d1f;
+            --menu-icon: #86868b;
+            --menu-icon-active: #000000;
+            --menu-shadow: 0 12px 48px rgba(0, 0, 0, 0.3);
+
+            /* Apple Springs & Easings */
+            --spring-gentle: 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+            --spring-bouncy: 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            --ease-out: 0.3s cubic-bezier(0.21, 0.85, 0.32, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            /* Removes default mobile tap highlight */
+        }
+
+        body {
+            background-color: var(--bg-pure-black);
+            height: 100dvh;
+            /* Dynamic viewport for mobile keyboards */
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .chat-wrapper {
+            width: 100%;
+            max-width: 768px;
+            padding: 16px 20px 32px 20px;
+            /* Extra bottom padding for modern phones */
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* Feature Chips Area */
+        .chip-track {
+            display: flex;
+            gap: 8px;
+            min-height: 36px;
+            align-items: flex-end;
+            z-index: 5;
+            pointer-events: none;
+            /* Let clicks pass through empty space */
+        }
+
+        .premium-chip {
+            pointer-events: auto;
+            background: var(--solid-white);
+            border: 1px solid #e5e7eb;
+            border-radius: 99px;
+            padding: 8px 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-main);
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            /* Spring entrance */
+            animation: chipEnter var(--spring-bouncy) forwards;
+            transform-origin: bottom left;
+        }
+
+        @keyframes chipEnter {
+            0% {
+                opacity: 0;
+                transform: translateY(15px) scale(0.9);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .premium-chip svg {
+            width: 16px;
+            height: 16px;
+            color: var(--icon-color);
+        }
+
+        .chip-close {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #f3f4f6;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-left: 2px;
+            color: var(--text-main);
+        }
+
+        /* Hover only for mouse */
+        @media (hover: hover) {
+            .chip-close:hover {
+                background: #e5e7eb;
+            }
+        }
+
+        .chip-close:active {
+            background: #d1d5db;
+            transform: scale(0.95);
+        }
+
+        .chip-close svg {
+            width: 12px;
+            height: 12px;
+            stroke-width: 2.5;
+            stroke: currentColor;
+        }
+
+        /* The Main Input Bar */
+        .input-bar {
+            display: flex;
+            align-items: center;
+            background-color: var(--solid-light);
+            border-radius: 32px;
+            padding: 8px;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            transition: transform var(--ease-out);
+        }
+
+        .plus-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background-color: #ffffff;
+            border: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #374151;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            transition: transform var(--spring-bouncy), background-color 0.2s;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        /* Mobile Hover Fix: Only apply hover effects if device has a mouse */
+        @media (hover: hover) {
+            .plus-btn:hover {
+                background-color: #f5f5f7;
+            }
+        }
+
+        /* Active state for touch devices */
+        .plus-btn:active {
+            transform: scale(0.92);
+            background-color: #e5e7eb;
+        }
+
+        .plus-btn.active {
+            transform: rotate(45deg);
+            background-color: #e5e7eb;
+            color: #000;
+        }
+
+        .input-core {
+            flex: 1;
+            position: relative;
+            min-height: 42px;
+            height: auto;
+            display: flex;
+            align-items: flex-end;
+            margin: 0 16px;
+            overflow: visible;
+        }
+
+        .chat-input {
+            width: 100%;
+            min-height: 22px;
+            max-height: 120px;
+            background: transparent;
+            border: none;
+            outline: none;
+            padding: 10px 0;
+            font-size: 16px;
+            line-height: 22px;
+            color: var(--text-main);
+            transition: opacity 0.3s ease;
+            resize: none;
+            overflow-x: hidden;
+            overflow-y: auto;
+            appearance: none;
+            -webkit-appearance: none;
+            scrollbar-width: none;
+        }
+
+        .chat-input::-webkit-scrollbar {
+            display: none;
+        }
+
+        .chat-input::placeholder {
+            color: var(--text-muted);
+            opacity: 1;
+        }
+
+        .dictation-waves {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 4px;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(8px);
+            transition: all var(--spring-gentle);
+        }
+
+        .dictation-waves .wave {
+            width: 4px;
+            border-radius: 2px;
+            background: linear-gradient(180deg, #0a84ff 0%, #5e5ce6 100%);
+            animation: waveform 1.2s ease-in-out infinite;
+        }
+
+        .dictation-waves .wave:nth-child(1) {
+            height: 16px;
+            animation-delay: 0.0s;
+        }
+
+        .dictation-waves .wave:nth-child(2) {
+            height: 26px;
+            animation-delay: 0.1s;
+        }
+
+        .dictation-waves .wave:nth-child(3) {
+            height: 36px;
+            animation-delay: 0.2s;
+        }
+
+        .dictation-waves .wave:nth-child(4) {
+            height: 20px;
+            animation-delay: 0.3s;
+        }
+
+        .dictation-waves .wave:nth-child(5) {
+            height: 30px;
+            animation-delay: 0.4s;
+        }
+
+        .dictation-waves .wave:nth-child(6) {
+            height: 18px;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes waveform {
+
+            0%,
+            100% {
+                transform: scaleY(0.4);
+                opacity: 0.7;
+            }
+
+            50% {
+                transform: scaleY(1);
+                opacity: 1;
+            }
+        }
+
+        /* Listening State Classes */
+        .input-core.listening .chat-input {
+            opacity: 0;
+            transform: translateY(-10px);
+            pointer-events: none;
+        }
+
+        .input-core.listening .dictation-waves {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .mic-btn {
+            background: transparent;
+            border: none;
+            color: var(--icon-color);
+            cursor: pointer;
+            margin-right: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: color 0.2s, transform 0.2s;
+            flex-shrink: 0;
+        }
+
+        @media (hover: hover) {
+            .mic-btn:hover {
+                color: #1d1d1f;
+            }
+        }
+
+        .mic-btn:active {
+            transform: scale(0.9);
+        }
+
+        .mic-btn.listening {
+            color: #ff3b30;
+            animation: pulse-glow 2s infinite ease-in-out;
+        }
+
+        @keyframes pulse-glow {
+            0% {
+                transform: scale(1);
+                filter: drop-shadow(0 0 0 rgba(255, 59, 48, 0));
+            }
+
+            50% {
+                transform: scale(1.1);
+                filter: drop-shadow(0 0 8px rgba(255, 59, 48, 0.6));
+            }
+
+            100% {
+                transform: scale(1);
+                filter: drop-shadow(0 0 0 rgba(255, 59, 48, 0));
+            }
+        }
+
+        /* The Custom Send Button Wrapper */
+        .send-btn-wrap {
+            width: 42px;
+            height: 42px;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .OEueve {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all var(--spring-bouncy);
+
+            /* Match Image Gradient Background */
+            background: radial-gradient(circle at center, #c3ebff 0%, #90d8ff 100%);
+
+            /* State 1: Dimmed when empty */
+            opacity: 0.5;
+            transform: scale(0.95);
+            box-shadow: none;
+        }
+
+        /* Inner Dark Pill Face */
+        .emo-send-container {
+            width: 24px;
+            height: 14px;
+            background-color: #111827;
+            /* Dark black pill */
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+
+        .emo-send-face {
+            width: 14px;
+            height: 10px;
+        }
+
+        /* State 2: Active when typing */
+        .send-btn-wrap.active .OEueve {
+            opacity: 1;
+            transform: scale(1);
+            box-shadow: 0 4px 16px rgba(144, 216, 255, 0.5);
+        }
+
+        .send-btn-wrap.active .emo-send-container {
+            transform: scale(1.08);
+            /* slight pulse to the face */
+        }
+
+        @media (hover: hover) {
+            .send-btn-wrap:hover .OEueve {
+                transform: scale(1.05);
+            }
+        }
+
+        .send-btn-wrap:active .OEueve {
+            transform: scale(0.92);
+        }
+
+        .premium-menu {
+            position: absolute;
+            bottom: 95px;
+            /* Above the bar */
+            left: 20px;
+            background-color: #ffffff;
+            border-radius: 24px;
+            padding: 8px;
+            width: 280px;
+            box-shadow: var(--menu-shadow);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px) scale(0.9);
+            transform-origin: bottom left;
+            transition: all var(--spring-bouncy);
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            isolation: isolate;
+            overflow: hidden;
+            border: 1px solid rgba(229, 231, 235, 0.98);
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+        }
+
+        .premium-menu.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .menu-action {
+            background: #ffffff;
+            border: none;
+            width: 100%;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border-radius: 16px;
+            color: var(--menu-text);
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+        }
+
+        .menu-action svg {
+            color: var(--menu-icon);
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            transition: color 0.2s;
+        }
+
+        /* Mobile Hover Fix for Menu */
+        @media (hover: hover) {
+            .menu-action:hover {
+                background-color: rgba(0, 0, 0, 0.04);
+            }
+
+            .menu-action:hover svg {
+                color: var(--menu-icon-active);
+            }
+        }
+
+        .menu-action:active {
+            background-color: #eaf0f7;
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="chat-wrapper">
+
+        <!-- Premium Action Menu -->
+        <div class="premium-menu" id="premiumMenu">
+            <button class="menu-action"
+                onclick="selectFeature('Generate Image', '<svg viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><rect x=\'3\' y=\'3\' width=\'18\' height=\'18\' rx=\'2\' ry=\'2\'></rect><circle cx=\'8.5\' cy=\'8.5\' r=\'1.5\'></circle><polyline points=\'21 15 16 10 5 21\'></polyline></svg>')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+                Generate Image
+            </button>
+            <button class="menu-action"
+                onclick="selectFeature('Upload File', '<svg viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><path d=\'M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z\'></path><polyline points=\'13 2 13 9 20 9\'></polyline></svg>')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
+                    <polyline points="13 2 13 9 20 9"></polyline>
+                </svg>
+                Upload File
+            </button>
+            <button class="menu-action"
+                onclick="selectFeature('Upload Image', '<svg viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><rect x=\'3\' y=\'3\' width=\'18\' height=\'18\' rx=\'2\' ry=\'2\'></rect><circle cx=\'8.5\' cy=\'8.5\' r=\'1.5\'></circle><polyline points=\'21 15 16 10 5 21\'></polyline></svg>')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+                Upload Image
+            </button>
+            <button class="menu-action"
+                onclick="selectFeature('Analyze Image', '<svg viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><circle cx=\'11\' cy=\'11\' r=\'8\'></circle><line x1=\'21\' y1=\'21\' x2=\'16.65\' y2=\'16.65\'></line><line x1=\'11\' y1=\'8\' x2=\'11\' y2=\'14\'></line><line x1=\'8\' y1=\'11\' x2=\'14\' y2=\'11\'></line></svg>')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    <line x1="11" y1="8" x2="11" y2="14"></line>
+                    <line x1="8" y1="11" x2="14" y2="11"></line>
+                </svg>
+                Analyze Image
+            </button>
+            <button class="menu-action"
+                onclick="selectFeature('Predict Questions', '<svg viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><path d=\'M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.538.538a4 4 0 00-1.528 2.834H9.536a4 4 0 00-1.528-2.834l-.538-.538z\'></path></svg>')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path
+                        d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.538.538a4 4 0 00-1.528 2.834H9.536a4 4 0 00-1.528-2.834l-.538-.538z">
+                    </path>
+                </svg>
+                Predict Questions
+            </button>
+        </div>
+
+        <!-- Dynamic Chip Container -->
+        <div class="chip-track" id="chipTrack">
+            <!-- Chips injected here via JS -->
+        </div>
+
+        <div class="thinkly-autofill-decoy" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none;left:-9999px;">
+            <input id="e7j2m1" type="text" tabindex="-1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="text" data-lpignore="true" data-form-type="other" name="thinkly_input_unique" value="">
+            <input type="password" tabindex="-1" autocomplete="new-password" data-lpignore="true" data-form-type="other" name="thinkly_password_decoy" value="">
+        </div>
+
+        <!-- Main Input Bar -->
+        <div class="input-bar">
+
+            <!-- Plus Button -->
+            <button class="plus-btn" id="plusBtn" aria-label="Open Menu">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+            </button>
+
+            <!-- Text & Waveform Core -->
+            <div class="input-core" id="inputCore">
+                <!-- Text Input -->
+                <textarea id="chatInput" class="chat-input"
+                    placeholder="Ask Thinkly anything about your studies…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="text" data-lpignore="true" data-form-type="other" data-1p-ignore="true" data-bwignore="true" data-gramm="false" data-ms-editor="false" aria-autocomplete="none" enterkeyhint="send" name="chat_input_inline_field" data-thinkly-autofill-id="e7j2m1" rows="1"></textarea>
+
+                <!-- Dictation UI -->
+                <div class="dictation-waves">
+                    <div class="wave"></div>
+                    <div class="wave"></div>
+                    <div class="wave"></div>
+                    <div class="wave"></div>
+                    <div class="wave"></div>
+                    <div class="wave"></div>
+                </div>
+            </div>
+
+            <!-- Mic Button -->
+            <button class="mic-btn" id="micBtn" aria-label="Dictate">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                    <line x1="12" y1="19" x2="12" y2="22"></line>
+                </svg>
+            </button>
+
+            <!-- Send Button Area -->
+            <div class="send-btn-wrap" id="sendBtnWrap">
+                <button id="expandedSendButton" class="OEueve" aria-label="Send" onclick="handleSend()">
+                    <div class="emo-send-container">
+                        <div class="emo-send-face">
+                            <svg viewBox="0 0 100 50" preserveAspectRatio="xMidYMid meet"
+                                style="width:100%;height:100%;">
+                                <g id="expandedSendLeftEye" class="emo-send-eye-group">
+                                    <path d="M20 22 C30 32, 37 32, 47 22" fill="transparent" stroke="#bffcff"
+                                        stroke-width="6" stroke-linecap="round" opacity="0.98"></path>
+                                </g>
+                                <g id="expandedSendRightEye" class="emo-send-eye-group">
+                                    <path d="M53 22 C63 32, 70 32, 80 22" fill="transparent" stroke="#bffcff"
+                                        stroke-width="6" stroke-linecap="round" opacity="0.98"></path>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const plusBtn = document.getElementById('plusBtn');
+        const premiumMenu = document.getElementById('premiumMenu');
+        const chipTrack = document.getElementById('chipTrack');
+        const inputField = document.getElementById('chatInput');
+        const sendBtnWrap = document.getElementById('sendBtnWrap');
+
+        let activeFeature = null;
+
+        // --- Menu Logic ---
+        plusBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            plusBtn.classList.toggle('active');
+            premiumMenu.classList.toggle('visible');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!premiumMenu.contains(e.target) && !plusBtn.contains(e.target)) {
+                plusBtn.classList.remove('active');
+                premiumMenu.classList.remove('visible');
+            }
+        });
+
+        // --- Chip Creation Logic ---
+        function selectFeature(name, svgPath) {
+            plusBtn.classList.remove('active');
+            premiumMenu.classList.remove('visible');
+
+            activeFeature = name;
+
+            chipTrack.innerHTML = `
+                <div class="premium-chip">
+                    ${svgPath}
+                    ${name}
+                    <div class="chip-close" onclick="removeFeature(event)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </div>
+                </div>
+            `;
+
+            // Pause normal typing, set context placeholder
+            inputField.placeholder = `Add details for ${name}...`;
+            inputField.focus();
+
+            // Check send button state
+            updateSendButton();
+        }
+
+        function removeFeature(e) {
+            if (e) e.stopPropagation();
+            activeFeature = null;
+            chipTrack.innerHTML = '';
+
+            // Restart typing effect
+            inputField.value = '';
+            isDeleting = false;
+            charIndex = 0;
+            promptIndex = 0;
+            setTimeout(typeEffect, 100);
+            updateSendButton();
+        }
+
+        // --- Send Button State ---
+        function updateSendButton() {
+            if (inputField.value.trim().length > 0 || activeFeature) {
+                sendBtnWrap.classList.add('active');
+            } else {
+                sendBtnWrap.classList.remove('active');
+            }
+        }
+
+        inputField.addEventListener('input', () => {
+            updateSendButton();
+            if (inputField.value.trim() === '' && !activeFeature) {
+                if (charIndex === 0 && !isDeleting) setTimeout(typeEffect, 100);
+            }
+        });
+
+        function handleSend() {
+            if (inputField.value.trim() !== '' || activeFeature) {
+                console.log("Sending:", { text: inputField.value, feature: activeFeature });
+                inputField.value = '';
+                removeFeature();
+                updateSendButton();
+            }
+        }
+
+        inputField.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleSend();
+        });
+
+        // --- Apple Dictation Logic ---
+        const micBtn = document.getElementById('micBtn');
+        const inputCore = document.getElementById('inputCore');
+        let isListening = false;
+
+        micBtn.addEventListener('click', () => {
+            isListening = !isListening;
+            if (isListening) {
+                micBtn.classList.add('listening');
+                inputCore.classList.add('listening');
+            } else {
+                micBtn.classList.remove('listening');
+                inputCore.classList.remove('listening');
+                inputField.focus();
+            }
+        });
+
+        // --- EdTech Typing Placeholder (3 Second Cycle) ---
+        const prompts = [
+            "Ask Thinkly anything about your studies…",
+            "Analyze my handwritten notes…",
+            "What do you want to learn today…",
+            "Upload your notes. I’ll explain anything…",
+            "26,000+ students already using Thinkly AI…",
+            "Solve this calculus equation…",
+            "Drop a PYQ. Let me predict your exam…",
+            "Ask questions from your notes or uploaded images…"
+        ];
+
+        let promptIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        let typeSpeed = 50;
+
+        function typeEffect() {
+            // Stop if user typed something or selected a feature
+            if (activeFeature || inputField.value !== '') return;
+
+            const currentText = prompts[promptIndex];
+
+            if (isDeleting) {
+                inputField.setAttribute('placeholder', currentText.substring(0, charIndex - 1));
+                charIndex--;
+                typeSpeed = 20; // Fast delete
+            } else {
+                inputField.setAttribute('placeholder', currentText.substring(0, charIndex + 1));
+                charIndex++;
+                typeSpeed = 50; // Smooth type
+            }
+
+            if (!isDeleting && charIndex === currentText.length) {
+                // Wait exactly 3 seconds before deleting
+                typeSpeed = 3000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                promptIndex = (promptIndex + 1) % prompts.length;
+                typeSpeed = 300; // Small pause before next word
+            }
+
+            if (inputField.value === '' && !activeFeature) {
+                setTimeout(typeEffect, typeSpeed);
+            }
+        }
+
+        // Start typing after initial load
+        setTimeout(typeEffect, 800);
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <title>AI Exam Pattern Analyzer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-base: #F5F5F7;
+      --bg-surface: #FFFFFF;
+      --text-primary: #1D1D1F;
+      --text-secondary: #86868B;
+      --text-tertiary: #A1A1A6;
+      --accent-blue: #0A84FF;
+      --accent-blue-bg: #E8F2FF;
+      --success-green: #34C759;
+      --border-color: rgba(60, 60, 67, 0.08);
+      
+      --shadow-soft: 0 4px 24px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+      --shadow-fab: 0 8px 32px rgba(0, 0, 0, 0.12), 0 2px 4px rgba(0, 0, 0, 0.04);
+      --shadow-sheet: 0 -10px 40px rgba(0, 0, 0, 0.1);
+      
+      --spring: cubic-bezier(0.32, 0.72, 0, 1);
+      
+      /* Sparkle Colors */
+      --sparkle-color: #1D1D1F; 
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      overflow: hidden;
+      overscroll-behavior: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 { font-weight: 700; letter-spacing: -0.04em; }
+    p { font-weight: 500; letter-spacing: -0.02em; }
+    
+    button {
+      border: none;
+      background: none;
+      cursor: pointer;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .active-scale { transition: transform 0.2s var(--spring); }
+    .active-scale:active { transform: scale(0.96); }
+
+    .hidden-input { display: none; }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.3);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s var(--spring);
+      z-index: 40;
+    }
+    .overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .bottom-sheet {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: var(--bg-base);
+      border-radius: 32px 32px 0 0;
+      transform: translateY(100%);
+      transition: transform 0.5s var(--spring), height 0.5s var(--spring), border-radius 0.5s var(--spring);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sheet);
+      max-height: 90vh;
+    }
+
+    @media (min-width: 640px) {
+      .bottom-sheet {
+        width: 100%;
+        max-width: 600px;
+        left: 50%;
+        bottom: 0;
+        margin-left: -300px;
+        border-radius: 32px 32px 0 0;
+      }
+    }
+
+    .bottom-sheet.active { transform: translateY(0); }
+    
+    .bottom-sheet.processing-mode {
+      height: 100vh;
+      max-height: 100vh;
+      border-radius: 0;
+      bottom: 0;
+      transform: translateY(0);
+    }
+    @media (min-width: 640px) {
+      .bottom-sheet.processing-mode {
+        max-width: 100%;
+        left: 0;
+        margin-left: 0;
+      }
+    }
+
+    #sheetContentWrapper {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      position: relative;
+    }
+
+    .sheet-handle-area {
+      width: 100%;
+      height: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: grab;
+      touch-action: none;
+    }
+    .sheet-handle-area:active { cursor: grabbing; }
+    .sheet-handle { width: 48px; height: 5px; background: #D2D2D7; border-radius: 5px; }
+
+    .sheet-content {
+      padding: 0 24px 140px; /* Space badha di hai taaki PYQ button ke peeche na chhupe */
+      overflow-y: auto;
+      transition: opacity 0.3s ease;
+      flex: 1;
+    }
+
+    .sheet-header { margin-bottom: 24px; }
+    .sheet-title { font-size: 28px; margin-bottom: 4px; }
+    .sheet-subtitle { font-size: 15px; color: var(--text-secondary); }
+
+    .upload-row {
+      background: var(--bg-surface);
+      border-radius: 20px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-soft);
+      gap: 16px;
+      min-height: 64px;
+    }
+    
+    .upload-info { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+    .upload-title { font-size: 16px; font-weight: 600; margin-bottom: 2px; }
+    .upload-desc { font-size: 13px; color: var(--text-secondary); }
+    
+    /* Premium File Chips */
+    .file-chips-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .file-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      background: #F5F5F7;
+      border: 1px solid rgba(0,0,0,0.04);
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #1D1D1F;
+      max-width: 100%;
+    }
+    .file-chip svg { color: var(--text-secondary); }
+    .file-chip-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100px;
+    }
+
+    .btn-action {
+      width: 84px;
+      height: 32px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      background: var(--accent-blue-bg);
+      color: var(--accent-blue);
+      flex-shrink: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .sticky-bottom {
+      padding: 32px 24px 32px;
+      background: linear-gradient(to top, var(--bg-base) 75%, transparent);
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      pointer-events: none; /* Pointer pass-through taaki scroll aasan ho */
+    }
+
+    .sticky-bottom .btn-primary {
+      pointer-events: auto; /* Button par click maintain rakhne ke liye */
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 16px;
+      background: #1D1D1F;
+      color: white;
+      border-radius: 16px;
+      font-size: 17px;
+      font-weight: 600;
+      box-shadow: var(--shadow-fab);
+    }
+
+    .processing-container {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s var(--spring);
+    }
+    .processing-container.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Premium Refined Orb */
+    .orb-wrapper {
+      position: relative;
+      width: 280px;
+      height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 80px;
+      transform: scale(1.2);
+    }
+
+    .orb-core {
+      position: absolute;
+      width: 50%;
+      height: 50%;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 0 50px rgba(255,255,255,0.8);
+      z-index: 10;
+    }
+
+    .orb-layer {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(40px);
+      mix-blend-mode: normal;
+      animation: orb-spin linear infinite, orb-pulse ease-in-out infinite alternate;
+    }
+
+    .orb-layer:nth-child(1) {
+      width: 100%; height: 100%;
+      background: conic-gradient(from 0deg, #E8E8ED, #FFFFFF, #E8E8ED);
+      animation-duration: 8s, 4s;
+      opacity: 0.9;
+    }
+    .orb-layer:nth-child(2) {
+      width: 90%; height: 90%;
+      background: conic-gradient(from 180deg, #0A84FF, #A1A1A6, #0A84FF);
+      animation-duration: 12s, 5s;
+      animation-direction: reverse, normal;
+      opacity: 0.4;
+    }
+    .orb-layer:nth-child(3) {
+      width: 85%; height: 85%;
+      background: radial-gradient(circle, #5E5E62, transparent 70%);
+      animation-duration: 10s, 3s;
+      opacity: 0.3;
+    }
+
+    @keyframes orb-spin { 100% { transform: rotate(360deg); } }
+    @keyframes orb-pulse {
+      0% { transform: scale(0.95) rotate(0deg); }
+      100% { transform: scale(1.05) rotate(10deg); }
+    }
+
+    .processing-text-wrapper {
+      height: 60px;
+      position: relative;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+    
+    .processing-step {
+      position: absolute;
+      font-size: 24px;
+      font-weight: 600;
+      text-align: center;
+      color: #1D1D1F;
+      opacity: 0;
+      transform: translateY(20px) scale(0.95);
+      filter: blur(4px);
+      transition: all 0.7s var(--spring);
+    }
+    .processing-step.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+    .processing-step.past {
+      opacity: 0;
+      transform: translateY(-20px) scale(0.95);
+      filter: blur(4px);
+    }
+
+    .results-screen {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-base);
+      z-index: 100;
+      transform: translateY(100%);
+      transition: transform 0.6s var(--spring);
+      overflow-y: auto;
+      padding-bottom: 100px;
+    }
+    .results-screen.active { transform: translateY(0); }
+
+    .results-header {
+      position: sticky;
+      top: 0;
+      background: rgba(245, 245, 247, 0.7);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      padding: 48px 24px 16px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      z-index: 10;
+    }
+
+    .results-content { padding: 32px 24px; max-width: 800px; margin: 0 auto; }
+    
+    .section-title {
+      font-size: 20px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .badge-count {
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .result-card {
+      background: var(--bg-surface);
+      border-radius: 24px;
+      padding: 24px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(255,255,255,0.4);
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    
+    @keyframes slideUpCard {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-header { display: flex; justify-content: space-between; margin-bottom: 16px; }
+    .card-title { font-size: 18px; max-width: 75%; line-height: 1.3; }
+    .card-score { font-size: 28px; font-weight: 700; line-height: 1; }
+    
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--bg-base);
+      border-radius: 6px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 6px;
+      width: 0;
+      transition: width 1s cubic-bezier(0.1, 0, 0.2, 1);
+    }
+
+    .tags-container { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tag {
+      padding: 4px 10px;
+      background: var(--bg-base);
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #3A3A3C;
+    }
+
+    .reason-box {
+      background: rgba(245, 245, 247, 0.6);
+      border: 1px solid #E9E9EA;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* States & Spinners */
+    .loader {
+      width: 20px;
+      height: 20px;
+      border: 2.5px solid rgba(10, 132, 255, 0.2);
+      border-top-color: var(--accent-blue);
+      border-radius: 50%;
+      animation: spin 0.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      display: none;
+    }
+    .success-icon { display: none; }
+    
+    .uploading .btn-action { display: none; }
+    .uploading .loader { display: block; }
+    .done .loader, .done .btn-action { display: none; }
+    .done .success-icon { display: block; animation: scaleIn 0.4s var(--spring); }
+
+    .action-wrapper { display: none; align-items: center; gap: 8px; }
+    .done .action-wrapper { display: flex; }
+
+    .upload-more-btn {
+      display: none; /* Controlled via JS */
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--accent-blue-bg);
+      color: var(--accent-blue);
+      margin-left: 12px;
+      animation: scaleIn 0.4s var(--spring);
+    }
+    .upload-more-btn svg { width: 18px; height: 18px; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes scaleIn { from { transform: scale(0); } to { transform: scale(1); } }
+    @keyframes pulseSuccess { 
+      0% { box-shadow: 0 0 0 0 rgba(52, 199, 89, 0.4); } 
+      70% { box-shadow: 0 0 0 10px rgba(52, 199, 89, 0); } 
+      100% { box-shadow: 0 0 0 0 transparent; } 
+    }
+    .animate-pulse { animation: pulseSuccess 1s ease-out; border-radius: 50%; }
+
+    /* Theme colors for zones */
+    .zone-critical .badge-count { background: #FCE8E6; color: #D93025; }
+    .zone-critical .card-score { color: #D93025; }
+    .zone-critical .progress-fill { background: #D93025; }
+    
+    .zone-high .badge-count { background: #FEF7E0; color: #E37400; }
+    .zone-high .card-score { color: #E37400; }
+    .zone-high .progress-fill { background: #E37400; }
+
+    .zone-optional .badge-count { background: #E9E9EA; color: #86868B; }
+    .zone-optional .card-score { color: #86868B; }
+    .zone-optional .progress-fill { background: #86868B; }
+
+    .close-btn {
+      width: 32px; height: 32px;
+      background: #E9E9EA;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-secondary);
+    }
+
+    /* PREMIUM SPARKLE LOADER ANIMATIONS */
+    .premium-sparkle-loader {
+      width: 55px;
+      height: 55px;
+      position: absolute;
+      z-index: 20;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: loaderEntrance 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+      opacity: 0;
+    }
+
+    .premium-sparkle-loader svg {
+      width: 100%;
+      height: 100%;
+      fill: var(--sparkle-color);
+      overflow: visible;
+    }
+
+    .star-primary {
+      transform-origin: 50% 50%;
+      animation: 
+        premiumSpin 20s cubic-bezier(0.3, 0, 0.7, 1) infinite,
+        premiumBreathe 4s ease-in-out infinite alternate;
+    }
+
+    .star-secondary-left {
+      transform-origin: 15% 20%;
+      animation: 
+        floatLeft 5s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate,
+        twinkleLeft 3s ease-in-out infinite alternate;
+    }
+
+    .star-secondary-right {
+      transform-origin: 85% 25%;
+      animation: 
+        floatRight 6s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate-reverse,
+        twinkleRight 4s ease-in-out infinite alternate;
+      animation-delay: -1.5s; 
+    }
+
+    @keyframes loaderEntrance {
+      0% { opacity: 0; transform: translateY(10px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes premiumSpin {
+      0% { transform: rotate(0deg); }
+      50% { transform: rotate(180deg); } 
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes premiumBreathe {
+      0% { transform: scale(0.92); opacity: 0.85; }
+      100% { transform: scale(1.03); opacity: 1; }
+    }
+    @keyframes floatLeft {
+      0% { transform: translate(0, 0) rotate(-5deg); }
+      50% { transform: translate(2px, -3px) rotate(0deg); }
+      100% { transform: translate(-1px, 2px) rotate(5deg); }
+    }
+    @keyframes twinkleLeft {
+      0% { opacity: 0.3; transform: scale(0.7); }
+      100% { opacity: 0.9; transform: scale(1.1); }
+    }
+    @keyframes floatRight {
+      0% { transform: translate(0, 0) rotate(5deg); }
+      50% { transform: translate(-2px, -2px) rotate(0deg); }
+      100% { transform: translate(1px, 3px) rotate(-5deg); }
+    }
+    @keyframes twinkleRight {
+      0% { opacity: 0.4; transform: scale(0.8); }
+      100% { opacity: 1; transform: scale(1.15); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="overlay" id="overlay"></div>
+
+  <div class="bottom-sheet" id="bottomSheet">
+    
+    <div id="sheetContentWrapper">
+      <div class="sheet-handle-area" id="dragHandle">
+        <div class="sheet-handle"></div>
+      </div>
+
+      <div class="sheet-content">
+        <div class="sheet-header">
+          <!-- Text updated for a more premium, investor-ready tone -->
+          <h2 class="sheet-title">Provide Academic Context</h2>
+          <p class="sheet-subtitle">Upload required documents to generate a predictive blueprint.</p>
+        </div>
+
+        <!-- Assignments Row -->
+        <div class="upload-row" id="row-assignments">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <rect width="40" height="40" rx="10" fill="url(#grad-blue)" />
+            <path d="M14 12C14 10.8954 14.8954 10 16 10H20.5858C21.1162 10 21.6249 10.2107 22 10.5858L27.4142 16C27.7893 16.3751 28 16.8838 28 17.4142V28C28 29.1046 27.1046 30 26 30H14C12.8954 30 12 29.1046 12 28V14C12 12.8954 12.8954 12 14 12Z" fill="white" />
+            <path d="M21 10V15C21 15.5523 21.4477 16 22 16H28" stroke="url(#grad-blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="15" y="20" width="10" height="2" rx="1" fill="#0A84FF" fill-opacity="0.2"/>
+            <rect x="15" y="24" width="7" height="2" rx="1" fill="#0A84FF" fill-opacity="0.2"/>
+            <defs>
+              <linearGradient id="grad-blue" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#47A1FF" />
+                <stop offset="1" stop-color="#0A84FF" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="upload-info">
+            <div class="upload-title">Assignments</div>
+            <div class="upload-desc" id="desc-assignments">Max 1 file (.pdf)</div>
+          </div>
+          <!-- Hidden Native File Input -->
+          <input type="file" id="input-assignments" class="hidden-input" accept=".pdf" />
+          <button class="btn-action active-scale" onclick="document.getElementById('input-assignments').click()">Upload</button>
+          <div class="loader"></div>
+          <svg class="success-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="12" fill="#34C759" />
+            <path d="M7 12.5L10.5 16L17 8" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <!-- Internals Row -->
+        <div class="upload-row" id="row-internals">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <rect width="40" height="40" rx="10" fill="url(#grad-orange)" />
+            <path d="M20 10L12 22H19L18 30L28 18H21L22 10Z" fill="white" />
+            <defs>
+              <linearGradient id="grad-orange" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FF9F0A" />
+                <stop offset="1" stop-color="#FF7A00" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="upload-info">
+            <div class="upload-title">Mid-Sem Exams</div>
+            <div class="upload-desc" id="desc-internals">Max 3 papers (.pdf)</div>
+          </div>
+          <input type="file" id="input-internals" class="hidden-input" accept=".pdf" multiple />
+          <button class="btn-action active-scale" onclick="document.getElementById('input-internals').click()">Upload</button>
+          <div class="loader"></div>
+          <div class="action-wrapper">
+            <svg class="success-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="12" fill="#34C759" />
+              <path d="M7 12.5L10.5 16L17 8" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <button class="upload-more-btn active-scale" onclick="document.getElementById('input-internals').click()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Syllabus Row -->
+        <div class="upload-row" id="row-syllabus">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <rect width="40" height="40" rx="10" fill="url(#grad-green)" />
+            <path d="M12 14C12 10.8954 14.8954 10 18 10H22C25.1046 10 28 10.8954 28 14V26C28 29.1046 25.1046 30 22 30H18C14.8954 30 12 29.1046 12 26V14Z" fill="white" />
+            <path d="M16 14V26M24 14V26" stroke="url(#grad-green)" stroke-width="2" stroke-opacity="0.5"/>
+            <circle cx="20" cy="20" r="3" fill="#34C759"/>
+            <defs>
+              <linearGradient id="grad-green" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#30D158" />
+                <stop offset="1" stop-color="#28CD41" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="upload-info">
+            <div class="upload-title">Course Syllabus</div>
+            <div class="upload-desc" id="desc-syllabus">Upload document</div>
+          </div>
+          <input type="file" id="input-syllabus" class="hidden-input" accept=".pdf" />
+          <button class="btn-action active-scale" onclick="document.getElementById('input-syllabus').click()">Upload</button>
+          <div class="loader"></div>
+          <svg class="success-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="12" fill="#34C759" />
+            <path d="M7 12.5L10.5 16L17 8" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <!-- PYQ Row -->
+        <div class="upload-row" id="row-pyq">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <rect width="40" height="40" rx="10" fill="url(#grad-graphite)" />
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M20 12C15.5817 12 12 13.7909 12 16C12 18.2091 15.5817 20 20 20C24.4183 20 28 18.2091 28 16C28 13.7909 24.4183 12 20 12ZM20 23.5C24.4183 23.5 28 21.7091 28 19.5V20.5C28 22.7091 24.4183 24.5 20 24.5C15.5817 24.5 12 22.7091 12 20.5V19.5C12 21.7091 15.5817 23.5 20 23.5ZM28 24.5V25.5C28 27.7091 24.4183 29.5 20 29.5C15.5817 29.5 12 27.7091 12 25.5V24.5C12 26.7091 15.5817 28.5 20 28.5C24.4183 28.5 28 26.7091 28 24.5Z" fill="white" />
+            <defs>
+              <linearGradient id="grad-graphite" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#5C5C60" />
+                <stop offset="1" stop-color="#3A3A3C" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="upload-info">
+            <div class="upload-title">PYQ Database</div>
+            <div class="upload-desc" id="desc-pyq">Max 7 PDFs allowed</div>
+          </div>
+          <input type="file" id="input-pyq" class="hidden-input" accept=".pdf" multiple />
+          <button class="btn-action active-scale" onclick="document.getElementById('input-pyq').click()">Upload</button>
+          <div class="loader"></div>
+          <div class="action-wrapper">
+            <svg class="success-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="12" fill="#34C759" />
+              <path d="M7 12.5L10.5 16L17 8" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <button class="upload-more-btn active-scale" onclick="document.getElementById('input-pyq').click()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sticky-bottom">
+        <button class="btn-primary active-scale" onclick="startProcessing()">Generate Blueprint</button>
+      </div>
+    </div>
+
+    <div class="processing-container" id="processingContainer">
+      <div class="orb-wrapper">
+        <div class="orb-layer"></div>
+        <div class="orb-layer"></div>
+        <div class="orb-layer"></div>
+        <div class="orb-core"></div>
+        <div class="premium-sparkle-loader">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <path class="star-primary" 
+                  d="M50 8 C53 38, 62 47, 92 50 C62 53, 53 62, 50 92 C47 62, 38 53, 8 50 C38 47, 47 38, 50 8 Z" />
+            <path class="star-secondary-left" 
+                  d="M15 10 C16 20, 19 23, 29 23 C19 24, 16 26, 15 36 C13 26, 10 24, 0 23 C10 23, 13 20, 15 10 Z" />
+            <path class="star-secondary-right" 
+                  d="M85 15 C86 21, 87 23, 94 24 C87 24, 86 26, 85 33 C83 26, 81 24, 75 24 C81 23, 83 21, 85 15 Z" />
+          </svg>
+        </div>
+      </div>
+      <div class="processing-text-wrapper" id="processingText">
+        <!-- Text steps injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <div class="results-screen" id="resultsScreen">
+    <div class="results-header">
+      <div>
+        <h1 style="font-size: 32px; line-height: 1;">Exam Blueprint</h1>
+        <p style="font-size: 14px; color: var(--text-secondary); margin-top: 8px;">Generated securely by NexBooK Engine</p>
+      </div>
+      <button class="close-btn active-scale" onclick="closeResults()">
+        <svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M1 1L11 11M1 11L11 1" />
+        </svg>
+      </button>
+    </div>
+    <div class="results-content" id="resultsContent">
+      <!-- Cards injected by JS -->
+    </div>
+  </div>
+
+  <script>
+    // Elements
+    const overlay = document.getElementById('overlay');
+    const sheet = document.getElementById('bottomSheet');
+    const wrapper = document.getElementById('sheetContentWrapper');
+    const procContainer = document.getElementById('processingContainer');
+    const procText = document.getElementById('processingText');
+    const resultsScreen = document.getElementById('resultsScreen');
+    const resultsContent = document.getElementById('resultsContent');
+    const dragHandle = document.getElementById('dragHandle');
+
+    // Auto-open sheet on load
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        openSheet();
+      }, 150);
+    });
+
+    // Data
+    const STEPS = [
+      "Initializing neural engine...",
+      "Scanning previous years of Papers...",
+      "Cross-matching professor tendencies...",
+      "Analyzing syllabus weightage...",
+      "Computing probability matrix...",
+      "Finalizing blueprint..."
+    ];
+
+    const RESULTS = [
+      {
+        topic: "Advanced Data Structures & Graph Traversal",
+        score: 94,
+        zone: "critical",
+        reason: "Appeared in 8 of the last 10 PYQs with dominant weightage in recent Mid-Sems.",
+        signals: ["PYQ Dominant", "Mid-Sem Match", "Syllabus Core"]
+      },
+      {
+        topic: "Dynamic Programming (Knapsack & LCS)",
+        score: 91,
+        zone: "critical",
+        reason: "Highest internal exam trend score. Historical guarantee of 15+ marks.",
+        signals: ["Professor Trend", "PYQ Match"]
+      },
+      {
+        topic: "Operating System Deadlocks & Mutex",
+        score: 78,
+        zone: "high",
+        reason: "Consistent secondary topic. Frequently paired with process synchronization.",
+        signals: ["Assignment Heavy", "Syllabus Core"]
+      },
+      {
+        topic: "Database Normalization (BCNF)",
+        score: 65,
+        zone: "high",
+        reason: "Moderate appearance rate, heavily emphasized in recent assignments.",
+        signals: ["Assignment Match"]
+      },
+      {
+        topic: "Turing Machine Variations",
+        score: 42,
+        zone: "optional",
+        reason: "Low historical frequency. Only briefly mentioned in syllabus module 5.",
+        signals: ["Syllabus Only"]
+      }
+    ];
+
+    // Global state to track uploaded files progressively
+    const uploadedState = {
+      assignments: [],
+      internals: [],
+      syllabus: [],
+      pyq: []
+    };
+
+    // Setup File Inputs for Premium UI
+    function setupFileInput(inputId, rowId, maxFiles) {
+      const input = document.getElementById(inputId);
+      input.addEventListener('change', (e) => {
+        if(e.target.files.length > 0) {
+          handleFileUpload(rowId, e.target.files, maxFiles);
+          // Clear input so same file can be selected again if needed
+          input.value = '';
+        }
+      });
+    }
+
+    setupFileInput('input-assignments', 'assignments', 1);
+    setupFileInput('input-internals', 'internals', 3);
+    setupFileInput('input-syllabus', 'syllabus', 1);
+    setupFileInput('input-pyq', 'pyq', 7);
+
+    // File Upload Handler with Progressive Appending
+    function handleFileUpload(rowId, fileList, maxFiles) {
+      const row = document.getElementById(`row-${rowId}`);
+      const desc = document.getElementById(`desc-${rowId}`);
+      const uploadMoreBtn = row.querySelector('.upload-more-btn');
+      
+      // Calculate how many more files we can accept
+      let currentFiles = uploadedState[rowId];
+      let slotsAvailable = maxFiles - currentFiles.length;
+      
+      if (slotsAvailable <= 0) return; // Limit already reached
+      
+      // Slice the incoming files array to fit within remaining limits
+      let newFiles = Array.from(fileList).slice(0, slotsAvailable);
+      
+      // Hide done state and show loading
+      row.classList.remove('done');
+      row.classList.add('uploading');
+      if (uploadMoreBtn) uploadMoreBtn.style.display = 'none';
+      
+      // Simulate premium network processing delay
+      setTimeout(() => {
+        row.classList.remove('uploading');
+        row.classList.add('done');
+        
+        // Update State
+        uploadedState[rowId] = [...currentFiles, ...newFiles];
+        
+        // Render Premium Chips from State
+        desc.innerHTML = '<div class="file-chips-container"></div>';
+        const container = desc.querySelector('.file-chips-container');
+        
+        uploadedState[rowId].forEach(f => {
+          const chip = document.createElement('div');
+          chip.className = 'file-chip';
+          chip.innerHTML = `
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            <span class="file-chip-text">${f.name}</span>
+          `;
+          container.appendChild(chip);
+        });
+        
+        // Add success pulse animation to green tick
+        const icon = row.querySelector('.success-icon');
+        icon.classList.remove('animate-pulse');
+        void icon.offsetWidth; // Trigger reflow to restart animation
+        icon.classList.add('animate-pulse');
+
+        // Check if we should show the "Upload More" button (+)
+        if (uploadMoreBtn) {
+           uploadMoreBtn.style.display = uploadedState[rowId].length < maxFiles ? 'flex' : 'none';
+        }
+
+      }, 1200 + Math.random() * 500); 
+    }
+
+    // Sheet States & Logic
+    function openSheet() {
+      overlay.classList.add('active');
+      sheet.classList.add('active');
+    }
+
+    function closeSheet() {
+      if(sheet.classList.contains('processing-mode')) return;
+      overlay.classList.remove('active');
+      sheet.classList.remove('active');
+      sheet.style.transform = '';
+    }
+
+    function closeResults() {
+      resultsScreen.classList.remove('active');
+      // Reset sheet
+      sheet.classList.remove('processing-mode');
+      wrapper.style.opacity = '1';
+      wrapper.style.pointerEvents = 'auto';
+      procContainer.classList.remove('active');
+      
+      // Re-open the sheet automatically
+      setTimeout(() => {
+        openSheet();
+      }, 100);
+    }
+
+    // Drag Physics
+    let startY = 0;
+    let currentY = 0;
+    let isDragging = false;
+
+    dragHandle.addEventListener('touchstart', (e) => {
+      startY = e.touches[0].clientY;
+      isDragging = true;
+      sheet.style.transition = 'none';
+    });
+
+    dragHandle.addEventListener('touchmove', (e) => {
+      if (!isDragging) return;
+      const y = e.touches[0].clientY;
+      const delta = y - startY;
+      if (delta > 0) {
+        sheet.style.transform = `translateY(${delta}px)`;
+        currentY = delta;
+      }
+    });
+
+    dragHandle.addEventListener('touchend', () => {
+      isDragging = false;
+      sheet.style.transition = 'transform 0.5s cubic-bezier(0.32, 0.72, 0, 1)';
+      // Always snap back to top, prevent closing
+      sheet.style.transform = 'translateY(0)';
+      currentY = 0;
+    });
+
+    // Processing Logic
+    function startProcessing() {
+      // Transition to processing mode
+      sheet.classList.add('processing-mode');
+      wrapper.style.opacity = '0';
+      wrapper.style.pointerEvents = 'none';
+      
+      setTimeout(() => {
+        procContainer.classList.add('active');
+        runSteps();
+      }, 300);
+    }
+
+    function runSteps() {
+      procText.innerHTML = '';
+      STEPS.forEach((step, i) => {
+        const div = document.createElement('div');
+        div.className = 'processing-step';
+        div.textContent = step;
+        procText.appendChild(div);
+      });
+
+      const stepsNodes = document.querySelectorAll('.processing-step');
+      let current = 0;
+
+      const interval = setInterval(() => {
+        if (current > 0) {
+          stepsNodes[current - 1].className = 'processing-step past';
+        }
+        if (current < stepsNodes.length) {
+          stepsNodes[current].className = 'processing-step active';
+          current++;
+        } else {
+          clearInterval(interval);
+          setTimeout(showResults, 800);
+        }
+      }, 1800);
+      
+      // trigger first immediately
+      stepsNodes[0].className = 'processing-step active';
+      current++;
+    }
+
+    // Results Render Logic
+    function showResults() {
+      overlay.classList.remove('active');
+      closeSheet(); // hide sheet entirely
+      resultsScreen.classList.add('active');
+      renderCards();
+    }
+
+    function renderCards() {
+      resultsContent.innerHTML = '';
+      
+      const zones = [
+        { key: 'critical', title: 'Critical Focus', class: 'zone-critical' },
+        { key: 'high', title: 'High Probability', class: 'zone-high' },
+        { key: 'optional', title: 'Optional Review', class: 'zone-optional' }
+      ];
+
+      zones.forEach(zone => {
+        const items = RESULTS.filter(r => r.zone === zone.key);
+        if (items.length === 0) return;
+
+        const section = document.createElement('div');
+        section.className = `zone-section ${zone.class}`;
+        
+        const title = document.createElement('h2');
+        title.className = 'section-title';
+        title.innerHTML = `${zone.title} <span class="badge-count">${items.length} Topics</span>`;
+        section.appendChild(title);
+
+        items.forEach((item, index) => {
+          const card = document.createElement('div');
+          card.className = 'result-card';
+          card.style.animation = `slideUpCard 0.6s cubic-bezier(0.32, 0.72, 0, 1) ${index * 0.15}s forwards`;
+          
+          card.innerHTML = `
+            <div class="card-header">
+              <div class="card-title">${item.topic}</div>
+              <div class="card-score">${item.score}%</div>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="bar-${item.topic.replace(/\s/g, '')}" style="width: 0%;"></div>
+            </div>
+            <div class="tags-container">
+              ${item.signals.map(s => `<span class="tag">${s}</span>`).join('')}
+            </div>
+            <div class="reason-box">${item.reason}</div>
+          `;
+          section.appendChild(card);
+          
+          // Trigger progress bar animation after append
+          setTimeout(() => {
+            const bar = document.getElementById(`bar-${item.topic.replace(/\s/g, '')}`);
+            if(bar) bar.style.width = `${item.score}%`;
+          }, 300 + (index * 150));
+        });
+
+        resultsContent.appendChild(section);
+      });
+    }
+  </script>
+</body>
+</html>
