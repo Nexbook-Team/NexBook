@@ -1,3 +1,6 @@
+/* Marquee speed override */
+.animate-marquee { animation-duration: 35s !important; }
+
 /* ---- Moved from index.html style block #1 ---- */
 /* ================= Apple-Style Scrolling ================= */
         html, body {
@@ -7,6 +10,7 @@
         
         html {
             scroll-behavior: auto !important;
+            scrollbar-gutter: stable;
         }
 
         body {
@@ -140,6 +144,10 @@
             font-family: 'Playfair Display', serif;
         }
 
+        #navbarI {
+            overflow: visible !important;
+        }
+
         #navbarI .nav-brand-link {
             min-width: 0;
             max-width: calc(100% - 9rem);
@@ -192,6 +200,12 @@
             overflow: hidden;
             transition: max-height 0.5s cubic-bezier(0.23, 1, 0.32, 1); /* Apple-like easing */
             will-change: max-height;
+        }
+        /* Show only 4 cards by default across all sections, rest hidden until expanded */
+        #course-selection-container-wrapper:not([data-expanded="true"]) > .grid > *:nth-child(n+5),
+        .expandable-grid-wrapper:not([data-expanded="true"]) > .grid > *:nth-child(n+5),
+        .expandable-content-wrapper:not([data-expanded="true"]) > .grid > *:nth-child(n+5) {
+            display: none !important;
         }
         #about-us-expandable-wrapper:not([data-expanded="true"]) {
             max-height: 0;
@@ -401,9 +415,8 @@ nav, .mobile-nav-container, .modal-content-box, #mobileMenu {
         }
         .academyx-link {
             font-weight: bold;
-            animation: electric-shine 4s infinite;
         }
-        .mobile-academyx-glow { animation: electric-shine 6s infinite; }
+        .mobile-academyx-glow { }
         
         /* Counter Animation Styles */
         .counter-number {
@@ -442,6 +455,7 @@ nav, .mobile-nav-container, .modal-content-box, #mobileMenu {
             box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
             transition: transform 0.3s ease, box-shadow 0.3s ease;
             cursor: pointer;
+            align-self: start;
         }
         .ai-course-card-apple:hover {
             transform: translateY(-4px);
@@ -461,7 +475,9 @@ nav, .mobile-nav-container, .modal-content-box, #mobileMenu {
             padding-top: 1rem;
             padding-bottom: 1.5rem;
         }
-        /* NEW: Styles for the redesigned AI course card from your request */
+        .course-card {
+            align-self: start;
+        }
         .course-card.expanded .course-details {
             max-height: 600px; /* A large value for expansion */
             padding-top: 0.5rem;
@@ -483,11 +499,10 @@ nav, .mobile-nav-container, .modal-content-box, #mobileMenu {
             opacity: 0;
         }
         
-        /* --- UNIFIED MODAL SYSTEM (APPLE-STYLE NO JUMP) --- */
+        /* --- UNIFIED MODAL SYSTEM (NO JUMP) --- */
         body.modal-open {
-            position: fixed;
-            width: 100%;
-            top: calc(-1 * var(--scroll-y, 0px));
+            overflow: hidden !important;
+            overscroll-behavior: none;
         }
         .modal-overlay {
             position: fixed;
@@ -741,7 +756,7 @@ nav, .mobile-nav-container, .modal-content-box, #mobileMenu {
             }
             
             /* 4. Ensure Full Box Visibility before "View More" */
-            #course-selection-container-wrapper:not([data-expanded="true"]) { max-height: 45rem; }
+            #course-selection-container-wrapper:not([data-expanded="true"]) { max-height: 80rem; }
             #study-material-wrapper:not([data-expanded="true"]) { max-height: 52rem; }
             #platforms-wrapper:not([data-expanded="true"]) { max-height: 64rem; }
             #ai-courses-wrapper:not([data-expanded="true"]) { max-height: 42rem; }
@@ -749,9 +764,9 @@ nav, .mobile-nav-container, .modal-content-box, #mobileMenu {
             #subjects-wrapper:not([data-expanded="true"]) { max-height: 54rem; }
             .expandable-grid-wrapper:not([data-expanded="true"]) { max-height: 64rem; }
             
-            /* DESKTOP FIX: EXACTLY 6 BOXES ON DESKTOP */
+            /* DESKTOP FIX: EXACTLY 4 BOXES ON DESKTOP (2 rows * 2 cols) */
             @media (min-width: 1024px) {
-                #course-selection-container-wrapper:not([data-expanded="true"]) { max-height: 54rem !important; } /* 3 Rows * 2 Cols = 6 boxes */
+                #course-selection-container-wrapper:not([data-expanded="true"]) { max-height: 36rem !important; }
                 #study-material-wrapper:not([data-expanded="true"]) { max-height: 48rem !important; } /* 2 Rows (will show 8 but CSS nth-child restricts to 6 if we want, but height for 2 rows is ~48rem) */
                 #platforms-wrapper:not([data-expanded="true"]) { max-height: 54rem !important; } /* 3 Rows * 3 Cols (up to 9 boxes height) */
                 #ai-courses-wrapper:not([data-expanded="true"]) { max-height: 57rem !important; } /* 3 Rows * 2 Cols */
@@ -759,10 +774,10 @@ nav, .mobile-nav-container, .modal-content-box, #mobileMenu {
                 #subjects-wrapper:not([data-expanded="true"]) { max-height: 36rem !important; } /* 2 Rows * 4 Cols */
                 .expandable-grid-wrapper:not([data-expanded="true"]) { max-height: 54rem !important; }
                 
-                /* Hard limit to EXACTLY 6 cards visually */
-                .expandable-content-wrapper:not([data-expanded="true"]) > .grid > div:nth-child(n+7),
-                .expandable-grid-wrapper:not([data-expanded="true"]) > .grid > div:nth-child(n+7),
-                #course-selection-container:not([data-expanded="true"]) > div:nth-child(n+7) {
+                /* Hard limit to EXACTLY 4 cards visually on desktop */
+                .expandable-content-wrapper:not([data-expanded="true"]) > .grid > *:nth-child(n+5),
+                .expandable-grid-wrapper:not([data-expanded="true"]) > .grid > *:nth-child(n+5),
+                #course-selection-container:not([data-expanded="true"]) > *:nth-child(n+5) {
                     display: none !important;
                     opacity: 0 !important;
                     visibility: hidden !important;
@@ -800,93 +815,77 @@ nav, .mobile-nav-container, .modal-content-box, #mobileMenu {
  
         .mobile-nav-container {
             position: fixed;
-            bottom: 0.2rem;
+            bottom: 10px;
             left: 50%;
-            transform: translate(-50%, 20px) scale(0.98);
-            filter: blur(10px);
-            opacity: 0;
-            width: calc(100% - 0.4rem); /* Made it narrower */
-            max-width: 380px; /* Reduced max width */
+            transform: translateX(-50%);
+            width: calc(100% - 16px);
+            max-width: 420px;
             z-index: 50;
-            animation: cinematic-reveal-mobile 1s var(--ease-out-quart) 0.5s forwards;
-            will-change: transform, filter, opacity;
-            transition: transform 0.4s var(--ease-quart), opacity 0.4s var(--ease-quart);
+            background: rgba(253, 251, 246, 0.96);
+            backdrop-filter: blur(22px) saturate(1.6);
+            -webkit-backdrop-filter: blur(22px) saturate(1.6);
+            border: 1px solid rgba(17, 17, 16, 0.08);
+            border-radius: 28px;
+            box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            opacity: 0;
+            animation: cinematic-reveal-mobile 0.25s ease forwards;
+            transition: bottom 0.25s cubic-bezier(0.22, 1, 0.36, 1);
         }
- 
+
         .mobile-nav-container.hidden {
-            transform: translate(-50%, 150%); /* Slide down to hide */
-            opacity: 0;
+            opacity: 0 !important;
             pointer-events: none;
         }
- 
+
         .mobile-nav-container.nav-hidden {
-            transform: translate(-50%, 150%); /* Slide down to hide */
-            opacity: 0;
-            pointer-events: none;
+            opacity: 1 !important;
+            pointer-events: auto;
         }
+
         @keyframes cinematic-reveal-mobile {
-            100% {
-                opacity: 1;
-                transform: translate(-50%, 0) scale(1);
-                filter: blur(0);
-            }
+            to { opacity: 1; }
         }
-        
+
         .mobile-nav-bg {
-            position: absolute;
-            inset: 3px 0; /* Make it vertically thinner */
-            border-radius: 3rem; /* Increased radius */
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(24px) saturate(1.8);
-            -webkit-backdrop-filter: blur(24px) saturate(1.8);
-            border: 1px solid rgba(0, 0, 0, 0.08);
-            box-shadow: 0 -4px 32px 0 rgba(0, 0, 0, 0.1);
-            pointer-events: auto; /* Make the background block clicks to elements behind it */
+            display: none;
         }
  
         .mobile-nav-item {
             transition: transform 0.2s var(--ease-out-quart);
-        }
- 
-        .mobile-nav-item:active {
-            transform: scale(0.9);
-            /* pointer-events: auto; */ /* No longer needed as parent nav is clickable */
+            -webkit-tap-highlight-color: transparent;
+            outline: none;
         }
 
-        /* NEW: Prevent raised button from jumping on click */
+        .mobile-nav-item:active {
+            transform: scale(0.9);
+        }
+
         .nex-button-raised:active {
-            transform: translateY(-13px) scale(0.95);
+            transform: scale(0.92);
         }
  
         .mobile-nav-item .icon-wrapper {
             position: relative;
-            /* pointer-events: none; */ /* Removed to allow clicks on icons */
+            -webkit-tap-highlight-color: transparent;
+        }
+        .mobile-nav-container, .mobile-nav-container * {
+            -webkit-tap-highlight-color: transparent;
         }
  
         .mobile-nav-item:active .icon-glow {
-            opacity: 1;
-            transform: scale(1);
+            display: none;
         }
         
         .mobile-nav-item:active svg {
         }
  
         .icon-glow {
-            position: absolute;
-            inset: -8px;
-            background: #000000; /* Glow color: vibrant blue */
-            border-radius: 50%;
-            opacity: 0;
-            filter: blur(12px);
-            transform: scale(0.5);
-            transition: all 0.4s var(--ease-quart);
-            z-index: -1;
+            display: none;
         }
         
-        /* NEW: Style for the raised NeX button */
         .nex-button-raised {
-            transform: translateY(-13px);
-            transition: transform 0.4s var(--ease-quart);
+            transform: none;
+            transition: transform 0.2s var(--ease-quart);
         }
 
         /* NEW: Mobile Bottom Nav Safe Area */
@@ -985,9 +984,10 @@ nav, .mobile-nav-container, .modal-content-box, #mobileMenu {
             justify-content: flex-end; /* Push content to the bottom */
         }
         #thinkly-ai-hero #chatOutput { flex-grow: 1; overflow-y: auto; margin-bottom: 12px; display: flex; flex-direction: column; gap: 12px; scroll-behavior: auto; scrollbar-width: none; }
-        #thinkly-ai-hero .chat-message { padding: 8px 14px; border-radius: 18px; max-width: 80%; width: fit-content; word-wrap: break-word; overflow-wrap: break-word; }
-        #thinkly-ai-hero .user-message { background-color: var(--nvzc19); color: white; align-self: flex-end; border-bottom-right-radius: 4px; max-width: min(88%, 34rem) !important; }
-        #thinkly-ai-hero .ai-message { background-color: #ffffff; color: #1d1d1f; align-self: flex-start; border-bottom-left-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,0.05); border: 1px solid #e5e5ea; line-height: 1.65; max-width: min(94%, 52rem) !important; }
+        #thinkly-ai-hero .chat-message { padding: 12px 16px; border-radius: 20px; max-width: 85%; width: fit-content; word-wrap: break-word; overflow-wrap: break-word; opacity: 1 !important; }
+        #thinkly-ai-hero .user-message { background-color: #1a1a1a; color: white; align-self: flex-end; border-bottom-right-radius: 6px; max-width: min(85%, 32rem) !important; font-size: 0.95rem; }
+        #thinkly-ai-hero .ai-message { background-color: #f9faff !important; background-image: repeating-linear-gradient(0deg, transparent 0px, transparent 24px, rgba(120,158,230,0.18) 24px, rgba(120,158,230,0.18) 25px) !important; background-position: 0 12px !important; color: #1d1d1f; align-self: flex-start; border-bottom-left-radius: 6px; border: none !important; border-left: 2px solid rgba(100,140,220,0.22) !important; box-shadow: none !important; line-height: 1.65; max-width: min(96%, 54rem) !important; padding: 12px 16px 12px 14px !important; font-size: 0.95rem; border-radius: 2px 18px 18px 2px !important; }
+        #thinkly-ai-hero .ai-message::before { display: none !important; }
         
         /* AI message markdown spacing — Gemini style */
         #thinkly-ai-hero .ai-message p,
@@ -1002,10 +1002,14 @@ nav, .mobile-nav-container, .modal-content-box, #mobileMenu {
         /* NEW: Styles for AI response pills */
         #thinkly-ai-hero .ai-response-pills {
             display: flex;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
             gap: 8px;
-            margin-top: 8px;
+            margin-top: 0;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
         }
+        #thinkly-ai-hero .ai-response-pills::-webkit-scrollbar { display: none; }
         #thinkly-ai-hero .ai-pill {
             background-color: rgba(0, 122, 255, 0.1);
             border: 1px solid rgba(0, 122, 255, 0.2);
@@ -1016,6 +1020,8 @@ nav, .mobile-nav-container, .modal-content-box, #mobileMenu {
             font-weight: 500;
             cursor: pointer;
             transition: background-color 0.2s;
+            flex-shrink: 0;
+            white-space: nowrap;
         }
         #thinkly-ai-hero .ai-pill:hover {
             background-color: rgba(0, 122, 255, 0.2);
@@ -1503,13 +1509,13 @@ nav, .mobile-nav-container, .modal-content-box, #mobileMenu {
             height: 100dvh; /* Use dynamic viewport height for mobile */
             max-height: -webkit-fill-available; /* iOS Safari fix */
             z-index: 9999 !important; /* High z-index for fullscreen mode - above everything */
-            background: #ffffff; 
-            display: flex; 
-            flex-direction: column; 
+            background: #fbfbfa;
+            display: flex;
+            flex-direction: column;
             border-radius: 0; /* No rounded corners for fullscreen */
-            transform: scale(0.95); 
-            opacity: 0; 
-            pointer-events: none; 
+            transform: scale(0.95);
+            opacity: 0;
+            pointer-events: none;
             transition: transform .4s var(--emphasized-curve), opacity .4s var(--emphasized-curve);
             overflow: hidden; /* Prevent background scroll */
             padding-bottom: env(safe-area-inset-bottom, 0px); /* Safe area for notched devices */
@@ -1525,7 +1531,7 @@ nav, .mobile-nav-container, .modal-content-box, #mobileMenu {
             z-index: -1 !important;
         }
         
-        #thinkly-ai-hero .expanded-header { padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e5e5ea; flex-shrink: 0; position: sticky; top: 0; z-index: 2147483664 !important; background: white; }
+        #thinkly-ai-hero .expanded-header { padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: none; flex-shrink: 0; position: sticky; top: 0; z-index: 2147483664 !important; background: #fbfbfa; }
         #thinkly-ai-hero .expanded-title { font-weight: 700; font-size: 1.1rem; }
         #thinkly-ai-hero #closeButton { 
             width: 32px; 
@@ -1559,12 +1565,13 @@ nav, .mobile-nav-container, .modal-content-box, #mobileMenu {
             min-height: 100dvh;
             max-height: 100dvh;
             width: 280px;
-            background: white;
-            box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+            background: #fdf6e8;
+            box-shadow: 4px 0 24px rgba(0,0,0,0.12);
             z-index: 2147483645 !important;
             transform: translateX(-100%);
             transition: transform 0.3s ease-in-out;
             overflow-y: auto;
+            border-radius: 0 20px 20px 0;
         }
         #thinkly-ai-hero #thinklySidebar.visible {
             transform: translateX(0);
@@ -1609,10 +1616,10 @@ nav, .mobile-nav-container, .modal-content-box, #mobileMenu {
         #thinkly-ai-hero .expanded-input-area { 
             padding: 8px 16px 16px; 
             padding-bottom: max(16px, env(safe-area-inset-bottom)); /* Respect safe area on iOS */
-            border-top: none; 
-            position: relative; 
-            z-index: 2 !important; 
-            background: transparent;
+            border-top: none;
+            position: relative;
+            z-index: 2 !important;
+            background: #fbfbfa;
             flex-shrink: 0; /* Never shrink - stays at bottom */
         }
         #thinkly-ai-hero .expanded-input-area .input-area,
@@ -1688,9 +1695,8 @@ nav, .mobile-nav-container, .modal-content-box, #mobileMenu {
         @keyframes plate-background-blur-on-expand { 0% { filter: blur(0); } 11% { filter: blur(7px); } 100% { filter: blur(0); } }
         @keyframes color-pulse-on-expand { 11% { background: var(--nvzc4); } }
 
-        /* 🔥 CRITICAL: Hide Thinkly AI when any modal is open */
+        /* Hide Thinkly AI visually when any modal is open — no display:none to preserve flow */
         body.modal-open #thinkly-ai-hero {
-            display: none !important;
             visibility: hidden !important;
             opacity: 0 !important;
             pointer-events: none !important;
@@ -2021,7 +2027,7 @@ nav, .mobile-nav-container, .modal-content-box, #mobileMenu {
         .card-visual img, .card-visual svg, .card-visual span {
             position: relative;
             z-index: 1;
-            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+            filter: brightness(0) invert(1) drop-shadow(0 4px 6px rgba(0,0,0,0.3));
         }
         .card-content-platform {
             padding: 24px;
@@ -2296,11 +2302,10 @@ nav, .mobile-nav-container, .modal-content-box, #mobileMenu {
         
         /* NO ANIMATION - hamburger icon stays the same when menu opens */
 
-        /* 🔥 CRITICAL FIX: Completely hide Thinkly AI when any modal is open */
+        /* Hide elements visually when modal is open — no display:none to preserve flow */
         body.modal-open #thinkly-ai-hero,
         body.modal-open .AgWCw,
         body.modal-open #searchBarWrapper {
-            display: none !important;
             visibility: hidden !important;
             opacity: 0 !important;
             pointer-events: none !important;
@@ -2322,7 +2327,7 @@ nav, .mobile-nav-container, .modal-content-box, #mobileMenu {
             max-width: 100vw !important;
             margin: 0 !important;
             padding: 0 !important;
-            background-color: #ffffff;
+            background-color: #fbfbfa;
             z-index: 2147483647 !important;
             display: flex;
             flex-direction: column;
@@ -2341,14 +2346,14 @@ nav, .mobile-nav-container, .modal-content-box, #mobileMenu {
             pointer-events: auto !important;
         }
 
-        /* 2. Header (Fixed Top) - WhatsApp Never Moves */
+        /* 2. Header (Fixed Top) */
         #thinkly-ai-hero .expanded-header {
             flex-shrink: 0;
             position: sticky;
             top: 0;
             z-index: 10;
-            background: white;
-            border-bottom: 1px solid #f0f0f0;
+            background: #fbfbfa;
+            border-bottom: none;
         }
 
         /* 3. Chat Area (Scrollable Middle) - WhatsApp Only Messages Scroll */
@@ -2368,7 +2373,7 @@ nav, .mobile-nav-container, .modal-content-box, #mobileMenu {
         /* 4. Input Area (Fixed to viewport bottom) - WhatsApp Lock */
         #thinkly-ai-hero .expanded-input-area {
             flex-shrink: 0;
-            background: transparent;
+            background: #fbfbfa;
             border-top: none;
             padding: 10px 16px;
             padding-bottom: max(10px, env(safe-area-inset-bottom));
@@ -2447,7 +2452,7 @@ nav, .mobile-nav-container, .modal-content-box, #mobileMenu {
     transform: translateY(0) !important; /* Slide Up complete */
     opacity: 1 !important;
     pointer-events: auto !important; /* Ab click enable karo */
-    background: #ffffff;
+    background: #fbfbfa;
 }
 
 /* 3. Buttons (Close & Menu) ko sabse upar rakho */
@@ -2476,7 +2481,7 @@ nav, .mobile-nav-container, .modal-content-box, #mobileMenu {
     position: fixed !important;
     inset: 0 !important;
     z-index: 999999 !important;
-    background: #fff !important;
+    background: #fbfbfa !important;
     width: 100vw !important;
     height: 100vh !important; /* Fallback */
     height: 100dvh !important; /* Modern browsers */
@@ -2506,26 +2511,28 @@ nav, .mobile-nav-container, .modal-content-box, #mobileMenu {
     position: sticky !important;
     top: 0 !important;
     height: 60px !important;
-    background: white !important;
+    background: #fbfbfa !important;
     z-index: 50 !important;
-    border-bottom: 1px solid #f0f0f0;
+    border-bottom: none !important;
 }
 
 /* 2. Chat area beech mein scroll karega */
 #expandedChatOutput {
-    flex-grow: 1 !important; /* Baaki jagah ye lega */
-    height: 0 !important; /* Flex grow ko force karne ke liye */
+    flex-grow: 1 !important;
+    height: 0 !important;
     overflow-y: auto !important;
     overscroll-behavior-y: contain;
     -webkit-overflow-scrolling: touch;
-    padding-bottom: calc(var(--thinkly-input-reserve, 118px) + env(safe-area-inset-bottom)) !important; /* Extra space at bottom */
+    padding: 20px 16px !important;
+    padding-bottom: calc(var(--thinkly-input-reserve, 118px) + env(safe-area-inset-bottom) + 16px) !important;
+    scroll-behavior: smooth;
 }
 
 /* 3. Input area bottom par rahega - ALWAYS VISIBLE */
 .expanded-input-area {
     flex-shrink: 0 !important;
     width: 100%;
-    background: transparent;
+    background: #fbfbfa;
     padding-bottom: env(safe-area-inset-bottom);
     position: fixed;
     left: 0;
@@ -4159,7 +4166,13 @@ button, a, .freebook-action-btn, [id$="Btn"] {
 }
 
 /* Final Thinkly UI tuning */
-#thinkly-ai-hero #expandedView .expanded-input-area,
+#thinkly-ai-hero #expandedView .expanded-input-area {
+    background: #fbfbfa !important;
+    box-shadow: none !important;
+    border-top: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
 #thinkly-ai-hero #expandedView .expanded-input-area .input-area,
 #thinkly-ai-hero #expandedView .thinkly-chip-track {
     background: transparent !important;
@@ -4255,12 +4268,12 @@ button, a, .freebook-action-btn, [id$="Btn"] {
     margin: max(8px, env(safe-area-inset-top)) 12px 8px;
     padding: 8px;
     min-height: 58px;
-    border: 1px solid rgba(209, 213, 219, 0.72) !important;
+    border: none !important;
     border-radius: 24px;
-    background: rgba(255, 255, 255, 0.9) !important;
-    box-shadow: 0 10px 34px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.94);
-    backdrop-filter: blur(22px) saturate(1.25);
-    -webkit-backdrop-filter: blur(22px) saturate(1.25);
+    background: #fbfbfa !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
 }
 
 #thinkly-ai-hero #expandedView .expanded-title {
@@ -4314,9 +4327,25 @@ html.thinkly-keyboard-transitioning #thinkly-ai-hero #expandedView .expanded-inp
 }
 
 #thinkly-ai-hero #expandedQuickPills {
-    position: relative;
-    z-index: 4;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--thinkly-keyboard-offset, 0px) + 74px);
+    z-index: 15;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    align-items: center;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 6px 16px !important;
+    margin: 0 !important;
+    background: linear-gradient(to top, rgba(251,251,250,0.98), rgba(251,251,250,0));
 }
+#thinkly-ai-hero #expandedQuickPills::-webkit-scrollbar { display: none; }
+#thinkly-ai-hero #expandedQuickPills .sq-welcome-label { display: none !important; }
+#thinkly-ai-hero #expandedQuickPills .ai-pill { flex-shrink: 0; white-space: nowrap; }
 
 #thinkly-ai-hero #expandedPremiumMenu,
 #thinkly-ai-hero #premiumMenu,
@@ -4422,17 +4451,17 @@ html.thinkly-keyboard-transitioning #thinkly-ai-hero #expandedView .expanded-inp
 
 #thinklyHistoryContainer > div {
     border-radius: 18px !important;
-    background: rgba(255, 255, 255, 0.72);
-    border: 1px solid rgba(226, 232, 240, 0.72) !important;
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.045);
+    background: rgba(212,160,23,0.08);
+    border: 1px solid rgba(212,160,23,0.15) !important;
+    box-shadow: 0 4px 16px rgba(212,160,23,0.06);
     transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease !important;
 }
 
 @media (hover: hover) {
     #thinklyHistoryContainer > div:hover {
-        background: #ffffff;
+        background: rgba(212,160,23,0.14);
         transform: translateY(-1px);
-        box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
+        box-shadow: 0 8px 20px rgba(212,160,23,0.1);
     }
 }
 
@@ -4550,6 +4579,15 @@ body.thinkly-analyzer-open {
     min-height: 0 !important;
     overflow-y: auto !important;
     -webkit-overflow-scrolling: touch;
+    padding-bottom: 16px !important; /* input is not fixed inside expandedView — no reserve needed */
+}
+
+/* Hide chat output in welcome mode (when welcome hero is visible) */
+#thinklyWelcomeHero:not([style*="display: none"]):not([style*="display:none"]) ~ #expandedChatOutput {
+    display: none !important;
+    height: 0 !important;
+    overflow: hidden !important;
+    padding: 0 !important;
 }
 
 #thinkly-ai-hero #expandedView .expanded-input-area {
@@ -4611,8 +4649,9 @@ body.thinkly-analyzer-open {
         border-radius: 20px !important;
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
-        background: rgba(255, 255, 255, 0.97) !important;
-        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08) !important;
+        background: #fbfbfa !important;
+        box-shadow: none !important;
+        border: none !important;
     }
 
     #thinkly-ai-hero #expandedView .expanded-title {
@@ -4645,4 +4684,323 @@ body.thinkly-analyzer-open {
         -webkit-backdrop-filter: none !important;
         transition: opacity 0.16s ease !important;
     }
+}
+
+/* ================= PREMIUM DESIGN POLISH ================= */
+
+/* Eyebrow label above section titles */
+.section-eyebrow {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #9ca3af;
+    margin-bottom: 0.85rem;
+}
+
+/* Tighter, editorial letter-spacing on the big section titles */
+#browse-courses h2,
+#college-essentials h2,
+#academy-x h2,
+#study-material h2,
+#free-books h2,
+#how-it-works h2 {
+    letter-spacing: -0.03em;
+}
+
+#academy-x-content h3 {
+    letter-spacing: -0.02em;
+}
+
+/* Premium dark highlight box (AcademyX hero card) */
+.premium-highlight-box {
+    background:
+        radial-gradient(120% 160% at 85% 0%, rgba(99, 102, 241, 0.22) 0%, rgba(99, 102, 241, 0) 45%),
+        radial-gradient(120% 160% at 0% 100%, rgba(56, 189, 248, 0.14) 0%, rgba(56, 189, 248, 0) 45%),
+        linear-gradient(135deg, #0b0b10 0%, #15151d 60%, #0b0b10 100%);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.45), 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.premium-highlight-box:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 32px 60px -20px rgba(0, 0, 0, 0.5), 0 6px 16px rgba(0, 0, 0, 0.14);
+}
+
+/* Refined card treatment: soft layered shadows, gentle lift (no cheap scale-pop) */
+.course-card {
+    border: 1px solid rgba(17, 24, 39, 0.06);
+    border-radius: 1rem;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.06);
+}
+
+.course-card:hover {
+    transform: translateY(-4px) !important;
+    box-shadow: 0 16px 32px -12px rgba(16, 24, 40, 0.14), 0 4px 8px rgba(16, 24, 40, 0.05) !important;
+}
+
+.course-major-item > div {
+    border-radius: 1.25rem;
+    box-shadow: 0 2px 4px rgba(16, 24, 40, 0.05), 0 8px 20px -8px rgba(16, 24, 40, 0.1);
+}
+
+.course-major-item:hover > div {
+    box-shadow: 0 20px 40px -16px rgba(16, 24, 40, 0.22), 0 6px 12px rgba(16, 24, 40, 0.06);
+}
+
+#study-material-grid > * {
+    box-shadow: 0 2px 4px rgba(16, 24, 40, 0.05), 0 8px 20px -8px rgba(16, 24, 40, 0.1);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#study-material-grid > *:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -16px rgba(16, 24, 40, 0.22), 0 6px 12px rgba(16, 24, 40, 0.06);
+}
+
+/* View more buttons: clean white pill, quiet and expensive */
+.view-toggle-btn:not(.bg-black) {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+}
+
+.view-toggle-btn:not(.bg-black):hover {
+    background-color: #f9fafb;
+    border-color: #d1d5db;
+    color: #000;
+}
+
+/* ─── Thinkly Welcome Hero ─── */
+#expandedView #thinklyWelcomeHero ~ .nb-tw,
+#expandedView #thinklyWelcomeHero ~ .nb-empty-emo,
+#expandedView #thinklyWelcomeHero ~ .nb-suggest { display: none !important; }
+#thinklyWelcomeHero { flex: 1 1 auto; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.taw { padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 28px; }
+.taw__top { display: flex; align-items: center; gap: 16px; }
+.taw__text { flex: 1; min-width: 0; }
+.taw__h { font: 800 clamp(1.6rem, 4vw, 2.4rem)/1.15 var(--font-display, 'Playfair Display', serif); color: #111110; margin: 0 0 10px; }
+.taw__sub { font: 400 clamp(0.85rem, 1.8vw, 1rem)/1.5 var(--font-ui, Inter, system-ui); color: #6b6b6b; margin: 0; }
+.taw__illust { flex-shrink: 0; width: clamp(160px, 30vw, 280px); }
+.taw__svg { width: 100%; height: auto; }
+.taw__img { width: 100%; height: auto; border-radius: 16px; object-fit: cover; }
+
+.taw__cats { background: #fdf8ef; border: 1px solid rgba(226,182,75,0.2); border-radius: 20px; padding: 20px; }
+.taw__cats-h { font: 700 0.85rem/1 var(--font-ui, Inter, system-ui); color: #333; margin: 0 0 16px; padding-left: 2px; }
+.taw__cats-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+button.taw__cat { cursor: pointer; -webkit-appearance: none; appearance: none; font-family: inherit; }
+.taw__cat { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 14px 6px 12px; background: white; border: 1px solid rgba(226,182,75,0.18); border-radius: 16px; transition: transform 0.2s, box-shadow 0.2s; }
+.taw__cat:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(212,160,23,0.12); }
+.taw__cat:active { transform: scale(0.96); }
+.taw__cat-icon { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: #fef9ec; border-radius: 12px; }
+.taw__cat strong { font: 700 0.78rem/1.2 var(--font-ui, Inter, system-ui); color: #111; }
+.taw__cat span { font: 400 0.65rem/1.3 var(--font-ui, Inter, system-ui); color: #888; }
+
+.taw__suggest { display: none !important; }
+.taw__suggest-h { font: 700 0.85rem/1 var(--font-ui, Inter, system-ui); color: #333; margin: 0 0 12px; }
+.taw__pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.taw__pills .ai-pill { background: #f5f5f5; border: 1px solid #e5e5e5; border-radius: 20px; padding: 8px 16px; font: 500 0.78rem/1 var(--font-ui, Inter, system-ui); color: #444; cursor: pointer; transition: background 0.2s, border-color 0.2s; }
+.taw__pills .ai-pill:hover { background: #eee; border-color: #d4a017; }
+
+@media (max-width: 640px) {
+    .taw { padding: 12px 16px 0; gap: 16px; }
+    .taw__top { flex-direction: column; text-align: center; }
+    .taw__illust { width: 200px; order: -1; }
+    .taw__img { width: 100%; height: auto; border-radius: 16px; }
+    .taw__cats { padding: 14px; border-radius: 16px; }
+    .taw__cats-h { margin-bottom: 10px; font-size: 0.8rem; }
+    .taw__cats-grid { display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 4px; }
+    .taw__cats-grid::-webkit-scrollbar { display: none; }
+    .taw__cat { min-width: 100px; flex-shrink: 0; padding: 10px 8px 8px; border-radius: 14px; }
+    .taw__cat-icon { width: 36px; height: 36px; border-radius: 10px; }
+    .taw__cat-icon svg { width: 22px; height: 22px; }
+    .taw__cat strong { font-size: 0.72rem; }
+    .taw__cat span { font-size: 0.6rem; }
+    .taw__pills { gap: 6px; }
+    .taw__pills .ai-pill { padding: 6px 12px; font-size: 0.72rem; }
+}
+
+@media (max-width: 380px) {
+    .taw__cats-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Subjects Hero Section */
+.subjects-hero-section {
+    position: relative;
+    border-radius: 28px;
+    overflow: hidden;
+    margin-top: 2rem;
+}
+/* Left + right fade masks — cards appear to continue under a warm veil at the edges */
+.subjects-hero-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+    background:
+        linear-gradient(to right,  rgba(248,244,232,0.94) 0%, rgba(248,244,232,0.55) 22px, transparent 58px),
+        linear-gradient(to left,   rgba(248,244,232,0.94) 0%, rgba(248,244,232,0.55) 22px, transparent 58px);
+}
+.subjects-hero-section::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    background:
+        radial-gradient(ellipse 110px 80px at top left, rgba(253,251,246,0.48) 0%, transparent 60%),
+        radial-gradient(ellipse 110px 80px at top right, rgba(253,251,246,0.48) 0%, transparent 60%),
+        radial-gradient(ellipse 100px 70px at bottom left, rgba(253,251,246,0.38) 0%, transparent 60%),
+        radial-gradient(ellipse 100px 70px at bottom right, rgba(253,251,246,0.38) 0%, transparent 60%);
+}
+.subjects-hero-bg {
+    position: absolute;
+    inset: 0;
+}
+.subjects-hero-bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.subjects-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(253,248,238,0.08) 0%, rgba(253,248,238,0.02) 40%, rgba(253,248,238,0.06) 100%);
+}
+.subjects-hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 40px 24px 36px;
+}
+.subjects-hero-title {
+    font: 800 2rem/1.15 var(--font-display, 'Playfair Display', serif);
+    color: #111110;
+    text-align: center;
+    margin: 0 0 8px;
+}
+.subjects-hero-title::after {
+    content: '';
+    display: block;
+    width: 48px;
+    height: 3px;
+    background: #d4a017;
+    border-radius: 2px;
+    margin: 10px auto 20px;
+}
+.subjects-carousel-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+    /* Escape content padding (24px) + section's own padding (20px) = 44px per side */
+    margin-left: -44px;
+    margin-right: -44px;
+    width: calc(100% + 88px);
+}
+.subjects-carousel-wrap::-webkit-scrollbar { display: none; }
+.subjects-carousel {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 14px;
+    /* Small side pad so first/last card clears the section's 28px border-radius corner */
+    padding: 10px 8px 14px 8px;
+    /* Prevent self-scrolling — wrap is the sole scroller */
+    overflow: visible !important;
+}
+.subjects-card {
+    flex: 0 0 234px;
+    background: rgba(253,251,246,0.97);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(212,160,23,0.11);
+    box-shadow:
+        0 3px 18px rgba(17,17,16,0.07),
+        0 1px 4px rgba(17,17,16,0.04),
+        inset 0 1px 0 rgba(255,255,255,0.95),
+        inset 1px 0 0 rgba(255,255,255,0.55),
+        inset -1px 0 0 rgba(255,255,255,0.55),
+        inset 0 -1px 0 rgba(255,255,255,0.28);
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.subjects-card:hover {
+    transform: translateY(-5px);
+    box-shadow:
+        0 14px 38px rgba(17,17,16,0.12),
+        0 4px 10px rgba(17,17,16,0.05),
+        inset 0 1px 0 rgba(255,255,255,0.98),
+        inset 1px 0 0 rgba(255,255,255,0.65),
+        inset -1px 0 0 rgba(255,255,255,0.65),
+        inset 0 -1px 0 rgba(255,255,255,0.35);
+}
+.subjects-card-img {
+    width: 100%;
+    height: 148px;
+    object-fit: cover;
+    display: block;
+    border-bottom: 1px solid rgba(212,160,23,0.07);
+}
+.subjects-card-body {
+    padding: 15px 17px 17px;
+}
+.subjects-card-name {
+    font: 700 1.05rem/1.3 var(--font-display, 'Playfair Display', serif);
+    color: #111110;
+    margin: 0 0 5px;
+}
+.subjects-card-desc {
+    font: 400 0.78rem/1.52 var(--font-ui, Inter, system-ui);
+    color: rgba(17,17,16,0.50);
+    margin: 0 0 13px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.subjects-card-btn {
+    display: inline-block;
+    color: #fdfbf6;
+    background: #111110;
+    font: 600 0.74rem/1 var(--font-ui, Inter, system-ui);
+    padding: 8px 18px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 0.015em;
+    transition: opacity 0.2s, transform 0.2s;
+}
+.subjects-card-btn:hover { opacity: 0.87; transform: translateY(-1px); }
+.subjects-hero-actions {
+    text-align: center;
+    margin-top: 24px;
+}
+.subjects-view-all-btn {
+    display: inline-block;
+    background: rgba(253,251,246,0.95);
+    color: #111110;
+    font: 700 0.9rem/1 var(--font-ui, Inter, system-ui);
+    padding: 12px 28px;
+    border-radius: 12px;
+    border: 1px solid rgba(212,160,23,0.2);
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+}
+.subjects-view-all-btn:hover {
+    background: rgba(253,251,246,1);
+    transform: translateY(-1px);
+}
+@media (max-width: 640px) {
+    .subjects-hero-content { padding: 28px 12px 24px; }
+    .subjects-hero-title { font-size: 1.5rem; }
+    /* Escape content padding (12px) + section's own padding (20px) = 32px per side on mobile */
+    .subjects-carousel-wrap {
+        margin-left: -32px;
+        margin-right: -32px;
+        width: calc(100% + 64px);
+    }
+    .subjects-carousel { padding: 8px 6px 12px 6px; }
+    .subjects-card { flex: 0 0 205px; }
+    .subjects-card-img { height: 120px; }
 }

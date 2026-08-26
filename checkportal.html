@@ -7,6 +7,17 @@
     
     <!-- Tailwind CSS (CDN) -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="premium-v7.css">
+    <style>
+      .mobile-nav-container{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);width:calc(100% - 16px);max-width:420px;z-index:50;background:rgba(253,251,246,0.96);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);border:1px solid rgba(17,17,16,0.08);border-radius:28px;box-shadow:0 18px 40px -18px rgba(0,0,0,0.35),inset 0 1px 0 rgba(255,255,255,0.9);opacity:0;animation:dock-in 0.4s ease 0.1s forwards;}
+      @keyframes dock-in{to{opacity:1}}
+      .mobile-nav-bg{display:none}
+      .mobile-nav-item{transition:transform 0.2s;-webkit-tap-highlight-color:transparent;outline:none}
+      .mobile-nav-item:active{transform:scale(0.9)}
+      .mobile-nav-container,.mobile-nav-container *{-webkit-tap-highlight-color:transparent}
+      .icon-glow{display:none}
+      @supports(padding-bottom:env(safe-area-inset-bottom)){.pb-safe{padding-bottom:env(safe-area-inset-bottom)}}
+    </style>
     
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -622,5 +633,29 @@
             }, 300);
         }
     </script>
+<!-- Mobile Bottom Nav -->
+<header id="mobile-nav" class="md:hidden">
+  <div class="mobile-nav-container pb-safe">
+    <div class="mobile-nav-bg"></div>
+    <nav class="relative flex items-center justify-around px-1 py-1">
+      <a href="/" class="mobile-nav-item flex-1 flex flex-col items-center justify-center py-2 px-1 text-slate-500 min-h-[52px] touch-manipulation mobile-nav-no-highlight" data-item="home" aria-label="Home">
+        <div class="relative icon-wrapper"><svg class="w-7 h-7 z-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h7.5" /></svg></div>
+      </a>
+      <a href="buy-books.html" class="mobile-nav-item flex-1 flex flex-col items-center justify-center py-2 px-1 text-slate-500 min-h-[52px] touch-manipulation mobile-nav-no-highlight" data-item="buy" aria-label="Buy Books">
+        <div class="relative icon-wrapper"><svg class="w-7 h-7 z-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.658-.463 1.243-1.117 1.243H4.252c-.654 0-1.187-.585-1.117-1.243l1.263-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.117 1.007z" /></svg></div>
+      </a>
+      <button type="button" id="dockSearchToggle" class="mobile-nav-item flex-1 flex flex-col items-center justify-center py-2 px-1 text-slate-500 min-h-[52px] touch-manipulation mobile-nav-no-highlight" data-item="search" aria-label="Search" aria-expanded="false">
+        <div class="relative icon-wrapper"><svg class="w-7 h-7 z-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" /></svg></div>
+      </button>
+      <a href="https://ai.nexbook.tech" target="_blank" rel="noopener noreferrer" class="mobile-nav-item flex-1 flex flex-col items-center justify-center py-2 px-1 text-slate-500 min-h-[52px] touch-manipulation mobile-nav-no-highlight" data-item="think" aria-label="Thinkly AI">
+        <div class="relative icon-wrapper"><svg class="w-7 h-7 z-10" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.898 20.562L16.25 21.75l-.648-1.188a2.25 2.25 0 01-1.47-1.47l-1.188-.648 1.188-.648a2.25 2.25 0 011.47-1.47l.648-1.188.648 1.188a2.25 2.25 0 011.47 1.47l1.188.648-1.188.648a2.25 2.25 0 01-1.47 1.47z" /></svg></div>
+      </a>
+      <a href="#" id="mobileProfileBtn" class="mobile-nav-item flex-1 flex flex-col items-center justify-center py-2 px-1 text-slate-500 min-h-[52px] touch-manipulation mobile-nav-no-highlight" data-item="profile" aria-label="Profile">
+        <div class="relative icon-wrapper"><svg class="w-6 h-6 z-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg></div>
+      </a>
+    </nav>
+  </div>
+</header>
+<script src="premium-v7.js"></script>
 </body>
 </html>

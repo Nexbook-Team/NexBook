@@ -535,8 +535,11 @@
                     const item = document.createElement('div');
                     item.className = [
                         'group relative flex items-center gap-1 px-3 py-2 rounded-lg cursor-pointer text-sm transition-all select-none',
-                        isActive ? 'bg-blue-50 text-blue-700 font-semibold' : 'hover:bg-gray-100 text-gray-700'
+                        isActive ? 'font-semibold' : ''
                     ].join(' ');
+                    item.style.cssText = isActive
+                        ? 'background:rgba(212,160,23,0.15);color:#5a4a28;'
+                        : 'color:#5a4a28;';
 
                     item.innerHTML = `
                         <span class="flex-1 truncate" onclick="window.loadChatFromHistory('${chat.id}')">${chat.title}</span>
@@ -622,6 +625,8 @@
             const expandedChatOutput = document.getElementById('expandedChatOutput');
             if (chatOutput) chatOutput.innerHTML = '';
             if (expandedChatOutput) expandedChatOutput.innerHTML = '';
+            const welcomeHero = document.getElementById('thinklyWelcomeHero');
+            if (welcomeHero) welcomeHero.style.display = '';
 
             // Reset inputs
             document.querySelectorAll('textarea').forEach(el => { el.value = ''; el.style.height = 'auto'; });
@@ -721,203 +726,290 @@
         const profileDashboardContent = document.getElementById('profileDashboardContent');
 
         function renderProfileDashboard() {
-            if (window.currentUser) {
-                // Logged-in view HTML
-                const user = window.currentUser;
-                const userInitial = user.displayName ? user.displayName[0].toUpperCase() : (user.email ? user.email[0].toUpperCase() : 'U');
-                const userName = user.displayName || user.email;
+            const user = window.currentUser;
+            const userInitial = user ? (user.displayName ? user.displayName[0].toUpperCase() : (user.email ? user.email[0].toUpperCase() : 'U')) : 'U';
+            const userName = user ? (user.displayName || user.email) : 'User';
+            const isLoggedIn = !!user;
 
-                profileDashboardContent.innerHTML = `
-                    <div class="space-y-6">
-                        <div class="flex items-center gap-4">
-                            <div class="w-16 h-16 rounded-full bg-gray-200 flex items-center justify-center font-bold text-2xl text-gray-600">${userInitial}</div>
-                            <div>
-                                <p class="font-bold text-xl text-gray-800">${userName}</p>
-                                <p class="text-sm text-gray-500">Your Campus, Your Community, Your Nexbook.</p> 
+            profileDashboardContent.innerHTML = `
+                    <style>
+                    .nbd-banner{width:100%;overflow:hidden;}
+                    .nbd-banner img{width:100%;height:230px;object-fit:cover;display:block;}
+                    .nbd{max-width:1010px;margin:0 auto;padding:22px 26px 90px;font-family:Inter,system-ui,sans-serif;color:#111110;}
+                    .nbd *{-webkit-tap-highlight-color:transparent;}
+                    .nbd .lbl{display:flex;align-items:center;gap:14px;font:700 .72rem/1 Inter,system-ui;letter-spacing:.13em;color:#b98a12;text-transform:uppercase;margin:30px 0 14px;}
+                    .nbd .lbl::after{content:'';flex:1;height:1px;background:rgba(17,17,16,0.09);}
+                    .nbd-ttl{font:700 clamp(2rem,4.5vw,2.7rem)/1.1 'Playfair Display',Georgia,serif;color:#111110;display:flex;align-items:flex-start;gap:8px;}
+                    .nbd-ttl .sp{color:#d4a017;font-size:1.2rem;line-height:1;margin-top:6px;}
+                    .nbd-uline{display:block;width:104px;height:8px;margin:8px 0 18px;}
+                    .nbd-uline path{stroke:#d4a017;stroke-width:2.6;fill:none;stroke-linecap:round;}
+                    .nbd-user{display:flex;align-items:center;gap:16px;cursor:pointer;padding:10px 14px;border-radius:18px;transition:background .2s;margin:0 -14px;}
+                    .nbd-user:hover{background:rgba(17,17,16,0.04);}
+                    .nbd-av{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fbe6a6,#f0c25a);display:grid;place-items:center;font:700 1.5rem/1 'Playfair Display',Georgia,serif;color:#7a5a08;flex:none;box-shadow:0 6px 16px -6px rgba(212,160,23,0.5);}
+                    .nbd-uinfo{flex:1;min-width:0;}
+                    .nbd-uname{font:700 1.15rem/1.25 'Playfair Display',Georgia,serif;color:#111110;}
+                    .nbd-usub{font:400 .82rem/1.4 Inter,system-ui;color:rgba(17,17,16,0.5);margin-top:2px;}
+                    .nbd-chip{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:5px 13px;border-radius:999px;background:#fff;border:1px solid rgba(17,17,16,0.1);font:600 .75rem/1 Inter,system-ui;color:#111110;}
+                    .nbd-chip svg{width:14px;height:14px;stroke:#111110;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+                    .nbd-chev{width:18px;height:18px;stroke:rgba(17,17,16,0.35);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none;transition:transform .3s;}
+                    .nbd-user.is-open .nbd-chev{transform:rotate(180deg);}
+                    .nbd-logout-drop{max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease;padding:0 0;}
+                    .nbd-logout-drop.is-open{max-height:60px;padding:8px 0 4px;}
+                    .nbd-stuff{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+                    .nbd-card{display:flex;align-items:center;gap:13px;background:#fffdf8;border:1px solid rgba(17,17,16,0.08);border-radius:18px;padding:17px 16px;cursor:pointer;text-align:left;transition:transform .25s,box-shadow .25s,border-color .25s;width:100%;text-decoration:none;}
+                    .nbd-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px -14px rgba(17,17,16,0.25);border-color:rgba(212,160,23,0.4);}
+                    .nbd-cic{width:44px;height:44px;border-radius:50%;background:#f9efdb;display:grid;place-items:center;flex:none;}
+                    .nbd-cic svg{width:21px;height:21px;stroke:#b98a12;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+                    .nbd-ct{flex:1;min-width:0;}
+                    .nbd-ct strong{display:block;font:700 1.02rem/1.25 'Playfair Display',Georgia,serif;color:#111110;}
+                    .nbd-ct small{display:block;font:400 .77rem/1.35 Inter,system-ui;color:rgba(17,17,16,0.48);margin-top:2px;}
+                    .nbd-arrow{width:17px;height:17px;stroke:#111110;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none;opacity:.65;transition:transform .25s;}
+                    .nbd-card:hover .nbd-arrow{transform:translateX(3px);}
+                    .nbd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;}
+                    .nbd-tile{display:flex;flex-direction:column;align-items:flex-start;gap:9px;background:#fffdf8;border:1px solid rgba(17,17,16,0.08);border-radius:16px;padding:16px 15px;cursor:pointer;text-align:left;text-decoration:none;transition:transform .25s,box-shadow .25s,border-color .25s;}
+                    .nbd-tile:hover{transform:translateY(-2px);box-shadow:0 12px 26px -14px rgba(17,17,16,0.22);border-color:rgba(212,160,23,0.4);}
+                    .nbd-tic{width:40px;height:40px;border-radius:50%;background:#f9efdb;display:grid;place-items:center;}
+                    .nbd-tic svg{width:19px;height:19px;stroke:#b98a12;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+                    .nbd-tile strong{font:700 .93rem/1.25 'Playfair Display',Georgia,serif;color:#111110;}
+                    .nbd-tile small{font:400 .74rem/1.4 Inter,system-ui;color:rgba(17,17,16,0.48);}
+                    .nbd-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 34px;align-items:start;}
+                    .nbd-comm{display:grid;grid-template-columns:1fr;gap:11px;}
+                    .nbd-comm .nbd-card{padding:14px 16px;}
+                    .nbd-ext{width:14px;height:14px;stroke:rgba(17,17,16,0.4);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none;}
+                    .nbd-acctrow{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;background:#fffdf8;border:1px solid rgba(17,17,16,0.08);border-radius:18px;padding:18px 10px;}
+                    .nbd-acct{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:none;cursor:pointer;padding:8px 2px;border-radius:12px;text-decoration:none;transition:background .2s;}
+                    .nbd-acct:hover{background:#f9efdb;}
+                    .nbd-acct svg{width:22px;height:22px;stroke:#111110;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+                    .nbd-acct span{font:600 .72rem/1.25 Inter,system-ui;color:#111110;text-align:center;}
+                    .nbd-foot{position:sticky;bottom:0;z-index:10;background:#f9efdb;border-radius:20px 20px 0 0;padding:16px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;border-top:1px solid rgba(212,160,23,0.18);}
+                    .nbd-foot img{height:80px;width:auto;object-fit:contain;mix-blend-mode:multiply;flex:none;}
+                    .nbd-foot-t{flex:1 1 190px;min-width:170px;}
+                    .nbd-foot-t b{display:block;font:700 1.1rem/1.35 'Playfair Display',Georgia,serif;color:#111110;}
+                    .nbd-fline{display:block;width:88px;height:7px;margin-top:6px;}
+                    .nbd-fline path{stroke:#d4a017;stroke-width:2.4;fill:none;stroke-linecap:round;}
+                    .nbd-links{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font:500 .8rem/1 Inter,system-ui;color:rgba(17,17,16,0.55);}
+                    .nbd-links a,.nbd-links button{color:rgba(17,17,16,0.62);text-decoration:none;background:none;border:none;font:inherit;cursor:pointer;padding:4px 2px;}
+                    .nbd-links a:hover,.nbd-links button:hover{color:#111110;text-decoration:underline;}
+                    .nbd-links i{font-style:normal;color:rgba(17,17,16,0.3);}
+                    .nbd-logout{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:12px;border:1.5px solid #d43c3c;background:transparent;color:#d43c3c;font:600 .88rem/1 Inter,system-ui;cursor:pointer;transition:background .2s,color .2s;}
+                    .nbd-logout:hover{background:#d43c3c;color:#fff;}
+                    .nbd-logout svg{width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+                    @media(max-width:760px){
+                        .nbd-banner img{height:170px;}
+                        .nbd{padding:18px 16px 80px;}
+                        .nbd-stuff{grid-template-columns:1fr;}
+                        .nbd-grid{grid-template-columns:1fr 1fr;}
+                        .nbd-cols{grid-template-columns:1fr;}
+                        .nbd-acctrow{grid-template-columns:repeat(3,1fr);margin-top:14px;}
+                        .nbd-foot{flex-direction:column;text-align:center;gap:8px;padding:14px 18px;}
+                        .nbd-foot img{height:60px;}
+                        .nbd-foot-t{flex:0 0 auto;}
+                        .nbd-foot-t b{text-align:center;font-size:.95rem;}
+                        .nbd-fline{margin:6px auto 0;}
+                        .nbd-links{justify-content:center;}
+                    }
+                    </style>
+                    <div class="nbd-banner">
+                        <img src="images/upeer.avif" alt="" loading="lazy" decoding="async">
+                    </div>
+                    <div class="nbd">
+                        <h2 class="nbd-ttl">My Dashboard<span class="sp">&#10022;</span></h2>
+                        <svg class="nbd-uline" viewBox="0 0 104 8"><path d="M2 5 C 30 1, 74 1, 102 4"/><path d="M14 7 C 34 4.5, 58 4.5, 78 6.5"/></svg>
+                        <div class="nbd-user" id="dashboardUserProfile">
+                            <div class="nbd-av">${userInitial}</div>
+                            <div class="nbd-uinfo">
+                                <div class="nbd-uname">${userName}</div>
+                                <div class="nbd-usub">${isLoggedIn ? 'Your Community, Your Nexbook.' : 'Login to access all features'}</div>
+                                ${isLoggedIn ? '<span class="nbd-chip"><svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.9V17M5 11.2V16c0 1.7 3.1 3 7 3s7-1.3 7-3v-4.8"/></svg>Student</span>' : ''}
                             </div>
+                            ${isLoggedIn ? '<svg class="nbd-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>' : ''}
+                        </div>
+                        ${isLoggedIn ? '<div class="nbd-logout-drop" id="dashboardLogoutDrop"><button id="dashboardLogoutBtn" class="nbd-logout"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Logout</button></div>' : ''}
+
+                        <div class="lbl">My Stuff</div>
+                        <div class="nbd-stuff">
+                            <button id="dashboardMyOrdersBtn" class="nbd-card">
+                                <span class="nbd-cic"><svg viewBox="0 0 24 24"><path d="M6 7h12l1 14H5L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg></span>
+                                <span class="nbd-ct"><strong>My Orders</strong><small>Track your purchases</small></span>
+                                <svg class="nbd-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                            </button>
+                            <button id="dashboardMyBackpackBtn" class="nbd-card">
+                                <span class="nbd-cic"><svg viewBox="0 0 24 24"><path d="M4 9h16v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9z"/><path d="M9 9V4a3 3 0 0 1 6 0v5M8 14h8"/></svg></span>
+                                <span class="nbd-ct"><strong>My Backpack</strong><small>Saved books &amp; resources</small></span>
+                                <svg class="nbd-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                            </button>
+                            <button id="dashboardSellBookBtn" class="nbd-card">
+                                <span class="nbd-cic"><svg viewBox="0 0 24 24"><path d="M20 12l-8.5 8.5a2.1 2.1 0 0 1-3 0L3 15v-4l8.5-8.5a2.1 2.1 0 0 1 3 0L20 8v4z" transform="rotate(90 12 12)"/><circle cx="9" cy="9" r="1.4"/></svg></span>
+                                <span class="nbd-ct"><strong>My Listings</strong><small>Books you're selling</small></span>
+                                <svg class="nbd-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                            </button>
                         </div>
 
-                        <div class="grid grid-cols-1 gap-2 pt-6 border-t">
-                            <button id="dashboardMyOrdersBtn" class="w-full text-left text-lg font-semibold text-gray-700 rounded-lg px-4 py-3 hover:bg-gray-100 flex items-center gap-4 button-animation">
-                                <svg class="w-6 h-6 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" /></svg>
-                                <span>My Orders</span>
+                        <div class="lbl">Explore Nexbook</div>
+                        <div class="nbd-grid">
+                            <button id="dashboardRequestBookBtn" class="nbd-tile">
+                                <span class="nbd-tic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span>
+                                <strong>Request a Book</strong><small>Can't find a book?</small>
                             </button>
-                            <button id="dashboardMyBackpackBtn" class="w-full text-left text-lg font-semibold text-gray-700 rounded-lg px-4 py-3 hover:bg-gray-100 flex items-center gap-4 button-animation">
-                                <svg class="w-6 h-6 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9h16v11a2 2 0 01-2 2H6a2 2 0 01-2-2V9z" /><path stroke-linecap="round" stroke-linejoin="round" d="M9 9V4a3 3 0 013-3h0a3 3 0 013 3v5" /></svg>
-                                <span>My Backpack</span>
-                            </button>
-                            <button id="dashboardEditProfileBtn" class="w-full text-left text-lg font-semibold text-gray-700 rounded-lg px-4 py-3 hover:bg-gray-100 flex items-center gap-4 button-animation">
-                                <svg class="w-6 h-6 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.5L15.232 5.232z" /></svg>
-                                <span>Edit Profile</span>
-                            </button>
-                            <button id="dashboardSettingsBtn" class="w-full text-left text-lg font-semibold text-gray-700 rounded-lg px-4 py-3 hover:bg-gray-100 flex items-center gap-4 button-animation">
-                                <svg class="w-6 h-6 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><circle cx="12" cy="12" r="3" /></svg>
-                                <span>Settings</span>
-                            </button>
-                            <button id="dashboardThinklyBtn" class="w-full text-left text-lg font-semibold text-gray-700 rounded-lg px-4 py-3 hover:bg-gray-100 flex items-center gap-4 button-animation">
-                                <svg class="w-6 h-6 text-gray-500" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.898 20.562L16.25 21.75l-.648-1.188a2.25 2.25 0 01-1.47-1.47l-1.188-.648 1.188-.648a2.25 2.25 0 011.47-1.47l.648-1.188.648 1.188a2.25 2.25 0 011.47 1.47l1.188.648-1.188.648a2.25 2.25 0 01-1.47 1.47z" /></svg>
-                                <span>Ask Thinkly AI</span>
-                            </button>
-                            <a href="mailto:contact@nexbook.tech" class="w-full text-left text-lg font-semibold text-gray-700 rounded-lg px-4 py-3 hover:bg-gray-100 flex items-center gap-4 button-animation">
-                                <span class="material-symbols-outlined w-6 h-6 text-gray-500 text-2xl">support_agent</span>
-                                <span>Help & Support</span>
+                            <a href="buy-books.html" class="nbd-tile">
+                                <span class="nbd-tic"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M3 4h2l2.6 12h11.2L21 8H6"/></svg></span>
+                                <strong>Buy Books</strong><small>Discover &amp; buy from students</small>
                             </a>
-                            <button id="dashboardFeedbackBtn" class="w-full text-left text-lg font-semibold text-gray-700 rounded-lg px-4 py-3 hover:bg-gray-100 flex items-center gap-4 button-animation">
-                                <svg class="w-6 h-6 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>
-                                <span>Feedback</span>
+                            <button data-scroll-target="#academy-x" class="dashboard-scroll-btn nbd-tile">
+                                <span class="nbd-tic"><svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 11-6-11-6zM5 11.2V17c0 1.7 3.1 3 7 3s7-1.3 7-3v-5.8"/></svg></span>
+                                <strong>AcademyX Courses</strong><small>Learn. Practice. Grow.</small>
                             </button>
-                            <button id="dashboardJoinTeamBtn" class="w-full text-left text-lg font-semibold text-gray-700 rounded-lg px-4 py-3 hover:bg-gray-100 flex items-center gap-4 button-animation">
-                                <span class="material-symbols-outlined w-6 h-6 text-gray-500 text-2xl">handshake</span>
-                                <span>Join Our Team</span>
+                            <button data-scroll-target="#free-books" class="dashboard-scroll-btn nbd-tile">
+                                <span class="nbd-tic"><svg viewBox="0 0 24 24"><path d="M12 6a8 8 0 0 0-6-2.3c-1 0-2 .2-3 .5v14.3A9 9 0 0 1 6 18c2.3 0 4.4.9 6 2.3m0-14.3a8 8 0 0 1 6-2.3c1 0 2 .2 3 .5v14.3A9 9 0 0 0 18 18a9 9 0 0 0-6 2.3M12 6v14.3"/></svg></span>
+                                <strong>Free Books</strong><small>Explore free downloads</small>
                             </button>
+                            <button data-scroll-target="#gamification" class="dashboard-scroll-btn nbd-tile">
+                                <span class="nbd-tic"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.5L7 21l5-2.6L17 21l-1.5-7.5"/></svg></span>
+                                <strong>Leaderboard</strong><small>Top students &amp; contributors</small>
+                            </button>
+                            <a href="checkportal.html" target="_blank" class="nbd-tile">
+                                <span class="nbd-tic"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5.2-3.4 9.4-8 11-4.6-1.6-8-5.8-8-11V5l8-3z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span>
+                                <strong>Verify Credentials</strong><small>Verify your college ID</small>
+                            </a>
+                            <button data-scroll-target="#study-material" class="dashboard-scroll-btn nbd-tile">
+                                <span class="nbd-tic"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>
+                                <strong>Study Material</strong><small>Notes, papers &amp; resources</small>
+                            </button>
+                            <a href="coat.html" class="nbd-tile">
+                                <span class="nbd-tic"><svg viewBox="0 0 24 24"><path d="M9 3l3 2 3-2 5 4-2 3-1-1v12H7V9L6 10 4 7l5-4z"/></svg></span>
+                                <strong>Blazer &amp; Lab Coat</strong><small>Winter blazer, lab coat</small>
+                            </a>
                         </div>
 
-                        <div class="pt-6 border-t">
-                            <h4 class="px-4 pb-2 text-sm font-semibold text-gray-500 uppercase tracking-wider">Quick Navigation</h4>
-                            <div class="grid grid-cols-1 gap-2">
-                                <button data-scroll-target="#academy-x" class="dashboard-scroll-btn w-full text-left text-lg font-semibold text-gray-700 rounded-lg px-4 py-3 hover:bg-gray-100 flex items-center gap-4 button-animation">
-                                    <svg class="w-6 h-6 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.905 59.905 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0l-3.172 3.172a1 1 0 001.414 1.414l3.172-3.172m15.482 0l3.172 3.172a1 1 0 01-1.414 1.414l-3.172-3.172M12 6.072a9 9 0 01-9 9m9-9a9 9 0 009 9" /></svg>
-                                    <span>AcademyX Courses</span>
-                                </button>
-                                <button data-scroll-target="#free-books" class="dashboard-scroll-btn w-full text-left text-lg font-semibold text-gray-700 rounded-lg px-4 py-3 hover:bg-gray-100 flex items-center gap-4 button-animation">
-                                    <svg class="w-6 h-6 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" /></svg>
-                                    <span>Free Books</span>
-                                </button>
-                                <button data-scroll-target="#gamification" class="dashboard-scroll-btn w-full text-left text-lg font-semibold text-gray-700 rounded-lg px-4 py-3 hover:bg-gray-100 flex items-center gap-4 button-animation">
-                                    <span class="material-symbols-outlined w-6 h-6 text-gray-500 text-2xl">social_leaderboard</span>
-                                    <span>Leaderboard</span>
-                                </button>
-                                <button data-scroll-target="#about-us" class="dashboard-scroll-btn w-full text-left text-lg font-semibold text-gray-700 rounded-lg px-4 py-3 hover:bg-gray-100 flex items-center gap-4 button-animation">
-                                    <svg class="w-6 h-6 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 9h3.75M15 12h3.75M15 15h3.75M4.5 19.5h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z" /></svg>
-                                    <span>About Us</span>
-                                </button>
-                                <a href="checkportal.html" target="_blank" class="w-full text-left text-lg font-semibold text-gray-700 rounded-lg px-4 py-3 hover:bg-gray-100 flex items-center gap-4 button-animation">
-                                    <span class="material-symbols-outlined w-6 h-6 text-gray-500 text-2xl">verified</span>
-                                    <span>Verify Credentials</span>
-                                </a>
-                                <a href="coat.html" class="w-full text-left text-lg font-semibold text-gray-700 rounded-lg px-4 py-3 hover:bg-gray-100 flex items-center gap-4 button-animation">
-                                    <span class="material-symbols-outlined w-6 h-6 text-gray-500 text-2xl">checkroom</span>
-                                    <span>Winter Blazer / Lab Coat</span>
-                                </a>
-                                <button data-scroll-target="#study-material" class="dashboard-scroll-btn w-full text-left text-lg font-semibold text-gray-700 rounded-lg px-4 py-3 hover:bg-gray-100 flex items-center gap-4 button-animation">
-                                    <span class="material-symbols-outlined w-6 h-6 text-gray-500 text-2xl">globe_book</span>
-                                    <span>Study Material</span>
-                                </button>
-                                <a href="https://nexamigo.tech" target="_blank" rel="noopener noreferrer" class="w-full text-left text-lg font-semibold text-gray-700 rounded-lg px-4 py-3 hover:bg-gray-100 flex items-center gap-4 button-animation">
-                                    <span class="font-bold text-xl">NeX</span>
-                                    <span>Explore NeX</span>
-                                </a>
-                                <div class="pt-2 border-t">
-                                    <a href="https://t.me/TheNexbook" target="_blank" rel="noopener noreferrer" class="w-full text-left text-lg font-semibold text-gray-700 rounded-lg px-4 py-3 hover:bg-gray-100 flex items-center gap-4 button-animation">
-                                        <svg class="w-6 h-6 text-blue-500" viewBox="0 0 24 24" fill="currentColor">
-                                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
-                                        </svg>
-                                        <span>Join Telegram Group</span>
+                        <div class="nbd-cols">
+                            <div>
+                                <div class="lbl">Community</div>
+                                <div class="nbd-comm">
+                                    <a href="https://nexamigo.tech" target="_blank" rel="noopener noreferrer" class="nbd-card">
+                                        <span class="nbd-cic"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+                                        <span class="nbd-ct"><strong>NeX Community</strong><small>Connect. Share. Learn together.</small></span>
+                                        <svg class="nbd-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
                                     </a>
-                                    <a href="https://whatsapp.com/channel/0029Vb7L6w50VycNRgg99Q1o" target="_blank" rel="noopener noreferrer" class="w-full text-left text-lg font-semibold text-gray-700 rounded-lg px-4 py-3 hover:bg-gray-100 flex items-center gap-4 button-animation">
-                                        <svg class="w-6 h-6 text-green-500" viewBox="0 0 24 24" fill="currentColor">
-                                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-                                        </svg>
-                                        <span>Join WhatsApp Group</span>
+                                    <a href="https://t.me/TheNEXBOOK" target="_blank" rel="noopener noreferrer" class="nbd-card">
+                                        <span class="nbd-cic"><svg viewBox="0 0 24 24"><path d="M22 3L2 10.5l6 2M22 3l-4 17-8.5-7.5M22 3L8 12.5v6l3.5-4"/></svg></span>
+                                        <span class="nbd-ct"><strong>Join Telegram</strong><small>Stay updated</small></span>
+                                        <svg class="nbd-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                                    </a>
+                                    <a href="https://whatsapp.com/channel/0029Vb7L6w50VycNRgg99Q1o" target="_blank" rel="noopener noreferrer" class="nbd-card">
+                                        <span class="nbd-cic"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 10c.5 2.5 2.5 4.5 5 5l1.5-1.5"/></svg></span>
+                                        <span class="nbd-ct"><strong>Join WhatsApp</strong><small>Campus groups</small></span>
+                                        <svg class="nbd-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
                                     </a>
                                 </div>
                             </div>
-                        </div>
-
-                        <div class="pt-6 border-t">
-                            <h4 class="px-4 pb-2 text-sm font-semibold text-gray-500 uppercase tracking-wider">Legal</h4>
-                            <div class="grid grid-cols-1 gap-2">
-                                <a href="terms-and-conditions.html" target="_blank" class="w-full text-left text-lg font-semibold text-gray-700 rounded-lg px-4 py-3 hover:bg-gray-100 flex items-center gap-4 button-animation">
-                                    <svg class="w-6 h-6 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25zM6.75 12h.008v.008H6.75V12zm0 3h.008v.008H6.75V15zm0 3h.008v.008H6.75V18z" /></svg>
-                                    <span>Terms & Conditions</span>
-                                </a>
-                                <a href="privacy-policy.html" target="_blank" class="w-full text-left text-lg font-semibold text-gray-700 rounded-lg px-4 py-3 hover:bg-gray-100 flex items-center gap-4 button-animation">
-                                    <svg class="w-6 h-6 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" /></svg>
-                                    <span>Privacy Policy</span>
-                                </a>
+                            <div>
+                                <div class="lbl">Account &amp; Support</div>
+                                <div class="nbd-acctrow">
+                                    <button id="dashboardEditProfileBtn" class="nbd-acct">
+                                        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+                                        <span>Edit Profile</span>
+                                    </button>
+                                    <button id="dashboardSettingsBtn" class="nbd-acct">
+                                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                                        <span>Settings</span>
+                                    </button>
+                                    <a href="mailto:contact@nexbook.tech" class="nbd-acct">
+                                        <svg viewBox="0 0 24 24"><path d="M3 13a9 9 0 0 1 18 0"/><path d="M3 13v4a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2zM21 13v4a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2zM18 19a3 3 0 0 1-3 3h-2"/></svg>
+                                        <span>Help &amp; Support</span>
+                                    </a>
+                                    <button id="dashboardFeedbackBtn" class="nbd-acct">
+                                        <svg viewBox="0 0 24 24"><path d="M21 12c0 4.4-4 8-9 8a10 10 0 0 1-4.3-1L3 20l1.4-3.7A7.4 7.4 0 0 1 3 12c0-4.4 4-8 9-8s9 3.6 9 8z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg>
+                                        <span>Feedback</span>
+                                    </button>
+                                    <button id="dashboardJoinTeamBtn" class="nbd-acct">
+                                        <svg viewBox="0 0 24 24"><path d="M11 17l-1.5 1.5a2.1 2.1 0 0 1-3 -3L11 11l3-3 5.5 1 2 2.5-3 3-4-1"/><path d="M2.5 11.5L8 6l4 1"/></svg>
+                                        <span>Join Our Team</span>
+                                    </button>
+                                </div>
                             </div>
                         </div>
-
-                        <div class="pt-6 border-t">
-                            <button id="dashboardLogoutBtn" class="w-full text-lg font-semibold text-red-600 bg-red-50 rounded-lg px-4 py-3 hover:bg-red-100 text-left flex items-center gap-4 button-animation">
-                                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
-                                <span>Logout</span>
-                            </button>
+                    </div>
+                    <div class="nbd-foot">
+                        <img src="images/footerdashboard.avif" alt="" loading="lazy" decoding="async">
+                        <div class="nbd-foot-t">
+                            <b>Learning together.<br>Growing together.</b>
+                            <svg class="nbd-fline" viewBox="0 0 88 7"><path d="M2 4.5 C 26 1.5, 62 1.5, 86 4"/></svg>
+                        </div>
+                        <div class="nbd-links">
+                            <a href="terms-and-conditions.html" target="_blank">Terms &amp; Conditions</a><i>&middot;</i>
+                            <a href="privacy-policy.html" target="_blank">Privacy Policy</a><i>&middot;</i>
+                            <button data-scroll-target="#about-us" class="dashboard-scroll-btn">About Us</button>
                         </div>
                     </div>
                 `;
 
-                // 🔥 THIS IS THE FIX: Event Delegation on Parent Container
-                // Instead of adding listeners to each ID, we listen to the whole container
-                profileDashboardContent.onclick = (e) => {
-                    const button = e.target.closest('button');
-                    if (!button) return; // If click was not on a button, ignore
-
-                    // Check which button was clicked by ID
-                    if (button.id === 'dashboardMyOrdersBtn') {
-                        renderOrdersModal(window.currentUser);
-                        ModalManager.open('myOrdersModal');
-                    } else if (button.id === 'dashboardMyBackpackBtn') {
-                        renderBackpackModal(window.currentUser);
-                        ModalManager.open('myBackpackModal');
-                    } else if (button.id === 'dashboardEditProfileBtn') {
-                        ModalManager.open('myBackpackModal');
-                        renderEditProfileModal(window.currentUser);
-                    }
-                    else if (button.id === 'dashboardSettingsBtn') {
-                        renderSettingsModal();
-                    }
-                    else if (button.id === 'dashboardThinklyBtn') {
-                        ModalManager.closeUI('profileDashboardModal');
-                        const thinklyHero = document.getElementById('thinkly-ai-hero');
-                        if (thinklyHero) {
-                            thinklyHero.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                            setTimeout(() => thinklyHero.querySelector('#mainContainer')?.classList.add('UAbVe'), 500);
-                        }
-                    }
-                    else if (button.id === 'dashboardFeedbackBtn') {
-                        renderFeedbackModal();
-                    }
-                    else if (button.id === 'dashboardJoinTeamBtn') {
-                        ModalManager.open('joinUsModal');
-                    }
-                    else if (button.id === 'dashboardLogoutBtn') {
-                        ModalManager.open('logoutConfirmModal');
-                    }
-                    
-                    // Handle Quick Navigation Buttons (with data-scroll-target)
-                    if (button.classList.contains('dashboard-scroll-btn')) {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        const target = button.dataset.scrollTarget;
-                        ModalManager.closeUI('profileDashboardModal');
-                        ModalManager.currentOpenModal = null;
-                        setTimeout(() => {
-                            document.querySelector(target)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                        }, 150);
-                    }
+            // User profile tap - toggle logout dropdown
+            const userProfile = document.getElementById('dashboardUserProfile');
+            if (userProfile && isLoggedIn) {
+                userProfile.onclick = (e) => {
+                    e.stopPropagation();
+                    userProfile.classList.toggle('is-open');
+                    const drop = document.getElementById('dashboardLogoutDrop');
+                    if (drop) drop.classList.toggle('is-open');
                 };
+            }
 
-            } else {
-                // Logged-out view
-                profileDashboardContent.innerHTML = `
-                    <div class="text-center space-y-4">
-                        <svg class="mx-auto h-16 w-16 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
-                        <h3 class="text-xl font-bold">Join the Community</h3>
-                        <p class="text-gray-600">Login or create an account to manage your orders, backpack, and listings.</p>
-                        <button id="dashboardLoginBtn" class="w-full h-12 text-lg bg-black text-white rounded-lg font-semibold button-animation">Login / Register</button>
-                    </div>
-                `;
-                
-                // Attach login listener directly here since it's static
-                const loginBtn = document.getElementById('dashboardLoginBtn');
-                if(loginBtn) {
-                    loginBtn.onclick = () => {
+            // Auth gate helper
+            const requireAuth = (fn) => {
+                if (!window.currentUser) {
+                    ModalManager.closeUI('profileDashboardModal');
+                    ModalManager.currentOpenModal = null;
+                    setTimeout(() => {
                         renderAuthView('login');
                         ModalManager.open('authModal');
-                    };
+                    }, 200);
+                    return;
                 }
-            }
+                fn();
+            };
+
+            // Event Delegation on Parent Container
+            profileDashboardContent.onclick = (e) => {
+                if (e.target.closest('#dashboardUserProfile') || e.target.closest('#dashboardLogoutDrop')) return;
+
+                const button = e.target.closest('button');
+                if (!button) return;
+
+                if (button.id === 'dashboardMyOrdersBtn') {
+                    requireAuth(() => { renderOrdersModal(window.currentUser); ModalManager.open('myOrdersModal'); });
+                } else if (button.id === 'dashboardMyBackpackBtn') {
+                    requireAuth(() => { renderBackpackModal(window.currentUser); ModalManager.open('myBackpackModal'); });
+                } else if (button.id === 'dashboardEditProfileBtn') {
+                    requireAuth(() => { ModalManager.open('myBackpackModal'); renderEditProfileModal(window.currentUser); });
+                } else if (button.id === 'dashboardSettingsBtn') {
+                    requireAuth(() => { renderSettingsModal(); });
+                } else if (button.id === 'dashboardSellBookBtn') {
+                    requireAuth(() => {
+                        ModalManager.closeUI('profileDashboardModal');
+                        ModalManager.currentOpenModal = null;
+                        setTimeout(() => document.getElementById('sellBookBtnHero')?.click(), 200);
+                    });
+                } else if (button.id === 'dashboardRequestBookBtn') {
+                    requireAuth(() => { ModalManager.open('requestModal'); });
+                } else if (button.id === 'dashboardFeedbackBtn') {
+                    requireAuth(() => { renderFeedbackModal(); });
+                } else if (button.id === 'dashboardJoinTeamBtn') {
+                    requireAuth(() => { ModalManager.open('joinUsModal'); });
+                } else if (button.id === 'dashboardLogoutBtn') {
+                    ModalManager.open('logoutConfirmModal');
+                }
+
+                if (button.classList.contains('dashboard-scroll-btn')) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const target = button.dataset.scrollTarget;
+                    ModalManager.closeUI('profileDashboardModal');
+                    ModalManager.currentOpenModal = null;
+                    setTimeout(() => {
+                        document.querySelector(target)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }, 150);
+                }
+            };
         }
 
         // --- NEW: Moved setButtonLoading to global scope ---
@@ -4541,7 +4633,9 @@
                 const renderChat = () => {
                     chatOutput.innerHTML = '';
                     expandedChatOutput.innerHTML = '';
-                    
+                    const welcomeHero = document.getElementById('thinklyWelcomeHero');
+                    if (welcomeHero) welcomeHero.style.display = chatHistory.length ? 'none' : '';
+
                     chatHistory.forEach((msg, index) => {
                         const messageEl = document.createElement('div');
                         if (msg.type === 'user') {
@@ -5125,27 +5219,7 @@
                     }, 1200);
                 });
 
-                // Expand/Collapse/Clear logic
-                // Quick Pills Click Handler (For Expanded View Only)
-                document.querySelectorAll('.ai-pill').forEach(pill => {
-                    pill.addEventListener('click', (e) => {
-                        e.stopPropagation();
-                        const pillText = pill.getAttribute('data-pill') || pill.textContent || '';
-                        const pillKey = pill.dataset.key || getPillKey(pillText);
-
-                        if (expandedSearchInput && pillKey) {
-                            expandedSearchInput.dataset.key = pillKey;
-                            // expandedSearchInput.value = pillText; // Removed per user request
-                        }
-
-                        // Hide pills after selection
-                        const expandedPills = document.getElementById('expandedQuickPills');
-                        if (expandedPills) expandedPills.style.display = 'none';
-                        
-                        // Trigger send in expanded view
-                        handleSend(expandedSearchInput || searchInput, expandedSendButton, true, pillText);
-                    });
-                });
+                // Pills are bound once in setupPillListeners() — no duplicate binding here
                 
                 expandButton.addEventListener('click', (e) => {
                     e.preventDefault();
