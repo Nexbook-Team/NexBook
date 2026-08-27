@@ -9,18 +9,13 @@
         }
         
         html {
-            scroll-behavior: auto !important;
+            scroll-behavior: smooth;
             scrollbar-gutter: stable;
         }
 
         body {
             -webkit-overflow-scrolling: touch;
             overscroll-behavior-y: contain;
-        }
-        
-        /* Smooth scroll only where needed */
-        .smooth-scroll {
-            scroll-behavior: smooth;
         }
 
         /* Hide ugly scrollbars (Apple style) */
@@ -106,16 +101,12 @@
         .scroll-float-text { display: inline-block; font-size: clamp(4rem, 15vw, 15rem); font-weight: 700; text-align: center; line-height: 1; }
         .char { display: inline-block; }
         html {
-            /* NEW: Prevent horizontal scrolling */
             overflow-x: hidden;
             height: auto;
-            overscroll-behavior-y: auto; /* Enable pull-to-refresh */
         }
         body {
             overflow-x: hidden;
             height: auto;
-            overscroll-behavior-y: auto; /* Enable pull-to-refresh */
-            /* FIX: Removed scroll-padding-top to prevent auto-scroll on layout shift */
             scroll-padding-top: 0 !important;
         }
         /* UPDATED: Apply new font styles */

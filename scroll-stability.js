@@ -78,12 +78,14 @@ window.onpopstate = null;
             const currentY = e.touches[0].pageY;
             pullDistance = currentY - startY;
 
-            if (pullDistance > 0 && window.scrollY === 0) {
-                e.preventDefault();
+            if (pullDistance > 10 && window.scrollY === 0) {
+                if (e.cancelable) e.preventDefault();
                 const progress = Math.min(pullDistance / pullThreshold, 1);
                 const indicatorTop = -60 + (progress * 70);
                 refreshIndicator.style.top = `${indicatorTop}px`;
                 refreshIndicator.style.transform = `translateX(-50%) rotate(${progress * 360}deg)`;
+            } else if (pullDistance <= 0) {
+                isPulling = false;
             }
         }
 
