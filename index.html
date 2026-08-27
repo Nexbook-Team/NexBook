@@ -88,16 +88,17 @@
     <link rel="prefetch" href="images/Claude%20Academy/0dca448548420a9b473b0a3a6f4fed630d5ac920d6b3825a7df990f815225998.avif" as="image">
     <!-- Compiled Tailwind CSS (replaces CDN, eliminates render-blocking JS) -->
     <link rel="stylesheet" href="tailwind-build.css">
-    <!-- NEXBOOK design system — loaded async (below-the-fold, not needed for first paint) -->
-    <link rel="stylesheet" href="premium.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="premium-v2.css" media="print" onload="this.media='all'">
+    <!-- NEXBOOK design system — premium.css is critical (hero layout) -->
+    <link rel="stylesheet" href="premium.css">
+    <link rel="stylesheet" href="premium-v2.css">
+    <!-- Below-the-fold premium styles — loaded async -->
     <link rel="stylesheet" href="premium-v3.css" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="premium-v4.css" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="premium-v5.css" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="premium-intro.css" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="premium-scenes.css" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="premium-v6.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="premium-v7.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="premium-v7.css">
     <!-- Firebase SDK (defer = downloaded in parallel, executes after HTML parsed → no render-block) -->
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js" defer></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js" defer></script>
