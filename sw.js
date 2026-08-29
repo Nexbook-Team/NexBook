@@ -1,5 +1,5 @@
 // Nexbook Ultra-Fast Cache - v8.0
-const CACHE_NAME = 'nexbook-cache-v137';
+const CACHE_NAME = 'nexbook-cache-v138';
 
 
 const ASSETS_TO_CACHE = [
