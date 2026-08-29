@@ -3,17 +3,15 @@
 
 /* ---- Moved from index.html style block #1 ---- */
 /* ================= Apple-Style Scrolling ================= */
-        html, body {
-            min-height: 100%;
-            overflow-x: hidden;
-        }
-        
         html {
+            min-height: 100%;
             scroll-behavior: auto;
             scrollbar-gutter: stable;
         }
 
         body {
+            min-height: 100%;
+            overflow-x: hidden;
             -webkit-overflow-scrolling: touch;
             overscroll-behavior-y: contain;
         }

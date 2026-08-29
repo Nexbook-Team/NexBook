@@ -186,6 +186,7 @@ window.closeThinklyAI = function () {
     document.body.style.width = '';
     document.documentElement.style.overflow = '';
     document.body.style.overflow = '';
+    document.body.style.overflowY = 'auto';
     document.documentElement.style.removeProperty('--thinkly-visible-height');
 
     // Restore saved scroll position (not always top — preserves where user was)
@@ -262,7 +263,6 @@ document.documentElement.classList.add('loading');
 
 // Force scroll unlock on DOMContentLoaded
 window.addEventListener('DOMContentLoaded', () => {
-    document.documentElement.style.overflowY = 'auto';
     document.body.style.overflowY = 'auto';
 });
 
@@ -327,6 +327,7 @@ window.addEventListener('DOMContentLoaded', () => {
                     } else {
                         document.documentElement.style.overflow = '';
                         document.body.style.overflow = '';
+                        document.body.style.overflowY = 'auto';
                         document.body.style.position = '';
                         document.body.style.width = '';
                     }

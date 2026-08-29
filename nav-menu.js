@@ -531,6 +531,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // ✅ Restore scroll
             document.documentElement.style.overflow = '';
             document.body.style.overflow = '';
+            document.body.style.overflowY = 'auto';
             document.documentElement.style.removeProperty('--thinkly-visible-height');
             const savedScroll = window.thinklyScrollPosition || 0;
             window.scrollTo(0, savedScroll);
@@ -560,6 +561,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.classList.remove('modal-open');
         document.documentElement.style.overflow = '';
         document.body.style.overflow = '';
+        document.body.style.overflowY = 'auto';
         document.documentElement.style.removeProperty('--thinkly-visible-height');
 
         if (mobileNav) mobileNav.style.display = '';

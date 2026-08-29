@@ -107,6 +107,7 @@ window.openModalWithFreeze = function () {
 window.closeModalWithRestore = function () {
     document.body.classList.remove('modal-open');
     document.body.style.overflow = '';
+    document.body.style.overflowY = 'auto';
     document.body.style.position = '';
     document.body.style.top = '';
     document.body.style.left = '';
