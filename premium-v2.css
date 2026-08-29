@@ -25,7 +25,7 @@
 [data-course="pg"]   { --course: var(--c-pg); }
 
 /* ---------- 1. Smooth scroll + thin ink scrollbar ---------- */
-html { scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: rgba(17,17,16,0.28) transparent; }
+html { scroll-behavior: auto; scrollbar-width: thin; scrollbar-color: rgba(17,17,16,0.28) transparent; }
 html::-webkit-scrollbar { width: 8px; height: 8px; }
 html::-webkit-scrollbar-track { background: transparent; }
 html::-webkit-scrollbar-thumb { background: rgba(17,17,16,0.22); border-radius: 999px; border: 2px solid var(--paper); }
