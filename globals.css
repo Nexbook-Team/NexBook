@@ -99,7 +99,6 @@
         .scroll-float-text { display: inline-block; font-size: clamp(4rem, 15vw, 15rem); font-weight: 700; text-align: center; line-height: 1; }
         .char { display: inline-block; }
         html {
-            overflow-x: hidden;
             height: auto;
         }
         body {
