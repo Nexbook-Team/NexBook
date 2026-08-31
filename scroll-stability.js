@@ -69,6 +69,7 @@ window.onpopstate = null;
             if (window.scrollY === 0 && !document.querySelector('.modal-overlay:not(.hidden)')) {
                 startY = e.touches[0].pageY;
                 isPulling = true;
+                document.addEventListener('touchmove', handleTouchMove, { passive: false });
             }
         }
 
@@ -86,14 +87,15 @@ window.onpopstate = null;
                 refreshIndicator.style.transform = `translateX(-50%) rotate(${progress * 360}deg)`;
             } else if (pullDistance <= 0) {
                 isPulling = false;
+                document.removeEventListener('touchmove', handleTouchMove);
             }
         }
 
         function handleTouchEnd() {
+            document.removeEventListener('touchmove', handleTouchMove);
             if (!isPulling) return;
 
             if (pullDistance >= pullThreshold) {
-                // Trigger refresh
                 refreshIndicator.style.top = '20px';
                 setTimeout(() => {
                     window.location.reload();
@@ -108,7 +110,6 @@ window.onpopstate = null;
         }
 
         document.addEventListener('touchstart', handleTouchStart, { passive: true });
-        document.addEventListener('touchmove', handleTouchMove, { passive: false });
         document.addEventListener('touchend', handleTouchEnd);
     })();
 
@@ -185,6 +186,7 @@ window.closeThinklyAI = function () {
     document.body.style.width = '';
     document.documentElement.style.overflow = '';
     document.body.style.overflow = '';
+    document.body.style.overflowY = 'auto';
     document.documentElement.style.removeProperty('--thinkly-visible-height');
 
     // Restore saved scroll position (not always top — preserves where user was)
@@ -261,9 +263,7 @@ document.documentElement.classList.add('loading');
 
 // Force scroll unlock on DOMContentLoaded
 window.addEventListener('DOMContentLoaded', () => {
-    document.documentElement.style.overflowY = 'auto';
     document.body.style.overflowY = 'auto';
-    document.body.style.touchAction = 'pan-y';
 });
 
 // === Block 50 ===
@@ -327,6 +327,7 @@ window.addEventListener('DOMContentLoaded', () => {
                     } else {
                         document.documentElement.style.overflow = '';
                         document.body.style.overflow = '';
+                        document.body.style.overflowY = 'auto';
                         document.body.style.position = '';
                         document.body.style.width = '';
                     }

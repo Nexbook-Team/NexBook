@@ -35,6 +35,11 @@
         if (locked) {
             lockedPageScrollX = window.scrollX;
             lockedPageScrollY = window.scrollY;
+            document.addEventListener('touchmove', preventBackgroundScroll, { passive: false, capture: true });
+            document.addEventListener('wheel', preventBackgroundScroll, { passive: false, capture: true });
+        } else {
+            document.removeEventListener('touchmove', preventBackgroundScroll, { capture: true });
+            document.removeEventListener('wheel', preventBackgroundScroll, { capture: true });
         }
 
         root.classList.toggle('thinkly-keyboard-open', locked);
@@ -222,8 +227,6 @@
             syncKeyboardViewport();
         }
     }, true);
-    document.addEventListener('touchmove', preventBackgroundScroll, { passive: false, capture: true });
-    document.addEventListener('wheel', preventBackgroundScroll, { passive: false, capture: true });
     window.addEventListener('scroll', restoreLockedPageScroll, true);
 
     if ('MutationObserver' in window) {

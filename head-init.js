@@ -105,8 +105,15 @@ window.openModalWithFreeze = function () {
 };
 
 window.closeModalWithRestore = function () {
-    if (!document.body.classList.contains('modal-open')) return;
     document.body.classList.remove('modal-open');
+    document.body.style.overflow = '';
+    document.body.style.overflowY = 'auto';
+    document.body.style.position = '';
+    document.body.style.top = '';
+    document.body.style.left = '';
+    document.body.style.right = '';
+    document.body.style.width = '';
+    document.documentElement.style.overflow = '';
 };
 
 // === Block 4 ===

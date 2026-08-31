@@ -3,17 +3,15 @@
 
 /* ---- Moved from index.html style block #1 ---- */
 /* ================= Apple-Style Scrolling ================= */
-        html, body {
-            min-height: 100%;
-            overflow-x: hidden;
-        }
-        
         html {
+            min-height: 100%;
             scroll-behavior: auto;
             scrollbar-gutter: stable;
         }
 
         body {
+            min-height: 100%;
+            overflow-x: hidden;
             -webkit-overflow-scrolling: touch;
             overscroll-behavior-y: contain;
         }
@@ -101,7 +99,6 @@
         .scroll-float-text { display: inline-block; font-size: clamp(4rem, 15vw, 15rem); font-weight: 700; text-align: center; line-height: 1; }
         .char { display: inline-block; }
         html {
-            overflow-x: hidden;
             height: auto;
         }
         body {
