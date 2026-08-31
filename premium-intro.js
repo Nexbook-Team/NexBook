@@ -145,7 +145,7 @@
         function finish(done, go) {
             LS.set('nb-intro-done', '1'); LS.set('nb-intro-at', String(Date.now())); if (state.course) LS.set('nb-course', state.course); if (state.year) LS.set('nb-year', state.year); if (state.name) LS.set('nb-name', state.name);
             const bag = $('.nb-bag') || $('#authBtn'); if (done && bag && !reduceMotion) { const r = book.getBoundingClientRect(), b = bag.getBoundingClientRect(); book.style.setProperty('--dx', `${b.left + b.width / 2 - (r.left + r.width / 2)}px`); book.style.setProperty('--dy', `${b.top + b.height / 2 - (r.top + r.height / 2)}px`); book.classList.add('closing'); }
-            root.classList.add('is-leaving'); setTimeout(() => { root.remove(); document.documentElement.style.overflow = ''; personalise(); if (done) coach(); route(go); }, 850);
+            root.classList.add('is-leaving'); setTimeout(() => { root.remove(); document.documentElement.style.overflow = ''; document.body.style.overflow = ''; document.body.style.overflowY = ''; document.body.classList.remove('modal-open'); personalise(); if (done) coach(); route(go); }, 850);
         }
         // open the cover
         scenes[0].classList.add('is-active'); const cover = $('.nbb-cover', root), coverL = $('.nbb-cover-left', root);
@@ -237,7 +237,7 @@
         </div>`;
         document.body.appendChild(t);
         requestAnimationFrame(() => requestAnimationFrame(() => t.classList.add('is-in')));
-        const dismiss = (open) => { t.classList.add('is-out'); setTimeout(() => t.remove(), 550); if (open) { setTimeout(build, 300); } else { LS.set('nb-intro-done', '1'); } };
+        const dismiss = (open) => { t.classList.add('is-out'); setTimeout(() => { t.remove(); document.documentElement.style.overflow = ''; document.body.style.overflow = ''; document.body.style.overflowY = ''; document.body.classList.remove('modal-open'); }, 550); if (open) { setTimeout(build, 300); } else { LS.set('nb-intro-done', '1'); } };
         $('.tzr', t).addEventListener('click', () => dismiss(true));
         $('.x', t).addEventListener('click', (e) => { e.stopPropagation(); dismiss(false); });
         $('.tzr-dim', t).addEventListener('click', (e) => { e.stopPropagation(); dismiss(false); });

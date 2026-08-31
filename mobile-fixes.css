@@ -193,7 +193,7 @@
 
 /* Prevent horizontal overflow on all mobile widths */
 @media (max-width: 767px) {
-    html, body {
+    body {
         overflow-x: hidden;
     }
     main {

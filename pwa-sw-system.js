@@ -625,66 +625,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-// === Block 28 ===
+// === Block 28 === (old thin install popup removed — using new #pwa-install-popup instead)
 document.addEventListener('DOMContentLoaded', () => {
-    let deferredPrompt;
     const pwaPopup = document.getElementById('pwaInstallPopup');
-    const installBtn = document.getElementById('pwaInstallBtn');
-    const closeBtn = document.getElementById('pwaCloseBtn');
-    let autoCloseTimer;
-
-    // Function to hide the popup smoothly
-    function hidePwaPopup() {
-        pwaPopup.classList.add('translate-y-[150%]');
-        pwaPopup.classList.remove('translate-y-0');
-        setTimeout(() => { pwaPopup.classList.add('hidden'); }, 500);
-    }
-
-    // Function to show the popup and set 4-second auto-close timer
-    function showPwaPopup() {
-        if (sessionStorage.getItem('pwaDismissed') || sessionStorage.getItem('pwaShownThisSession')) return;
-        if (window.matchMedia('(display-mode: standalone)').matches) return;
-
-        console.log("🎉 [PWA] Showing install popup");
-        sessionStorage.setItem('pwaShownThisSession', 'true');
-
-        pwaPopup.classList.remove('hidden');
-        setTimeout(() => {
-            pwaPopup.classList.remove('translate-y-[150%]');
-            pwaPopup.classList.add('translate-y-0');
-        }, 10);
-
-        // Auto close after 4 seconds
-        autoCloseTimer = setTimeout(() => { hidePwaPopup(); }, 4000);
-    }
-
-    // 1. Capture the install prompt event
-    window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredPrompt = e;
-        console.log("✅ [PWA] Ready to install");
-        showPwaPopup();
-    });
-
-    // 3. Install Button Click
-    installBtn.addEventListener('click', async () => {
-        if (deferredPrompt) {
-            console.log("📲 [PWA] User clicked Install");
-            deferredPrompt.prompt();
-            const { outcome } = await deferredPrompt.userChoice;
-            console.log(`✅ [PWA] User response: ${outcome}`);
-            deferredPrompt = null;
-            hidePwaPopup();
-        }
-    });
-
-    // 4. Close Button Click
-    closeBtn.addEventListener('click', () => {
-        clearTimeout(autoCloseTimer);
-        console.log("❌ [PWA] User dismissed install popup");
-        hidePwaPopup();
-        sessionStorage.setItem('pwaDismissed', 'true');
-    });
+    if (!pwaPopup) return;
 
     // 5. Backdrop Click - close when clicking outside the card
     if (pwaPopup) {
