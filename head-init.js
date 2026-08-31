@@ -43,17 +43,8 @@ function saveScroll() {
     }, 150);
 }
 
-// Save scroll position continuously
-let ticking = false;
-window.addEventListener("scroll", () => {
-    if (!ticking) {
-        window.requestAnimationFrame(() => {
-            saveScroll();
-            ticking = false;
-        });
-        ticking = true;
-    }
-}, { passive: true });
+// Save scroll position — debounced to avoid work every frame
+window.addEventListener("scroll", saveScroll, { passive: true });
 
 // 🔥 RESTORE SCROLL ON DOM READY (No forced top jump)
 document.addEventListener('DOMContentLoaded', () => {

@@ -30,7 +30,6 @@ html::-webkit-scrollbar { width: 8px; height: 8px; }
 html::-webkit-scrollbar-track { background: transparent; }
 html::-webkit-scrollbar-thumb { background: rgba(17,17,16,0.22); border-radius: 999px; border: 2px solid var(--paper); }
 html::-webkit-scrollbar-thumb:hover { background: rgba(17,17,16,0.45); }
-html.nb-scrolling body { pointer-events: auto; }
 
 /* ---------- 2. Page-load choreography (hero) ---------- */
 @keyframes nbRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }

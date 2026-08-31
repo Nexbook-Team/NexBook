@@ -7,13 +7,14 @@
             min-height: 100%;
             scroll-behavior: auto;
             scrollbar-gutter: stable;
+            -webkit-overflow-scrolling: touch;
         }
 
         body {
             min-height: 100%;
             overflow-x: hidden;
             -webkit-overflow-scrolling: touch;
-            overscroll-behavior-y: contain;
+            overscroll-behavior-y: none;
         }
 
         /* Hide ugly scrollbars (Apple style) */
@@ -21,7 +22,7 @@
             width: 0;
             height: 0;
         }
-        
+
         /* Preload Guard - Disable animations on initial load */
         .preload * {
             animation: none !important;
@@ -187,7 +188,6 @@
         .expandable-content-wrapper {
             overflow: hidden;
             transition: max-height 0.5s cubic-bezier(0.23, 1, 0.32, 1); /* Apple-like easing */
-            will-change: max-height;
         }
         /* Show only 4 cards by default across all sections, rest hidden until expanded */
         #course-selection-container-wrapper:not([data-expanded="true"]) > .grid > *:nth-child(n+5),
@@ -207,23 +207,29 @@
 /* ========================================================= */
 
 /* Defer rendering of off-screen sections to free up main thread during load */
-#free-books, 
-#browse-courses, 
-#college-essentials, 
-#academy-x, 
-#study-material, 
-#how-it-works, 
-#gamification, 
-#safety, 
-#join, 
+#free-books,
+#browse-courses,
+#college-essentials,
+#academy-x,
+#study-material,
+#how-it-works,
+#gamification,
+#safety,
+#join,
 #about-us {
     content-visibility: auto;
     contain-intrinsic-size: auto 800px;
 }
 
-/* Force hardware acceleration for commonly scrolling or animating elements */
-nav, .mobile-nav-container, .modal-content-box, #mobileMenu {
+/* Promote fixed/sticky elements to their own compositor layer to avoid repaints during scroll */
+#navbarI, .mobile-nav-container {
     will-change: transform;
+    backface-visibility: hidden;
+}
+
+/* Ensure images decode off-thread and don't block the compositor during fast scroll */
+img[loading="lazy"] {
+    decoding: async;
 }
 
         /* --- NEW: Generic Button Styles --- */
@@ -415,13 +421,15 @@ nav, .mobile-nav-container, .modal-content-box, #mobileMenu {
         
         .scroll-reveal {
             opacity: 0;
-            transform: translateY(30px);
+            transform: translateY(30px) translateZ(0);
             transition: opacity 0.6s ease-out, transform 0.6s ease-out;
             transition-delay: 0.2s;
+            will-change: opacity, transform;
         }
         .scroll-reveal.visible {
             opacity: 1;
-            transform: translateY(0);
+            transform: translateY(0) translateZ(0);
+            will-change: auto;
         }
         
         /* NEW Free Books UI styles */
