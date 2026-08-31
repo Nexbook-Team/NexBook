@@ -210,7 +210,7 @@
 .nbca__marq::before { left: 0; background: linear-gradient(90deg, #f9f3e4 15%, rgba(249,243,228,0)); }
 .nbca__marq::after { right: 0; background: linear-gradient(270deg, #f8f1e0 15%, rgba(248,241,224,0)); }
 .nbca__track { display: flex; gap: 14px; width: max-content; animation: nbcaScroll 34s linear infinite; }
-.nbca:hover .nbca__track { animation-play-state: paused; }
+@media (hover: hover) { .nbca:hover .nbca__track { animation-play-state: paused; } }
 @keyframes nbcaScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 html.nb-no-motion .nbca__track { animation: none; }
 .nbca__mini {

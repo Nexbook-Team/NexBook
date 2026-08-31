@@ -240,7 +240,7 @@
     }
 
     /* ---------- 24. Footer "last page" ---------- */
-    function theEnd() { const f = $('footer.footer-premium .f-bottom'); if (!f || $('.nb-theend')) return; f.insertAdjacentElement('beforebegin', el('div', 'nb-theend', '<b>— THE END —</b><i></i><small>Made by students, in Jaipur. Set in Playfair Display &amp; Inter.<br>Printed on recycled pixels.</small>')); }
+    function theEnd() { const f = $('footer.footer-premium .f-bottom'); if (!f || $('.nb-theend')) return; f.insertAdjacentElement('beforebegin', el('div', 'nb-theend', '<b>NEXBOOK</b><i></i><small>Built by students, for students.</small>')); }
 
     /* ---------- 25–26. Section tabs + scroll bookmark ---------- */
     function tabsAndBookmark() {
