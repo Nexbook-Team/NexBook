@@ -25,10 +25,7 @@
         display: none !important;
     }
     .nbu__all {
-        display: none !important;
-    }
-    .nbu__redirect {
-        display: none !important;
+        display: block !important;
     }
 }
 
@@ -191,13 +188,22 @@
 
 /* --- 9. GENERAL MOBILE QUALITY --- */
 
-/* Prevent horizontal overflow on all mobile widths */
+/* Faster, smoother scroll on mobile only */
 @media (max-width: 767px) {
+    html {
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+    }
     body {
         overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-y: auto;
     }
     main {
         overflow-x: hidden;
+    }
+    * {
+        -webkit-tap-highlight-color: transparent;
     }
 
     /* Ensure no card exceeds viewport width */
