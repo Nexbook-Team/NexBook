@@ -1060,6 +1060,10 @@ html.nb-no-motion .nb-fb__map .route { animation: none; }
 #authModal .nba__body { overflow-y: auto; min-height: 0; scrollbar-width: thin; }
 
 /* ---------- 21. Bottom dock → expandable in-bar search ---------- */
+/* Base: always hide the search row; SVG fill fix for all viewports */
+.nb-mnav-search { display: none; }
+.mobile-nav-container.search-open .nb-mnav-search { display: flex; }
+.nb-mnav-search svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 @media (max-width: 767px) {
     .mobile-nav-container { overflow: hidden !important; height: auto !important; }
     .mobile-nav-container nav { padding: 6px 6px 4px !important; }

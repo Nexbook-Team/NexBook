@@ -21,6 +21,7 @@
         .mobile-nav-item{transition:transform 0.2s;-webkit-tap-highlight-color:transparent;outline:none;color:#111110}
         .mobile-nav-item:active{transform:scale(0.9)}
         .mobile-nav-container,.mobile-nav-container *{-webkit-tap-highlight-color:transparent}
+        @media(min-width:768px){#mobile-nav{display:none!important}}
         .icon-glow{display:none}
         @supports(padding-bottom:env(safe-area-inset-bottom)){.pb-safe{padding-bottom:env(safe-area-inset-bottom)}}
     </style>
@@ -93,9 +94,9 @@
         /* numbers */
         .numbers { padding: 30px 34px 32px; margin-bottom: 26px; }
         .num-kick { text-align: center; font: 700 0.62rem/1 Inter, sans-serif; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(17,17,16,0.45); margin-bottom: 22px; position: relative; }
-        .num-kick::before, .num-kick::after { content: ""; position: absolute; top: 50%; width: 16%; height: 1px; background: var(--line); }
-        .num-kick::before { left: 8%; } .num-kick::after { right: 8%; }
-        .num-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .num-kick::before, .num-kick::after { content: ""; position: absolute; top: 50%; width: 12%; height: 1px; background: var(--line); }
+        .num-kick::before { left: 6%; } .num-kick::after { right: 6%; }
+        .num-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
         .num-grid > div { display: flex; gap: 13px; align-items: flex-start; padding-left: 18px; border-left: 1px solid var(--line); }
         .num-grid > div:first-child { border-left: 0; padding-left: 0; }
         .num-grid svg { width: 40px; height: 40px; flex: none; stroke: var(--ink); fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; margin-top: 3px; }
@@ -105,7 +106,7 @@
 
         /* built for you */
         .built { padding: 32px 34px 36px; margin-bottom: 26px; }
-        .built-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+        .built-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
         .built-grid > div { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 18px; transition: transform 0.3s cubic-bezier(0.22,1,0.36,1), box-shadow 0.3s; }
         .built-grid > div:hover { transform: translateY(-3px); box-shadow: 0 16px 30px -22px rgba(0,0,0,0.3); }
         .built-grid i { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: var(--cream); margin-bottom: 12px; }
@@ -140,6 +141,43 @@
         .f-links a:hover { background: var(--ink); color: #fff; border-color: var(--ink); transform: translateY(-2px); }
         @media (max-width: 720px) { .founder { grid-template-columns: 1fr; text-align: center; } .f-bio { margin-left: auto; margin-right: auto; } .f-links { justify-content: center; } .founder .kicker { text-align: center; } }
 
+        /* book exchange */
+        .exchange { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 26px; align-items: center; padding: 34px; margin-bottom: 26px; }
+        .exchange .pic { border-radius: 18px; overflow: hidden; background: var(--cream); position: relative; min-height: 280px; }
+        .exchange .pic img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+        .exchange .pic .tag { position: absolute; left: 14px; bottom: 12px; padding: 8px 12px; background: #fff; border-radius: 3px; transform: rotate(-3deg); box-shadow: 0 8px 18px -10px rgba(0,0,0,0.3); font: 600 0.9rem/1.1 'Caveat', cursive; }
+        .exchange .kicker { font: 700 0.62rem/1 Inter, sans-serif; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(17,17,16,0.45); margin-bottom: 14px; }
+        .exchange h2 { font: 700 clamp(1.4rem, 2.6vw, 1.9rem)/1.25 'Playfair Display', serif; }
+        .exchange h2 span { display: block; color: var(--amber); }
+        .exchange p.t { margin: 14px 0 22px; font: 400 0.9rem/1.65 Inter, sans-serif; color: var(--mut); max-width: 480px; }
+        .ex-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        .ex-trio > div { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 16px 14px; transition: transform 0.25s, box-shadow 0.25s; }
+        .ex-trio > div:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -18px rgba(0,0,0,0.25); }
+        .ex-em { font-size: 1.5rem; margin-bottom: 8px; }
+        .ex-trio b { display: block; font: 700 0.84rem/1.2 Inter, sans-serif; margin-bottom: 5px; }
+        .ex-trio small { font: 400 0.72rem/1.45 Inter, sans-serif; color: var(--mut); }
+
+        /* learn earn lead */
+        .earn { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 26px; align-items: center; padding: 34px; margin-bottom: 26px; }
+        .earn .pic { border-radius: 18px; overflow: hidden; background: var(--cream); min-height: 280px; }
+        .earn .pic img { width: 100%; height: 100%; object-fit: cover; }
+        .earn .kicker { font: 700 0.62rem/1 Inter, sans-serif; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(17,17,16,0.45); margin-bottom: 14px; }
+        .earn h2 { font: 700 clamp(1.4rem, 2.6vw, 1.9rem)/1.25 'Playfair Display', serif; }
+        .earn h2 span { display: block; color: var(--amber); }
+        .earn p.t { margin: 14px 0 20px; font: 400 0.9rem/1.65 Inter, sans-serif; color: var(--mut); max-width: 480px; }
+        .earn-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+        .earn-pills span { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: var(--cream); border: 1px solid #edc96a; font: 600 0.8rem/1 Inter, sans-serif; color: var(--ink); }
+        .earn-pills span svg { width: 14px; height: 14px; stroke: var(--amber); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+        /* closing quote */
+        .quote-band { text-align: center; padding: 48px 24px 52px; margin-bottom: 26px; background: linear-gradient(135deg, #fbf3df 0%, #fdfbf6 60%); }
+        .quote-band blockquote { font: 700 clamp(1.15rem, 2.2vw, 1.45rem)/1.6 'Playfair Display', serif; font-style: italic; max-width: 620px; margin: 0 auto 16px; color: var(--ink); }
+        .quote-band blockquote::before { content: '\201C'; font-size: 3rem; color: var(--gold); line-height: 0; vertical-align: -0.55em; margin-right: 4px; }
+        .quote-band cite { font: 700 0.72rem/1 Inter, sans-serif; letter-spacing: 0.2em; text-transform: uppercase; color: var(--amber); }
+
+        /* founder quote */
+        .f-quote { margin-top: 16px; padding: 14px 18px; border-left: 3px solid var(--gold); background: var(--cream); border-radius: 0 12px 12px 0; font: 400 0.84rem/1.65 Inter, sans-serif; color: var(--mut); max-width: 520px; font-style: italic; }
+
         footer { border-top: 1px solid var(--line); padding: 22px 0 34px; text-align: center; font: 400 0.76rem/1.6 Inter, sans-serif; color: var(--mut); margin-bottom: 70px; }
         footer a { color: var(--ink); font-weight: 600; text-decoration: none; }
 
@@ -147,9 +185,13 @@
             .hero-full { grid-template-columns: 1fr; }
             .hero-img { order: -1; min-height: 230px; }
             .hero-tx { padding: 28px 22px 34px; }
-            .story-grid, .mini, .num-grid, .built-grid { grid-template-columns: 1fr 1fr; }
+            .story-grid, .mini, .built-grid { grid-template-columns: 1fr 1fr; }
+            .num-grid { grid-template-columns: 1fr 1fr; }
             .num-grid > div:nth-child(odd) { border-left: 0; padding-left: 0; }
-            .why { grid-template-columns: 1fr; }
+            .why, .exchange, .earn { grid-template-columns: 1fr; }
+            .exchange .pic { order: -1; min-height: 200px; }
+            .earn .pic { min-height: 200px; }
+            .ex-trio { grid-template-columns: repeat(3, 1fr); }
             .cta { grid-template-columns: 1fr; }
             .cta .tx { padding: 0 26px 30px; }
             .cta .pic { min-height: 180px; }
@@ -161,7 +203,9 @@
             .mini > div:first-child { border-top: 0; padding-top: 0; }
             .num-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
             .num-grid > div { border-left: 0 !important; padding-left: 0 !important; }
-            .story, .why, .numbers, .built { padding: 24px 20px; }
+            .ex-trio { grid-template-columns: 1fr; }
+            .earn-pills span { font-size: 0.74rem; padding: 8px 13px; }
+            .story, .why, .numbers, .built, .exchange, .earn { padding: 24px 20px; }
         }
     </style>
 </head>
@@ -198,20 +242,20 @@
                 <div class="step">
                     <span class="num">01</span>
                     <h3>We faced it</h3>
-                    <p>We've been there. The late nights, tight budgets and the struggle to find the right study material.</p>
+                    <p>2 AM. Exam tomorrow. No textbook, no notes, no money to spare. That panic? We lived it — every rupee counted, every resource mattered.</p>
                     <div class="pic"><img src="images/install.avif" alt="" loading="lazy" style="object-position: 60% 30%"></div>
                 </div>
                 <div class="step">
                     <span class="num">02</span>
                     <h3>We built it</h3>
-                    <p>So we built NEXBOOK in our final year — not for marks, but for something bigger.</p>
+                    <p>So we built NEXBOOK in our final year — not for marks, not for a project. For every junior who'd face the same struggle after we left.</p>
                     <div class="pic"><img src="images/home.avif" alt="" loading="lazy" style="object-position: 55% 35%"></div>
                 </div>
                 <div class="step">
                     <span class="num">03</span>
                     <h3>We passed it on</h3>
-                    <p>A gift to juniors, so they can focus on dreams, not on finding resources.</p>
-                    <div class="pic"><img src="images/donate.avif" alt="" loading="lazy" style="object-position: 50% 40%"></div>
+                    <p>A gift to every junior who walks the same corridors we did, faces the same struggles and dreams the same dreams. Nothing goes to waste.</p>
+                    <div class="pic"><img src="images/hiwbelow.avif" alt="" loading="lazy" style="object-position: 50% 40%"></div>
                 </div>
             </div>
         </section>
@@ -243,6 +287,7 @@
                 <div><svg viewBox="0 0 48 48"><path d="M24 12c-4-3-10-3.5-16-2v26c6-1.5 12-1 16 2 4-3 10-3.5 16-2V10c-6-1.5-12-1-16 2z"/><path d="M24 12v26"/></svg><span2><b>5,000+</b><span>Books</span><small>Across all streams</small></span2></div>
                 <div><svg viewBox="0 0 48 48"><rect x="10" y="8" width="26" height="32" rx="3"/><path d="M16 16h14M16 22h14M16 28h9"/></svg><span2><b>10+</b><span>Years of PYQs</span><small>For smarter prep</small></span2></div>
                 <div><svg viewBox="0 0 48 48"><rect x="10" y="8" width="26" height="32" rx="3"/><path d="M16 16h14M16 22h14M16 28h14M16 34h8"/><path d="M30 34l3 3 5-5" stroke="#e2932e"/></svg><span2><b>2,000+</b><span>Notes</span><small>High quality &amp; exam focused</small></span2></div>
+                <div><svg viewBox="0 0 48 48"><path d="M24 10l-16 8v8c0 9 7 16 16 18 9-2 16-9 16-18v-8z"/><path d="M18 26l4 4 8-8"/></svg><span2><b>2.5 Lakh+</b><span>Free Courses</span><small>Google, MIT, Harvard &amp; more</small></span2></div>
             </div>
         </section>
 
@@ -254,17 +299,74 @@
                 <div><i><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg></i><b>Notes &amp; PYQs</b><small>Curated notes and solved papers to boost your prep.</small></div>
                 <div><i><svg viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></i><b>AcademyX</b><small>Your hub for courses, resources and skill-building.</small></div>
                 <div><i><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="10" rx="5"/><circle cx="10" cy="13" r="1.3" fill="currentColor" stroke="none"/><circle cx="14" cy="13" r="1.3" fill="currentColor" stroke="none"/><path d="M12 8V5M9 3h6"/></svg></i><b>Thinkly AI</b><small>Your study buddy, ready to help you anytime.</small></div>
+                <div><i><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></i><b>Book Marketplace</b><small>Buy &amp; sell at 50–70% less than market price. Safe, student-first.</small></div>
+                <div><i><svg viewBox="0 0 24 24"><rect x="3" y="12" width="18" height="9" rx="2"/><path d="M8 12V8a4 4 0 0 1 8 0v4M12 16v2"/></svg></i><b>Free Book Exchange</b><small>Grab it, give it, swap it — share knowledge freely.</small></div>
+            </div>
+        </section>
+
+        <!-- BOOK EXCHANGE -->
+        <section class="card exchange">
+            <div>
+                <p class="kicker">Free Book Exchange</p>
+                <h2>Your old book is<span>someone's lifeline.</span></h2>
+                <p class="t">More than buying and selling — it's about building a culture of sharing. Pass it on, pick one up, swap what you have. Nothing goes to waste.</p>
+                <div class="ex-trio">
+                    <div>
+                        <div class="ex-em">📥</div>
+                        <b>Grab It</b>
+                        <small>Get a free book from a fellow student who wants to help.</small>
+                    </div>
+                    <div>
+                        <div class="ex-em">📤</div>
+                        <b>Give It</b>
+                        <small>Donate your used books and become someone's hero.</small>
+                    </div>
+                    <div>
+                        <div class="ex-em">🔄</div>
+                        <b>Swap It</b>
+                        <small>Exchange one of your books for another. Save money, help each other.</small>
+                    </div>
+                </div>
+            </div>
+            <div class="pic">
+                <img src="images/donate.avif" alt="Students exchanging books" loading="lazy" style="object-position: center 20%;">
+                <span class="tag">Pay it forward ✦</span>
+            </div>
+        </section>
+
+        <!-- LEARN EARN LEAD -->
+        <section class="card earn">
+            <div class="pic">
+                <img src="images/nexsocial.avif" alt="Student leaderboard community" loading="lazy">
+            </div>
+            <div>
+                <p class="kicker">Learn · Earn · Lead</p>
+                <h2>Every contribution builds<span>your campus legacy.</span></h2>
+                <p class="t">Be the senior everyone looks up to. Every action earns you points, climbs you up the leaderboard and builds your reputation on campus.</p>
+                <div class="earn-pills">
+                    <span><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.8-5-2-8-1v13c3-1 6-.8 8 1 2-1.8 5-2 8-1V5c-3-1-6-.8-8 1z"/><path d="M12 6v13"/></svg>Sell a book</span>
+                    <span><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg>Help a student</span>
+                    <span><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg>Share resources</span>
+                    <span><svg viewBox="0 0 24 24"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/></svg>Earn points</span>
+                    <span><svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>Climb leaderboard</span>
+                </div>
             </div>
         </section>
 
         <!-- CTA -->
         <section class="card cta">
-            <div class="pic"><img src="images/aboutus.avif" alt="" loading="lazy"></div>
+            <div class="pic"><img src="images/footerdashboard.avif" alt="" loading="lazy" style="object-position: left top;"></div>
             <div class="tx">
                 <h2>Your college journey is yours.<span>The resources shouldn't be.</span></h2>
                 <p>Let's learn, share and grow — together.</p>
                 <a href="/">Explore NEXBOOK<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             </div>
+        </section>
+
+        <!-- CLOSING QUOTE -->
+        <section class="card quote-band">
+            <blockquote>The beautiful thing about learning is that nobody can take it away from you.</blockquote>
+            <cite>— Team NEXBOOK</cite>
         </section>
 
         <!-- FOUNDER -->
@@ -280,6 +382,7 @@
                 <p class="f-bio">A final-year student who lived the 2 AM panic of missing notes and overpriced textbooks —
                     and decided juniors deserved better. NEXBOOK is his parting gift to campus: every book, note and PYQ
                     in one place, built with love, chai and a lot of late nights.</p>
+                <p class="f-quote">Driving the vision to create a connected, affordable and empowering academic ecosystem for every student. From our campus to yours, from our hearts to your success.</p>
                 <div class="f-links">
                     <a href="https://linkedin.com/in/sauravthakurq" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6M8 7.5v.1M12 17v-4a2 2 0 0 1 4 0v4" stroke-width="1.7"/></svg>LinkedIn</a>
                     <a href="https://github.com/sauravthakurq" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .8.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.9-.3 2.8 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1a3.6 3.6 0 0 1 .1 2.7 3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>GitHub</a>

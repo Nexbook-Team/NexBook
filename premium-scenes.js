@@ -83,7 +83,7 @@
     function footLamp() {
         const sky = $('.nb-skyline'); if (!sky || $('.nb-footlamp')) return;
         const l = el('div', 'nb-footlamp', `<svg viewBox="0 0 120 110"><ellipse class="glow" cx="60" cy="98" rx="58" ry="16" fill="rgba(245,197,66,.35)"/><path class="glow" d="M34 44L14 96h92L86 44z" fill="rgba(245,197,66,.22)"/><g ${I}><path d="M32 44h56l-8-22H40z" fill="#fff"/><path d="M60 44v40M40 84h40"/><circle class="bulb" cx="60" cy="50" r="6"/><g class="cord"><path d="M88 44v10"/><circle cx="88" cy="57" r="3" fill="#111110"/></g></g></svg><small>lights out?</small>`);
-        sky.insertAdjacentElement('beforebegin', l); l.addEventListener('click', () => { l.classList.toggle('on'); document.documentElement.classList.toggle('nb-lamp-on', l.classList.contains('on')); });
+        sky.insertAdjacentElement('beforebegin', l); l.addEventListener('click', () => { l.classList.toggle('on'); document.documentElement.classList.toggle('nb-night', l.classList.contains('on')); });
     }
 
     /* ---------- 7. NeX membership pass ---------- */
