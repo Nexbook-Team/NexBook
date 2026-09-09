@@ -3867,9 +3867,25 @@ function renderAcademyX() {
                 <div class="nbu__topgrid">
                     ${allUnis.slice(8).map(u => photoCard(u)).join('')}
                 </div>
-                <div class="nbu__redirect"><a href="https://www.classcentral.com/universities" target="_blank" rel="noopener" onclick="if (window.matchMedia && window.matchMedia('(max-width: 767px)').matches) { event.preventDefault(); const section = this.closest('.nbu'); const wasOpen = section.classList.contains('is-open'); if (!wasOpen) { section.dataset.nbuScrollY = String(window.scrollY); section.classList.add('is-open'); this.innerHTML = 'Show Less ↑'; } else { section.classList.remove('is-open'); this.innerHTML = 'View All Universities<svg viewBox=\"0 0 24 24\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg>'; } const keepScroll = Number(section.dataset.nbuScrollY || window.scrollY); requestAnimationFrame(() => window.scrollTo(0, keepScroll)); }">View All Universities<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+                <div class="nbu__redirect"><a href="https://www.classcentral.com/universities" target="_blank" rel="noopener">View All Universities<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
             </div>`;
         academyXContainer.appendChild(sec);
+        const universityMoreLink = sec.querySelector('.nbu__redirect a');
+        universityMoreLink?.addEventListener('click', (event) => {
+            if (!window.matchMedia?.('(max-width: 767px)').matches) return;
+            event.preventDefault();
+            const wasOpen = sec.classList.contains('is-open');
+            if (!wasOpen) {
+                sec.dataset.nbuScrollY = String(window.scrollY);
+                sec.classList.add('is-open');
+                universityMoreLink.textContent = 'Show Less ↑';
+            } else {
+                sec.classList.remove('is-open');
+                universityMoreLink.innerHTML = 'View All Universities<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+            }
+            const keepScroll = Number(sec.dataset.nbuScrollY || window.scrollY);
+            requestAnimationFrame(() => window.scrollTo(0, keepScroll));
+        });
     })();
 
     // Custom subjects section with subject.avif background
