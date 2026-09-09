@@ -1207,6 +1207,9 @@
 
                 const isExpanding = contentWrapper.getAttribute('data-expanded') !== 'true';
                 const initialHeight = initialMaxHeights[controlsId]; 
+                const keepMobileCoursePosition = controlsId === 'course-selection-container-wrapper'
+                    && window.matchMedia?.('(max-width: 767px)').matches;
+                const mobileCourseScrollY = keepMobileCoursePosition ? window.scrollY : null;
 
                 if (isExpanding) {
                     buttonPositions[controlsId] = button.getBoundingClientRect().top;
@@ -1232,6 +1235,9 @@
                                 window.scrollBy({ top: scrollByY, behavior: 'smooth' });
                             }
                         }
+                    }
+                    if (keepMobileCoursePosition && mobileCourseScrollY !== null) {
+                        requestAnimationFrame(() => window.scrollTo(0, mobileCourseScrollY));
                     }
                     button.removeAttribute('data-animating');
                 };
