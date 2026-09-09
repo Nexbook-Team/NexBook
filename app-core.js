@@ -1530,6 +1530,22 @@ function renderMajors() {
         viewMoreContainer.classList.remove('hidden');
     }
 
+    // Mobile gets a direct toggle so the visible "Show all courses" control
+    // cannot be swallowed by the generic delegated expandable-section handler.
+    const mobileCourseToggle = viewMoreContainer?.querySelector('[data-controls="course-selection-container-wrapper"]');
+    mobileCourseToggle?.addEventListener('click', (event) => {
+        if (!window.matchMedia?.('(max-width: 767px)').matches) return;
+        event.preventDefault();
+        event.stopPropagation();
+        const expanded = wrapper.getAttribute('data-expanded') === 'true';
+        const scrollY = window.scrollY;
+        wrapper.setAttribute('data-expanded', String(!expanded));
+        wrapper.style.maxHeight = expanded ? '' : 'none';
+        mobileCourseToggle.textContent = expanded ? 'Show all courses' : 'Show fewer';
+        mobileCourseToggle.setAttribute('aria-expanded', String(!expanded));
+        requestAnimationFrame(() => window.scrollTo(0, scrollY));
+    }, true);
+
     document.querySelectorAll('.course-major-item').forEach(card => {
         card.addEventListener('click', preventDoubleClick(function () {
             courseModalState.major = card.dataset.major;
