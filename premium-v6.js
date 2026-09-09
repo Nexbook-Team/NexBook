@@ -193,11 +193,5 @@
         $$('[id^="top-3-section-NEXBOOK"] .grid > div').forEach((card, i) => { if ($('.nb-laurel', card)) return; const lc = i === 1 ? '#b8860b' : i === 0 ? '#8d93a1' : '#8c4f1f'; card.insertAdjacentHTML('afterbegin', `<span class="nb-laurel" style="--lc:${lc}"><svg viewBox="0 0 112 112">${[0, 1].map((s) => `<g transform="${s ? 'scale(-1 1) translate(-112 0)' : ''}"><path d="M20 96c-14-18-12-44 6-60"/>${[0, 1, 2, 3, 4, 5].map((k) => `<path d="M${14 + k * 2} ${88 - k * 12}c-6-2-10-8-8-14 6 2 10 8 8 14z"/>`).join('')}</g>`).join('')}</svg></span>`); });
     }
 
-    /* ---------- 11. Coach marks v2 ---------- */
-    function coachV2() {
-        const ills = { bag: '<path d="M16 14a3 3 0 0 1 3-3h16a3 3 0 0 1 3 3v22a3 3 0 0 1-3 3H19a3 3 0 0 1-3-3z" fill="#f5c542"/><path d="M21 11V8a6 6 0 0 1 12 0v3M20 24h14"/>', bot: '<circle cx="27" cy="27" r="18" fill="#bae6fd"/><rect x="15" y="21" width="24" height="12" rx="6" fill="#0b1220"/><path d="M19 30c2-5 6-5 8 0M31 30c2-5 6-5 8 0" stroke="#bffcff" stroke-width="2"/>', search: '<circle cx="22" cy="22" r="12" fill="#fff"/><path d="M31 31l14 14"/><path d="M16 20h12M16 25h8"/>' };
-        new MutationObserver(() => $$('.nb-coach:not([data-nb6])').forEach((c, i) => { c.dataset.nb6 = '1'; const k = /save/i.test(c.textContent) ? 'bag' : /ask/i.test(c.textContent) ? 'bot' : 'search'; c.appendChild(el('span', 'ill', `<svg viewBox="0 0 54 54">${ills[k]}</svg>`)); })).observe(document.body, { childList: true });
-    }
-
-    onReady(() => { synapse(); navbar(); if (isMobile()) mobileBar(); claim(); footer(); thinkly(); buyModal(); studyDesk(); academy(); community(); coachV2(); });
+    onReady(() => { synapse(); navbar(); if (isMobile()) mobileBar(); claim(); footer(); thinkly(); buyModal(); studyDesk(); academy(); community(); });
 })();

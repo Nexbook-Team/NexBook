@@ -197,7 +197,6 @@ html.nb-night .footer-premium { background: #070708 !important; }
 .nb-laurel { position: absolute; width: 112px; height: 112px; left: 50%; transform: translateX(-50%); top: -18px; pointer-events: none; z-index: 2; } .nb-laurel svg { width: 100%; height: 100%; overflow: visible; } .nb-laurel path { fill: none; stroke: var(--lc, #b8860b); stroke-width: 1.6; stroke-linecap: round; }
 [id^="top-3-section-NEXBOOK"] .grid > div { position: relative; } @media (max-width: 767px) { .nb-laurel { width: 70px; height: 70px; top: -8px; } }
 
-/* ---------- 11. Coach marks v2 ---------- */
-.nb-coach .ill { position: absolute; width: 54px; height: 54px; left: -62px; top: -10px; } .nb-coach .ill svg { width: 100%; height: 100%; stroke: #111110; fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; overflow: visible; animation: nbiFloat 4s ease-in-out infinite; }
+/* ---------- 11. (spotlight tour styles in premium-intro.css) ---------- */
 
 @media (prefers-reduced-motion: reduce) { .synapse-ai-promo.is-roll .synapse-card-shell, .nb-cord, .nb-vorb *, .nb-fcard, .nb-exam .cal .tear { animation: none !important; clip-path: none !important; } }

@@ -168,17 +168,165 @@
         window.NB_USER_PREF = { course, name, year };
     }
 
-    /* ---------- Coach marks (once) ---------- */
+    /* ---------- Spotlight tour (once) ---------- */
     function coach() {
         if (LS.get('nb-coach-done')) return; LS.set('nb-coach-done', '1');
-        const spots = [['.nb-bag, #authBtn', 'Books you save land here', 'left'], ['#emoBot', 'Ask me anything — notes, quizzes, doubts', 'left'], ['#studyLibrarySearch', 'Press / to search the whole library', 'down']];
-        const dim = el('div', 'nb-coach-dim'); const ok = el('button', 'nb-coach-ok', 'Got it'); const nodes = [];
-        spots.forEach(([sel, text, dir], i) => { const t = $(sel); if (!t) return; const r = t.getBoundingClientRect(); if (r.width === 0) return; const c = el('div', 'nb-coach', `${text}<svg viewBox="0 0 60 44"><path d="${dir === 'left' ? 'M4 40c14-10 30-12 52-6M56 34l-6-8M56 34l-9 2' : 'M30 4c-4 12 0 24 22 34M52 38l-10-2M52 38l1-10'}"/></svg>`); c.style.setProperty('--d', `${0.3 + i * 0.35}s`);
-            if (dir === 'left') { c.style.left = `${Math.max(12, r.left - 230)}px`; c.style.top = `${r.top + r.height / 2 - 16}px`; $('svg', c).style.cssText = 'right:-64px;top:-6px'; } else { c.style.left = `${Math.min(innerWidth - 220, r.left + r.width / 2 - 40)}px`; c.style.top = `${r.top - 70}px`; $('svg', c).style.cssText = 'left:100%;top:10px'; }
-            nodes.push(c); });
-        if (!nodes.length) return; document.body.append(dim, ...nodes, ok);
-        const close = () => { [dim, ok, ...nodes].forEach((n) => n.remove()); };
-        ok.addEventListener('click', close); dim.addEventListener('click', close); setTimeout(close, 12000);
+        document.querySelectorAll('#nb-tour-teaser, .nba__popup, .nba__dim, #iosInstallGuide, #pwa-install-popup').forEach(e => e.remove());
+        const closeAuth = document.getElementById('closeAuthModalBtn'); if (closeAuth) closeAuth.click();
+        const reduceM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const PAD = 10, RAD = 14;
+
+        const emoFaces = {
+            excited: '<circle cx="22" cy="22" r="20" fill="#bae6fd" stroke="#0b1220" stroke-width="1.6"/><circle cx="16" cy="18" r="3" fill="#0b1220"/><circle cx="28" cy="18" r="3" fill="#0b1220"/><path d="M14 28c3 4 12 4 16 0" stroke="#0b1220" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="17" cy="17" r="1" fill="#fff"/><circle cx="29" cy="17" r="1" fill="#fff"/>',
+            wave: '<circle cx="22" cy="22" r="20" fill="#bae6fd" stroke="#0b1220" stroke-width="1.6"/><circle cx="16" cy="18" r="2.5" fill="#0b1220"/><path d="M26 16c0 0 2-1 4 0" stroke="#0b1220" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M14 27c3 3 12 3 16 0" stroke="#0b1220" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M38 8c2-4 6-2 5 2s-4 6-6 4" stroke="#0b1220" stroke-width="1.4" fill="#fde68a" stroke-linecap="round"/>',
+            wink: '<circle cx="22" cy="22" r="20" fill="#bae6fd" stroke="#0b1220" stroke-width="1.6"/><circle cx="16" cy="18" r="3" fill="#0b1220"/><path d="M25 18c2-1 5-1 7 0" stroke="#0b1220" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M14 27c3 4 12 4 16 0" stroke="#0b1220" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="17" cy="17" r="1" fill="#fff"/>',
+            nod: '<circle cx="22" cy="22" r="20" fill="#bae6fd" stroke="#0b1220" stroke-width="1.6"/><circle cx="16" cy="19" r="2.5" fill="#0b1220"/><circle cx="28" cy="19" r="2.5" fill="#0b1220"/><path d="M18 28c2 2 8 2 10 0" stroke="#0b1220" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M22 2v-4" stroke="#0b1220" stroke-width="1.4" stroke-linecap="round"/>'
+        };
+
+        const ills = {
+            bag: '<rect x="8" y="16" width="32" height="26" rx="4" fill="#fde68a" stroke="#111110" stroke-width="1.4"/><path d="M16 16v-5a8 8 0 0 1 16 0v5" stroke="#111110" stroke-width="1.6" fill="none"/><path d="M18 28h12" stroke="#111110" stroke-width="1.4" stroke-linecap="round"/><circle cx="24" cy="24" r="2" fill="#d4a017"/>',
+            bot: '<circle cx="24" cy="24" r="18" fill="#e0f2fe" stroke="#111110" stroke-width="1.4"/><rect x="14" y="19" width="20" height="10" rx="5" fill="#0b1220"/><path d="M17 26c2-3 4-3 6 0" stroke="#7dd3fc" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M25 26c2-3 4-3 6 0" stroke="#7dd3fc" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M24 6v-3M20 5l-2-2M28 5l2-2" stroke="#111110" stroke-width="1.2" stroke-linecap="round"/><circle cx="24" cy="6" r="2" fill="#d4a017"/>',
+            search: '<circle cx="20" cy="20" r="13" fill="#fff" stroke="#111110" stroke-width="1.6"/><path d="M30 30l12 12" stroke="#111110" stroke-width="2.4" stroke-linecap="round"/><path d="M14 18h12M14 23h7" stroke="#111110" stroke-width="1.4" stroke-linecap="round"/><circle cx="36" cy="12" r="4" fill="#fde68a" stroke="#111110" stroke-width="1"/><path d="M35 11l1 2 3-3" stroke="#111110" stroke-width="1" fill="none" stroke-linecap="round"/>'
+        };
+
+        const mob = innerWidth < 601;
+        const STOPS = [
+            { sel: mob ? '.mobile-nav-item:nth-child(2)' : '.nb-bag, #authBtn', title: 'Your backpack', desc: 'Books you save land here — check out when you\'re ready.', face: 'excited', ill: 'bag' },
+            { sel: '#emoBot', title: 'That\'s me — Thinkly.', desc: 'Ask anything about your syllabus. Notes, quizzes, doubts.', face: 'wave', ill: 'bot' },
+            { sel: mob ? '#dockSearchToggle' : '#freeResourceNotesBtn, #freeResourcePYQBtn', title: mob ? 'Search everything.' : 'Free resources, always.', desc: mob ? 'Notes, PYQs, past papers — tap here anytime to find it all.' : 'Notes, PYQs, assignments — everything your seniors left behind, for free.', face: 'wink', ill: 'search' }
+        ];
+
+        let step = 0;
+        const overlay = el('div', 'nbs-overlay');
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const svgEl = document.createElementNS(svgNS, 'svg');
+        svgEl.setAttribute('viewBox', `0 0 ${innerWidth} ${innerHeight}`);
+        const defs = document.createElementNS(svgNS, 'defs');
+        const mask = document.createElementNS(svgNS, 'mask');
+        mask.id = 'nbs-mask';
+        const maskFill = document.createElementNS(svgNS, 'rect');
+        maskFill.setAttribute('width', '100%'); maskFill.setAttribute('height', '100%'); maskFill.setAttribute('fill', 'white');
+        const maskHole = document.createElementNS(svgNS, 'rect');
+        maskHole.setAttribute('fill', 'black'); maskHole.setAttribute('rx', String(RAD)); maskHole.classList.add('nbs-hole');
+        mask.append(maskFill, maskHole);
+        defs.appendChild(mask);
+        const dimRect = document.createElementNS(svgNS, 'rect');
+        dimRect.setAttribute('width', '100%'); dimRect.setAttribute('height', '100%');
+        dimRect.classList.add('nbs-dim'); dimRect.setAttribute('mask', 'url(#nbs-mask)');
+        svgEl.append(defs, dimRect);
+        overlay.appendChild(svgEl);
+
+        const glow = el('div', 'nbs-glow');
+        const card = el('div', 'nbs-card');
+
+        document.body.append(overlay, glow, card);
+
+        function positionHole(target) {
+            const r = target.getBoundingClientRect();
+            const x = r.left - PAD, y = r.top - PAD, w = r.width + PAD * 2, h = r.height + PAD * 2;
+            svgEl.setAttribute('viewBox', `0 0 ${innerWidth} ${innerHeight}`);
+            maskHole.setAttribute('x', String(x)); maskHole.setAttribute('y', String(y));
+            maskHole.setAttribute('width', String(w)); maskHole.setAttribute('height', String(h));
+            glow.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${RAD}px`;
+            return { x, y, w, h };
+        }
+
+        function positionCard(hole) {
+            const cw = Math.min(320, innerWidth - 32);
+            card.style.width = cw + 'px';
+            const isMob = innerWidth < 601;
+            if (isMob) { card.style.left = '16px'; card.style.right = '16px'; card.style.top = 'auto'; card.style.bottom = '24px'; return; }
+            const spaceBelow = innerHeight - (hole.y + hole.h);
+            const spaceAbove = hole.y;
+            const spaceRight = innerWidth - (hole.x + hole.w);
+            const spaceLeft = hole.x;
+            let top, left;
+            if (spaceBelow > 220) { top = hole.y + hole.h + 16; left = Math.min(Math.max(16, hole.x + hole.w / 2 - cw / 2), innerWidth - cw - 16); }
+            else if (spaceAbove > 220) { top = Math.max(16, hole.y - 220); left = Math.min(Math.max(16, hole.x + hole.w / 2 - cw / 2), innerWidth - cw - 16); }
+            else if (spaceLeft > cw + 32) { top = Math.min(Math.max(16, hole.y), innerHeight - 240); left = hole.x - cw - 20; }
+            else if (spaceRight > cw + 32) { top = Math.min(Math.max(16, hole.y), innerHeight - 240); left = hole.x + hole.w + 20; }
+            else { top = Math.max(16, innerHeight / 2 - 110); left = Math.max(16, innerWidth / 2 - cw / 2); }
+            card.style.left = left + 'px'; card.style.top = top + 'px'; card.style.bottom = 'auto'; card.style.right = 'auto';
+        }
+
+        function waitForScroll(target, cb) {
+            target.scrollIntoView({ behavior: reduceM ? 'auto' : 'smooth', block: 'center' });
+            if (reduceM) { cb(); return; }
+            let t, fired = false;
+            const done = () => { if (fired) return; fired = true; clearTimeout(t); window.removeEventListener('scroll', tick); cb(); };
+            const tick = () => { clearTimeout(t); t = setTimeout(done, 120); };
+            window.addEventListener('scroll', tick, { passive: true });
+            t = setTimeout(done, 800);
+        }
+
+        function showStep(i) {
+            step = i;
+            card.classList.remove('is-in');
+            card.classList.add('is-out');
+
+            if (i >= STOPS.length) { showFinish(); return; }
+
+            const s = STOPS[i];
+            const target = $(s.sel);
+            if (!target || target.getBoundingClientRect().width === 0) { showStep(i + 1); return; }
+
+            waitForScroll(target, () => {
+                const hole = positionHole(target);
+                positionCard(hole);
+
+                card.innerHTML = `
+                    <span class="nbs-emo"><svg viewBox="0 0 44 44">${emoFaces[s.face]}</svg></span>
+                    <span class="nbs-ill"><svg viewBox="0 0 48 48">${ills[s.ill]}</svg></span>
+                    <h4>${s.title}</h4>
+                    <p>${s.desc}</p>
+                    <div class="nbs-foot">
+                        <span class="nbs-dots">${STOPS.map((_, j) => `<i${j === i ? ' class="is-on"' : ''}></i>`).join('')}</span>
+                        <button type="button" class="nbs-skip">Skip tour</button>
+                        <button type="button" class="nbs-next">${i === STOPS.length - 1 ? 'Done' : 'Next'}<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+                    </div>`;
+
+                requestAnimationFrame(() => requestAnimationFrame(() => { card.classList.remove('is-out'); card.classList.add('is-in'); }));
+
+                $('.nbs-next', card).addEventListener('click', () => showStep(i + 1));
+                $('.nbs-skip', card).addEventListener('click', cleanup);
+            });
+        }
+
+        function showFinish() {
+            glow.style.opacity = '0';
+            maskHole.setAttribute('width', '0'); maskHole.setAttribute('height', '0');
+
+            const cw = Math.min(320, innerWidth - 32);
+            card.style.width = cw + 'px';
+            card.style.left = (innerWidth / 2 - cw / 2) + 'px';
+            card.style.top = (innerHeight / 2 - 100) + 'px';
+            card.style.bottom = 'auto';
+
+            card.innerHTML = `
+                <div class="nbs-finish">
+                    <span class="nbs-emo"><svg viewBox="0 0 44 44">${emoFaces.nod}</svg></span>
+                    <h4>You're set. Go explore.</h4>
+                    <p>Your campus is ready.</p>
+                </div>`;
+
+            requestAnimationFrame(() => requestAnimationFrame(() => { card.classList.remove('is-out'); card.classList.add('is-in'); }));
+            setTimeout(cleanup, 2400);
+        }
+
+        function cleanup() {
+            card.classList.add('is-out');
+            glow.style.opacity = '0';
+            overlay.style.opacity = '0'; overlay.style.transition = 'opacity 0.4s';
+            setTimeout(() => { overlay.remove(); glow.remove(); card.remove(); window.scrollTo({ top: 0, behavior: 'smooth' }); }, 500);
+        }
+
+        overlay.addEventListener('click', (e) => { if (e.target === overlay || e.target === svgEl || e.target === dimRect) showStep(step + 1); });
+        document.addEventListener('keydown', function handler(e) {
+            if (e.key === 'Escape') { cleanup(); document.removeEventListener('keydown', handler); }
+            if (e.key === 'ArrowRight' || e.key === 'Enter') showStep(step + 1);
+        });
+
+        setTimeout(() => showStep(0), reduceM ? 100 : 500);
     }
 
     /* ---------- Return-visit note (2nd visit, once) ---------- */
@@ -250,6 +398,6 @@
         personalise();
         if (!LS.get('nb-intro-done') && !skip) { setTimeout(teaser, 1200); }
         else { setTimeout(returnNote, 1800); }
-        window.NB_INTRO = { open: () => { $('#nb-intro')?.remove(); $('#nb-tour-teaser')?.remove(); build(); } };
+        window.NB_INTRO = { open: () => { $('#nb-intro')?.remove(); $('#nb-tour-teaser')?.remove(); build(); }, tour: coach };
     });
 })();
