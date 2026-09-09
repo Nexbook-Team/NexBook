@@ -5,6 +5,9 @@
 
 /* --- 1. FIND YOUR BOOK — Show only 2 cards on mobile --- */
 @media (max-width: 767px) {
+    #course-selection-container-wrapper {
+        overflow-anchor: none;
+    }
     #course-selection-container.grid {
         grid-template-columns: 1fr !important;
     }
