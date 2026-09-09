@@ -763,6 +763,7 @@ html.nb-no-motion .nb-fb__map .route { animation: none; }
 #how-it-works.nb-hiw { background: #f6f4ef !important; }
 .nb-hiw .nb-ghost, .nb-hiw .nb-shape { display: none !important; }
 .nb-hiw__hero { position: relative; border-radius: 26px; background: #fdfdfb; border: 1px solid rgba(17,17,16,0.08); box-shadow: 0 22px 46px -38px rgba(0,0,0,0.25); overflow: hidden; margin-bottom: 34px; }
+.nb-hiw__hero picture { display: block; }
 .nb-hiw__hero img { display: block; width: 100%; height: auto; }
 .nb-hiw__copy { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: clamp(20px, 6%, 72px); width: 58%; }
 .nb-hiw__copy h2 { position: relative; display: inline-block; align-self: flex-start; font: 800 clamp(1.6rem, 4.2vw, 3.4rem)/1.08 var(--font-display, 'Playfair Display', serif); letter-spacing: -0.03em; color: #111110; }
@@ -775,6 +776,17 @@ html.nb-no-motion .nb-fb__map .route { animation: none; }
 .nb-hiw__foot .ok { display: inline-flex; align-items: center; gap: 9px; color: #111110; }
 .nb-hiw__foot .ok svg { width: 20px; height: 20px; stroke: #c07b17; fill: rgba(240,180,41,0.18); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .nb-hiw__foot i { width: 1px; height: 20px; background: rgba(17,17,16,0.15); }
+@media (min-width: 921px) {
+    /* Keep the desktop copy clear of the illustration on the right. */
+    .nb-hiw__copy {
+        width: 50%;
+        padding-right: clamp(34px, 7vw, 96px);
+    }
+    .nb-hiw__copy h2,
+    .nb-hiw__copy p {
+        max-width: 100%;
+    }
+}
 @media (max-width: 640px) {
     .nb-hiw__hero img { min-height: 220px; object-fit: cover; object-position: 85% center; }
     .nb-hiw__copy { width: 54%; background: linear-gradient(90deg, #fdfdfb 60%, rgba(253,253,251,0.85) 85%, transparent 100%); padding: 18px 10px 18px 16px; }
@@ -1221,6 +1233,11 @@ html body #thinkly-ai-hero #expandedSendButton:hover { background: #f0cb70 !impo
 }
 @media (max-width: 920px) { .nbu__topgrid { grid-template-columns: repeat(2, 1fr); } .nbu__photo { height: 220px; } }
 @media (max-width: 480px) { .nbu__topgrid { grid-template-columns: 1fr; } .nbu__photo { height: 200px; } }
+@media (max-width: 767px) {
+    /* On mobile, View All Universities expands the local cards instead of redirecting. */
+    .nbu__all .nbu__topgrid { display: grid !important; }
+    .nbu__redirect a { cursor: pointer; }
+}
 /* safety: old universities decorations never render inside nbu */
 .nbu .nb-ucard, .nbu .nb-worldmap .links, .nbu .nb-worldmap .cnt, .nbu .nb-bars, .nbu + .nb-bars, .nb-bars { display: none !important; }
 .nbu .nb-worldmap { display: contents !important; }

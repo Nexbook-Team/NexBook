@@ -44,7 +44,7 @@
 
 
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="images/app.svg">
     <link rel="apple-touch-icon" href="images/imgi_1_open%20(1).webp">
     <meta name="application-name" content="NEXBOOK">
     <meta name="apple-mobile-web-app-title" content="NEXBOOK">
@@ -2825,7 +2825,10 @@
         <section id="how-it-works" class="nb-hiw py-16 bg-gray-50 px-4">
             <div class="max-w-6xl mx-auto">
                 <div class="nb-hiw__hero">
-                    <img src="images/hiwup.avif" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1942" height="809">
+                    <picture>
+                        <source media="(max-width: 640px)" srcset="images/mobilesq.avif">
+                        <img src="images/hiwup.avif" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1942" height="809">
+                    </picture>
                     <div class="nb-hiw__copy">
                         <h2>Buy. Meet. <span>Exchange.</span><svg class="spark" viewBox="0 0 24 24"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6z"/></svg></h2>
                         <p>A simpler, smarter way to buy and sell pre-loved books.<br>Connect with students near you and exchange with confidence.</p>

@@ -440,6 +440,22 @@ document.addEventListener('DOMContentLoaded', () => {
     const sidebarOverlay = document.getElementById('thinklySidebarOverlay');
     const mobileNav = document.getElementById('mobile-nav');
 
+    // Thinkly must always start closed. Opening is reserved for an explicit
+    // user action (button/tap); never restore an open chat from page state.
+    if (expandedView) {
+        expandedView.classList.remove('visible');
+        expandedView.style.display = 'none';
+        expandedView.style.opacity = '0';
+        expandedView.style.pointerEvents = 'none';
+    }
+    if (hero) {
+        hero.classList.remove('active-mode', 'skip-home');
+        hero.style.display = 'none';
+        hero.style.opacity = '0';
+        hero.style.visibility = 'hidden';
+        hero.style.pointerEvents = 'none';
+    }
+
     // --- 1. OPEN CHAT ---
     function openChat() {
         console.log("🚀 Opening Chat...");

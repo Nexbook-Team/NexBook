@@ -1,11 +1,13 @@
 // Nexbook Ultra-Fast Cache - v8.0
-const CACHE_NAME = 'nexbook-cache-v139';
+const CACHE_NAME = 'nexbook-cache-v143';
 
 
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
   '/manifest.json',
+  '/images/appicon.png',
+  '/images/app.svg',
   '/offline.html',
   '/favicon.svg',
   '/premium.css',

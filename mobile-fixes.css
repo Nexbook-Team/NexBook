@@ -21,12 +21,17 @@
     .nbu__topgrid {
         display: none !important;
     }
+    .nbu__all .nbu__topgrid {
+        display: none !important;
+    }
     .nbu__more {
         display: none !important;
     }
     .nbu__all {
         display: block !important;
     }
+    .nbu__all .nbu__redirect { display: block !important; }
+    .nbu.is-open .nbu__all .nbu__topgrid { display: grid !important; }
 }
 
 /* --- 3. CLAUDE ACADEMY CARD — Fix container clipping --- */
