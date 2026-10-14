@@ -1,3 +1,40 @@
+// === Clean URL Bar: Instantly remove .html and bare # ===
+(function normalizeUrlBar() {
+    try {
+        const loc = window.location;
+        let path = loc.pathname;
+        let changed = false;
+
+        if (path.endsWith('.html')) {
+            path = path.replace(/\.html$/, '');
+            if (path === '/index') path = '/';
+            changed = true;
+        }
+
+        let hash = loc.hash;
+        if (hash === '#' || hash === '#_') {
+            hash = '';
+            changed = true;
+        }
+
+        if (changed) {
+            const cleanUrl = path + loc.search + hash;
+            window.history.replaceState(null, '', cleanUrl);
+        }
+
+        // Prevent empty hash # from appending on link clicks
+        document.addEventListener('click', (e) => {
+            const a = e.target.closest('a');
+            if (a) {
+                const href = a.getAttribute('href');
+                if (href === '#' || href === '#_') {
+                    e.preventDefault();
+                }
+            }
+        }, { passive: false });
+    } catch (e) {}
+})();
+
 // === Block 0 ===
 /* Jaise hi saare fonts load ho jayenge, ye class add kar dega aur icons show ho jayenge */
 document.fonts.ready.then(() => {

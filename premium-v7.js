@@ -78,11 +78,15 @@
         shell.classList.add('nb-synimg');
         const bg = document.createElement('img'); bg.className = 'nb-synbg'; bg.src = 'images/synapse.avif'; bg.alt = ''; bg.loading = 'lazy'; bg.decoding = 'async'; bg.width = 1536; bg.height = 1024; shell.prepend(bg);
         const ov = document.createElement('div'); ov.className = 'nb-synov';
-        ov.innerHTML = `<span class="k"><i></i>AcademyX · Synapse AI</span>
+        ov.innerHTML = `<div class="nb-syn-topbadge">
+                <img src="images/Emblem_of_India_with_transparent_background-2.avif" alt="State Emblem of India" />
+                <span>National Top 50 · DoT 5G Hackathon '26 · Govt. of India</span>
+            </div>
+            <span class="k"><i></i>AcademyX · Synapse AI</span>
             <h3>Synapse, your personal<br>AI <em>classroom.</em><span class="ul"></span></h3>
-            <p>A teacher that explains. A class that asks back.<br>Slides that build themselves.</p>
+            <p>7 AI agents that teach, debate and interact in real time.<br>Built with LangGraph · National Level Top 50 Finalist.</p>
             <div class="feats">
-                <div><i>${'<svg viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>'}</i><b>AI Teacher</b><small>Explains anything,<br>step by step.</small></div>
+                <div><i>${'<svg viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>'}</i><b>7 AI Teachers</b><small>Explains anything,<br>step by step.</small></div>
                 <div><i>${'<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.5a5 5 0 0 1 6 4.5"/></svg>'}</i><b>AI Students</b><small>Ask back, like a<br>real class.</small></div>
                 <div><i>${'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>'}</i><b>Auto Slides</b><small>Builds beautiful<br>slides for you.</small></div>
             </div>

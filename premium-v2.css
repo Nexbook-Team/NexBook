@@ -109,7 +109,8 @@ section > .max-w-7xl, section > .max-w-6xl, section > .max-w-5xl, section > .max
 @keyframes nbPulse { 0% { box-shadow: 0 0 0 0 rgba(22,163,74,0.45); } 70% { box-shadow: 0 0 0 7px rgba(22,163,74,0); } 100% { box-shadow: 0 0 0 0 rgba(22,163,74,0); } }
 
 .nb-ticker__track { display: flex; align-items: center; gap: 0; white-space: nowrap; will-change: transform; animation: nbTicker 120s linear infinite; }
-.nb-ticker:hover .nb-ticker__track { animation-play-state: paused; }
+/* Hover pe pause NAHI hoga — always scroll */
+
 .nb-ticker__item {
     display: inline-flex; align-items: baseline; gap: 7px; padding: 0 26px;
     font: 500 0.795rem/1 var(--font-ui, Inter, system-ui); letter-spacing: 0.012em;
@@ -125,7 +126,8 @@ section > .max-w-7xl, section > .max-w-6xl, section > .max-w-5xl, section > .max
 html.nb-no-motion .nb-ticker__track { animation: none; }
 @media (max-width: 767px) {
     .nb-ticker { height: 48px; }
-    .nb-ticker__track { animation-duration: 90s; }
+    .nb-ticker__track { animation-duration: 160s; } /* Mobile pe slow */
+
     .nb-ticker__item { padding: 0 18px; font-size: 0.735rem; }
     .nb-ticker__live { padding: 0 20px 0 16px; font-size: 0.6rem; letter-spacing: 0.14em; }
 }

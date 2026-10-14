@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script>
+        (function() {
+            try {
+                if (location.pathname.endsWith('.html')) {
+                    history.replaceState(null, '', location.pathname.replace(/\.html$/, '') + location.search + (location.hash !== '#' ? location.hash : ''));
+                }
+                if (location.hash === '#' || location.hash === '#_') {
+                    history.replaceState(null, '', location.pathname + location.search);
+                }
+                document.addEventListener('click', function(e) {
+                    var a = e.target.closest('a');
+                    if (a) {
+                        var href = a.getAttribute('href');
+                        if (href === '#' || href === '#_') {
+                            e.preventDefault();
+                        }
+                    }
+                }, { passive: false });
+            } catch(e) {}
+        })();
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <link rel="canonical" href="https://nexbook.tech/nex-onboarding" />
+    <title>Join Campus | NEXBOOK Student Community &amp; Onboarding</title>
+    <link rel="icon" href="images/imgi_1_favicon-32x32%20(1).png" type="image/png">
+
+    <!-- Fonts: Playfair Display (Serif), Inter (Sans), Caveat (Handwriting) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --ink: #111110;
+            --ink-secondary: #27272a;
+            --text-body: #666057;
+            --muted: #8A857D;
+            --border: #E2DED7;
+            --cream-bg: #FCF9F2;
+            --gold-accent: #F5C564;
+            --gold-eyebrow: #8F764C;
+            --icon-bg: #FFF4E5;
+            --icon-border: #FFE2B8;
+            --emerald-bg: #EDF9F1;
+            --emerald-text: #15803D;
+            --emerald-border: #C8F0D6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            background-color: var(--cream-bg);
+            color: var(--ink);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Fixed Background Canvas */
+        .bg-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .bg-canvas img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: left bottom;
+        }
+
+        /* Hand-drawn Left Balloon Doodle */
+        .left-balloon-doodle {
+            position: absolute;
+            left: 0;
+            top: 45%;
+            width: 72px;
+            height: 130px;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* Top Navigation Header */
+        header.nex-header {
+            position: relative;
+            z-index: 20;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 28px 48px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand-link {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: var(--ink);
+            line-height: 1.1;
+        }
+
+        .brand-name {
+            font-size: 1.55rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            color: var(--ink);
+        }
+
+        .brand-sub {
+            font-size: 0.65rem;
+            font-weight: 500;
+            color: var(--muted);
+            letter-spacing: 0.04em;
+            margin-top: 2px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-link {
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: #44403C;
+            text-decoration: none;
+            transition: color 0.15s;
+        }
+
+        .nav-link:hover {
+            color: var(--ink);
+        }
+
+        .nav-login-btn {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--ink);
+            text-decoration: none;
+            padding: 6px 22px;
+            border-radius: 9999px;
+            background: #ffffff;
+            border: 1.5px solid var(--ink);
+            transition: background 0.2s, transform 0.15s;
+        }
+
+        .nav-login-btn:hover {
+            background: #f5f5f4;
+            transform: translateY(-1px);
+        }
+
+        /* Main Viewport Grid */
+        main.onboarding-viewport {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 1400px;
+            min-height: calc(100vh - 88px);
+            margin: 0 auto;
+            padding: 10px 48px 40px;
+            display: grid;
+            grid-template-columns: 1.18fr 0.82fr;
+            gap: 40px;
+            align-items: flex-start;
+        }
+
+        /* Left Editorial Column */
+        .editorial-col {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            max-width: 520px;
+            padding-top: 14px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--gold-eyebrow);
+            margin-bottom: 14px;
+        }
+
+        .headline {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(3rem, 4.8vw, 4.25rem);
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -0.025em;
+            color: var(--ink);
+            margin-bottom: 18px;
+        }
+
+        .yours-wrap {
+            position: relative;
+            display: inline-block;
+            font-style: italic;
+            font-weight: 700;
+        }
+
+        .yellow-underline {
+            position: absolute;
+            left: 2px;
+            bottom: -7px;
+            width: 102%;
+            height: 10px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .sub-description {
+            font-size: 0.98rem;
+            line-height: 1.55;
+            color: var(--text-body);
+            max-width: 410px;
+            margin-bottom: 28px;
+            font-weight: 400;
+        }
+
+        /* 3 Horizontal Feature Items with Frosted Glass Blur Backdrop */
+        .features-row {
+            display: flex;
+            align-items: stretch;
+            gap: 16px;
+            margin-top: 6px;
+        }
+
+        .feat-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 5px;
+            padding: 9px 12px 11px;
+            background: rgba(253, 249, 242, 0.85);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            border-radius: 18px;
+            box-shadow: 0 8px 24px -6px rgba(160, 120, 80, 0.15), 0 2px 6px rgba(0, 0, 0, 0.02);
+            min-width: 86px;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .feat-col:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.92);
+            box-shadow: 0 12px 30px -6px rgba(160, 120, 80, 0.22);
+        }
+
+        .feat-icon-box {
+            width: 44px;
+            height: 44px;
+            border-radius: 13px;
+            background: var(--icon-bg);
+            border: 1px solid var(--icon-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #111110;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+            transition: transform 0.2s;
+        }
+
+        .feat-col:hover .feat-icon-box {
+            transform: scale(1.05);
+        }
+
+        .feat-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+        }
+
+        .feat-sub {
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: #4A453E;
+            line-height: 1.2;
+        }
+
+        /* Sky Doodles: Paper Airplane & Handwritten Script */
+        .doodles-container {
+            position: absolute;
+            top: -24px;
+            left: 360px;
+            width: 250px;
+            height: 140px;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .airplane-group {
+            position: absolute;
+            top: 14px;
+            left: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .flight-trail-svg {
+            width: 42px;
+            height: 28px;
+            margin-right: 4px;
+        }
+
+        .paper-airplane-svg {
+            width: 36px;
+            height: 36px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.06));
+            animation: plane-gentle-hover 3.8s ease-in-out infinite;
+        }
+
+        @keyframes plane-gentle-hover {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-4px) rotate(2deg); }
+        }
+
+        .handwritten-notes {
+            position: absolute;
+            top: 24px;
+            left: 84px;
+            font-family: 'Caveat', cursive;
+            font-size: 1.32rem;
+            font-weight: 700;
+            color: #555048;
+            line-height: 1.2;
+            transform: rotate(-5deg);
+            white-space: nowrap;
+        }
+
+        .doodle-arrow-svg {
+            position: absolute;
+            bottom: -24px;
+            right: -24px;
+            width: 38px;
+            height: 30px;
+            stroke: #666057;
+            stroke-width: 1.8;
+            fill: none;
+            stroke-linecap: round;
+        }
+
+        /* Right Form Column */
+        .form-col {
+            display: flex;
+            justify-content: flex-end;
+            position: relative;
+        }
+
+        .onboarding-card {
+            width: 100%;
+            max-width: 446px;
+            background: #ffffff;
+            border: 1px solid rgba(0, 0, 0, 0.07);
+            border-radius: 28px;
+            box-shadow: 0 24px 60px -12px rgba(180, 140, 100, 0.16), 0 4px 16px rgba(0,0,0,0.03);
+            padding: 34px 34px 26px;
+            position: relative;
+        }
+
+        /* Card Header */
+        .card-header {
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.85rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+            line-height: 1.15;
+            margin-bottom: 5px;
+        }
+
+        .card-subtitle {
+            font-size: 0.82rem;
+            color: var(--muted);
+            line-height: 1.45;
+        }
+
+        /* Form Grid */
+        .form-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .form-group {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-label {
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .input-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 13px;
+            width: 16px;
+            height: 16px;
+            color: #9C968E;
+            pointer-events: none;
+            transition: color 0.2s;
+        }
+
+        .form-input {
+            width: 100%;
+            height: 44px;
+            padding: 0 14px 0 38px;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            font-size: 0.83rem;
+            font-family: 'Inter', sans-serif;
+            color: var(--ink);
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-input::placeholder {
+            color: #9C968E;
+        }
+
+        .form-input:focus {
+            border-color: var(--ink);
+            box-shadow: 0 0 0 2px rgba(17, 17, 16, 0.08);
+        }
+
+        .form-input:focus + .input-icon,
+        .form-input:focus ~ .input-icon {
+            color: var(--ink);
+        }
+
+        /* Username Row with Live Pill Badge */
+        .username-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .username-input-wrap {
+            flex: 1;
+            min-width: 0;
+            position: relative;
+        }
+
+        .at-symbol {
+            position: absolute;
+            left: 14px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: #9C968E;
+            pointer-events: none;
+        }
+
+        .username-input {
+            padding-left: 32px !important;
+        }
+
+        .username-pill {
+            height: 44px;
+            padding: 0 14px;
+            border-radius: 9999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.73rem;
+            font-weight: 600;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+
+        .username-pill.available {
+            background: var(--emerald-bg);
+            color: var(--emerald-text);
+            border: 1px solid var(--emerald-border);
+        }
+
+        .username-pill.checking {
+            background: #FEF3C7;
+            color: #B45309;
+            border: 1px solid #FCD34D;
+        }
+
+        .username-pill.invalid {
+            background: #FEF2F2;
+            color: #DC2626;
+            border: 1px solid #FECACA;
+        }
+
+        .pill-icon {
+            width: 14px;
+            height: 14px;
+            stroke-width: 2.2;
+        }
+
+        /* Date of Birth Grid (3 Columns) */
+        .dob-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr 1fr;
+            gap: 8px;
+        }
+
+        .course-year-grid {
+            display: grid;
+            grid-template-columns: 1.18fr 0.82fr;
+            gap: 8px;
+        }
+        @media (max-width: 480px) {
+            .course-year-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+        }
+
+        .select-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+
+        .form-select {
+            width: 100%;
+            height: 44px;
+            padding: 0 26px 0 12px;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            font-size: 0.81rem;
+            font-family: 'Inter', sans-serif;
+            color: var(--ink);
+            outline: none;
+            appearance: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .select-wrap.has-icon .form-select {
+            padding-left: 38px;
+        }
+
+        .form-select:focus {
+            border-color: var(--ink);
+            box-shadow: 0 0 0 2px rgba(17, 17, 16, 0.08);
+        }
+
+        .select-chevron {
+            position: absolute;
+            right: 10px;
+            width: 14px;
+            height: 14px;
+            color: #9C968E;
+            pointer-events: none;
+            transition: transform 0.2s;
+        }
+
+        /* Searchable University Selector */
+        .searchable-wrap {
+            position: relative;
+            width: 100%;
+        }
+
+        .college-trigger {
+            width: 100%;
+            height: 44px;
+            padding: 0 32px 0 38px;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            font-size: 0.81rem;
+            font-family: 'Inter', sans-serif;
+            color: #9C968E;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            text-align: left;
+            transition: border-color 0.2s, box-shadow 0.2s, color 0.2s;
+        }
+
+        .college-trigger.has-value {
+            color: var(--ink);
+        }
+
+        .college-trigger:focus,
+        .college-trigger.open {
+            border-color: var(--ink);
+            box-shadow: 0 0 0 2px rgba(17, 17, 16, 0.08);
+        }
+
+        .college-trigger.open .select-chevron {
+            transform: rotate(180deg);
+        }
+
+        .college-dropdown {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: calc(100% + 6px);
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.18);
+            z-index: 50;
+            padding: 8px;
+            display: none;
+            animation: dd-in 0.2s ease-out forwards;
+        }
+
+        @keyframes dd-in {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .college-dropdown.active {
+            display: block;
+        }
+
+        .college-search-box {
+            position: relative;
+            margin-bottom: 6px;
+        }
+
+        .college-search-box input {
+            width: 100%;
+            height: 34px;
+            padding: 0 10px 0 30px;
+            border: 1px solid #e4e4e7;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .college-search-box input:focus {
+            border-color: var(--ink);
+        }
+
+        .college-search-box svg {
+            position: absolute;
+            left: 9px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 13px;
+            height: 13px;
+            color: #9ca3af;
+        }
+
+        .college-list {
+            max-height: 170px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .college-item {
+            padding: 7px 10px;
+            font-size: 0.78rem;
+            border-radius: 6px;
+            cursor: pointer;
+            color: var(--ink);
+            transition: background 0.15s;
+        }
+
+        .college-item:hover {
+            background: #f4f4f5;
+        }
+
+        .college-item.selected {
+            background: #fdf5df;
+            font-weight: 600;
+            color: #92400e;
+        }
+
+        .college-item.is-other {
+            border-top: 1px dashed var(--border);
+            margin-top: 5px;
+            padding-top: 9px;
+            font-weight: 600;
+            color: #92400e;
+            background: #fdfaf3;
+        }
+
+        .college-item.is-other:hover {
+            background: #faeacc;
+        }
+
+        /* Primary Submit CTA Button */
+        .submit-btn {
+            width: 100%;
+            height: 50px;
+            margin-top: 6px;
+            background: var(--ink);
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.35);
+            transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: #27272a;
+            transform: translateY(-1px);
+            box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.45);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0.5px);
+        }
+
+        /* Privacy Microcopy */
+        .privacy-note {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 14px;
+            padding: 0 4px;
+        }
+
+        .privacy-lock {
+            width: 13px;
+            height: 13px;
+            color: var(--muted);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .privacy-text {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            font-size: 0.70rem;
+            line-height: 1.45;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        /* Success View Overlay */
+        .success-view {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 36px 12px;
+            animation: dd-in 0.35s ease forwards;
+        }
+
+        .success-icon-ring {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #dcfce7;
+            border: 2px solid #86efac;
+            color: #16a34a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            box-shadow: 0 8px 20px -6px rgba(22, 163, 74, 0.35);
+        }
+
+        .success-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .success-desc {
+            font-size: 0.83rem;
+            color: var(--muted);
+            line-height: 1.55;
+            max-width: 320px;
+            margin-bottom: 20px;
+        }
+
+        .success-eta-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 14px;
+            background: #fdf5df;
+            border: 1px solid #fae29c;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #92400e;
+            margin-bottom: 22px;
+        }
+
+        .success-home-btn {
+            padding: 10px 22px;
+            background: var(--ink);
+            color: #ffffff;
+            border-radius: 999px;
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .success-home-btn:hover {
+            transform: translateY(-1px);
+        }
+
+        /* ── Desktop Viewport Lock (min-width: 1024px) ── */
+        @media (min-width: 1024px) {
+            html, body {
+                height: 100vh !important;
+                max-height: 100vh !important;
+                overflow: hidden !important;
+            }
+
+            body {
+                display: flex;
+                flex-direction: column;
+            }
+
+            header.nex-header {
+                flex-shrink: 0;
+                padding: clamp(12px, 1.8vh, 22px) clamp(24px, 3.5vw, 48px) clamp(4px, 0.8vh, 10px);
+            }
+
+            main.onboarding-viewport {
+                flex: 1;
+                min-height: 0;
+                height: auto;
+                padding: 0 clamp(24px, 3.5vw, 48px) clamp(8px, 1.4vh, 16px);
+                display: grid;
+                grid-template-columns: 1.15fr 0.85fr;
+                gap: clamp(24px, 3vw, 44px);
+                align-items: flex-start;
+                overflow: hidden;
+            }
+
+            .editorial-col {
+                align-self: flex-start;
+                margin-top: clamp(4px, 1.2vh, 18px);
+                padding-top: 0;
+                max-width: 540px;
+            }
+
+            .form-col {
+                align-self: center;
+                display: flex;
+                justify-content: flex-end;
+            }
+
+            .eyebrow {
+                margin-bottom: clamp(6px, 1vh, 10px);
+                font-size: clamp(0.7rem, 0.8vw, 0.76rem);
+            }
+
+            .headline {
+                font-size: clamp(2.85rem, 4vw, 4.1rem);
+                margin-bottom: clamp(10px, 1.4vh, 16px);
+                line-height: 1.05;
+            }
+
+            .sub-description {
+                font-size: clamp(0.88rem, 1vw, 1rem);
+                line-height: 1.45;
+                margin-bottom: clamp(14px, 2vh, 22px);
+                max-width: 440px;
+            }
+
+            .features-row {
+                gap: clamp(10px, 1.2vw, 16px);
+                margin-top: 0;
+            }
+
+            .feat-col {
+                padding: clamp(7px, 1vh, 10px) clamp(12px, 1.2vw, 16px);
+                border-radius: 18px;
+            }
+
+            .feat-icon-box {
+                width: clamp(38px, 4.5vh, 44px);
+                height: clamp(38px, 4.5vh, 44px);
+            }
+
+            .doodles-container {
+                top: -16px;
+                left: clamp(290px, 26vw, 380px);
+            }
+
+            .onboarding-card {
+                padding: clamp(22px, 2.8vh, 32px) clamp(24px, 2.5vw, 34px) clamp(18px, 2.2vh, 24px);
+                border-radius: clamp(22px, 2.5vw, 28px);
+                max-width: 460px;
+                width: 100%;
+                box-shadow: 0 24px 60px -12px rgba(180, 140, 100, 0.18), 0 4px 16px rgba(0,0,0,0.04);
+            }
+
+            .card-header {
+                margin-bottom: clamp(12px, 1.6vh, 18px);
+            }
+
+            .card-title {
+                font-size: clamp(1.65rem, 2.2vw, 1.95rem);
+                font-weight: 700;
+                margin-bottom: 3px;
+                line-height: 1.15;
+            }
+
+            .card-subtitle {
+                font-size: 0.82rem;
+                line-height: 1.4;
+            }
+
+            .form-grid {
+                gap: clamp(8px, 1.2vh, 12px);
+            }
+
+            .form-group {
+                gap: clamp(3px, 0.45vh, 5px);
+            }
+
+            .form-label {
+                font-size: 0.74rem;
+                font-weight: 700;
+            }
+
+            .form-input,
+            .form-select,
+            .college-trigger {
+                height: clamp(39px, 4.6vh, 44px);
+                font-size: 0.82rem;
+                border-radius: 12px;
+            }
+
+            .username-pill {
+                height: clamp(39px, 4.6vh, 44px);
+                font-size: 0.72rem;
+                padding: 0 12px;
+            }
+
+            .submit-btn {
+                height: clamp(44px, 5.2vh, 48px);
+                margin-top: clamp(6px, 0.8vh, 10px);
+                font-size: 0.88rem;
+                font-weight: 600;
+                border-radius: 12px;
+            }
+
+            .privacy-note {
+                margin-top: clamp(8px, 1.1vh, 12px);
+            }
+
+            .privacy-text {
+                font-size: 0.68rem;
+                line-height: 1.4;
+            }
+        }
+
+        /* ── Tablet & Mobile (max-width: 1023px) ── */
+        @media (max-width: 1023px) {
+            html, body {
+                height: auto;
+                min-height: 100%;
+                overflow-x: hidden;
+                overflow-y: auto;
+            }
+            main.onboarding-viewport {
+                grid-template-columns: 1fr;
+                gap: 36px;
+                padding: 10px 24px 48px;
+                min-height: calc(100vh - 88px);
+                align-items: flex-start;
+            }
+            .editorial-col {
+                max-width: 100%;
+                text-align: center;
+                align-items: center;
+            }
+            .sub-description {
+                margin: 0 auto 24px;
+            }
+            .features-row {
+                justify-content: center;
+            }
+            .form-col {
+                justify-content: center;
+            }
+            .doodles-container, .left-balloon-doodle {
+                display: none;
+            }
+        }
+
+        /* ── Small Mobile (max-width: 640px) ── */
+        @media (max-width: 640px) {
+            header.nex-header {
+                padding: 16px 20px 10px;
+            }
+            .nav-right {
+                gap: 12px;
+            }
+            .nav-link {
+                display: none;
+            }
+            .nav-login-btn {
+                padding: 5px 16px;
+                font-size: 0.78rem;
+            }
+            main.onboarding-viewport {
+                padding: 6px 16px 40px;
+            }
+            .headline {
+                font-size: 2.5rem;
+            }
+            .sub-description {
+                font-size: 0.88rem;
+                line-height: 1.45;
+                margin-bottom: 20px;
+            }
+            .onboarding-card {
+                padding: 24px 18px;
+                border-radius: 22px;
+            }
+            .card-title {
+                font-size: 1.6rem;
+            }
+            .features-row {
+                gap: 16px;
+            }
+            .feat-icon-box {
+                width: 44px;
+                height: 44px;
+            }
+            .username-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .username-pill {
+                justify-content: center;
+                width: fit-content;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Campus Background Artwork Illustration -->
+    <div class="bg-canvas" aria-hidden="true">
+        <img src="images/nex-onboarding-bg.webp" alt="NEX Campus Community Background" fetchpriority="high">
+    </div>
+
+    <!-- Hand-drawn Doodle Balloon on Left Edge -->
+    <svg class="left-balloon-doodle" viewBox="0 0 70 140" fill="none" aria-hidden="true">
+        <path d="M-10 25 C25 2 62 18 60 55 C58 85 24 100 8 100" stroke="#F5C564" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 22 92 C 20 96 16 100 22 104 C 26 107 31 103 28 98 Z" stroke="#F5C564" stroke-width="2.5" fill="none"/>
+        <path d="M 22 104 C 20 114 24 122 21 130" stroke="#F5C564" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M 26 104 C 30 112 34 120 32 128" stroke="#F5C564" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+
+    <!-- Top Navigation Header -->
+    <header class="nex-header">
+        <a href="/" class="brand-link" aria-label="NEX Home">
+            <span class="brand-name">NEX</span>
+            <span class="brand-sub">College Social App</span>
+        </a>
+
+        <nav class="nav-right">
+            <a href="/about-us" class="nav-link">About</a>
+            <a href="https://t.me/TheNEXBOOK" target="_blank" rel="noopener noreferrer" class="nav-link">Community</a>
+            <a href="/" class="nav-link">For Students</a>
+            <a href="/" class="nav-login-btn">Login</a>
+        </nav>
+    </header>
+
+    <!-- Main Viewport -->
+    <main class="onboarding-viewport">
+
+        <!-- Left Column: Editorial & Feature Icons -->
+        <div class="editorial-col">
+
+            <!-- Eyebrow -->
+            <span class="eyebrow">YOUR CAMPUS. YOUR PEOPLE.</span>
+
+            <!-- Headline -->
+            <h1 class="headline">
+                Make NEX<br>
+                <span class="yours-wrap">
+                    <em>yours.</em>
+                    <!-- Hand-drawn yellow underline SVG matching exact mockup -->
+                    <svg class="yellow-underline" viewBox="0 0 140 12" fill="none" preserveAspectRatio="none">
+                        <path d="M 2 7 Q 65 4 138 7" stroke="#F5C564" stroke-width="6.5" stroke-linecap="round" />
+                    </svg>
+                </span>
+            </h1>
+
+            <!-- Supporting Description -->
+            <p class="sub-description">
+                Set up your profile and find your people on campus. Join a verified student community.
+            </p>
+
+            <!-- 3 Horizontal Feature Items -->
+            <div class="features-row">
+                <div class="feat-col">
+                    <div class="feat-icon-box">
+                        <i data-lucide="users" style="width: 20px; height: 20px; stroke-width: 2;"></i>
+                    </div>
+                    <strong class="feat-title">Meet</strong>
+                    <span class="feat-sub">students</span>
+                </div>
+
+                <div class="feat-col">
+                    <div class="feat-icon-box">
+                        <i data-lucide="calendar" style="width: 20px; height: 20px; stroke-width: 2;"></i>
+                    </div>
+                    <strong class="feat-title">Join</strong>
+                    <span class="feat-sub">events</span>
+                </div>
+
+                <div class="feat-col">
+                    <div class="feat-icon-box">
+                        <i data-lucide="message-square" style="width: 20px; height: 20px; stroke-width: 2;"></i>
+                    </div>
+                    <strong class="feat-title">Find</strong>
+                    <span class="feat-sub">your crowd</span>
+                </div>
+            </div>
+
+            <!-- Doodles Layer: Origami Paper Plane, Dashes, & Handwritten Script -->
+            <div class="doodles-container" aria-hidden="true">
+                <div class="airplane-group">
+                    <!-- 4 short trail dashes -->
+                    <svg class="flight-trail-svg" viewBox="0 0 42 28" fill="none">
+                        <path d="M 2 24 L 10 18 M 16 14 L 24 8 M 30 4 L 38 1" stroke="#222220" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    <!-- Origami Airplane with crisp black outline and yellow fill -->
+                    <svg class="paper-airplane-svg" viewBox="0 0 44 44" fill="none">
+                        <!-- Bottom wing shadow -->
+                        <polygon points="18,28 38,12 28,38" fill="#E0A824" stroke="#111110" stroke-width="1.8" stroke-linejoin="round" />
+                        <!-- Main fuselage -->
+                        <polygon points="6,22 38,12 18,28" fill="#F5C242" stroke="#111110" stroke-width="1.8" stroke-linejoin="round" />
+                        <!-- Center crease -->
+                        <line x1="38" y1="12" x2="18" y2="28" stroke="#111110" stroke-width="1.8" />
+                    </svg>
+                </div>
+
+                <div class="handwritten-notes">
+                    <div>Your people.</div>
+                    <div>Your campus.</div>
+                    <div>Your space.</div>
+                    <!-- Curved doodle arrow pointing down-right toward the card -->
+                    <svg class="doodle-arrow-svg" viewBox="0 0 38 30">
+                        <path d="M 4 4 Q 28 8 26 24" />
+                        <path d="M 18 20 L 26 25 L 29 17" />
+                    </svg>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Right Column: Verification Form Card -->
+        <div class="form-col">
+            <div class="onboarding-card">
+
+                <!-- Regular Form View -->
+                <div id="formContent">
+                    <div class="card-header">
+                        <h2 class="card-title">Complete Your Profile</h2>
+                        <p class="card-subtitle">Help us verify you as a genuine college student.</p>
+                    </div>
+
+                    <form id="onboardingForm" class="form-grid" onsubmit="handleOnboardingSubmit(event)">
+
+                        <!-- Field 1: Full Name -->
+                        <div class="form-group">
+                            <label class="form-label" for="fullName">Full Name</label>
+                            <div class="input-wrap">
+                                <i data-lucide="user" class="input-icon"></i>
+                                <input type="text" id="fullName" class="form-input" placeholder="Enter your full name" required autocomplete="name">
+                            </div>
+                        </div>
+
+                        <!-- Field 2: Username with Live Green Badge -->
+                        <div class="form-group">
+                            <label class="form-label" for="username">Username</label>
+                            <div class="username-row">
+                                <div class="input-wrap username-input-wrap">
+                                    <span class="at-symbol">@</span>
+                                    <input type="text" id="username" class="form-input username-input" placeholder="Choose a username" value="" required autocomplete="off" oninput="checkUsernameAvailability(this.value)">
+                                </div>
+                                <div id="usernamePill" class="username-pill available">
+                                    <i data-lucide="check-circle-2" class="pill-icon"></i>
+                                    <span id="usernamePillText">Username available</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Field 3: Date of Birth (3 columns) -->
+                        <div class="form-group">
+                            <label class="form-label">Date of Birth</label>
+                            <div class="dob-grid">
+                                <div class="select-wrap has-icon">
+                                    <i data-lucide="calendar" class="input-icon"></i>
+                                    <select id="dobMonth" class="form-select" required>
+                                        <option value="" disabled selected>Month</option>
+                                        <option value="1">January</option>
+                                        <option value="2">February</option>
+                                        <option value="3">March</option>
+                                        <option value="4">April</option>
+                                        <option value="5">May</option>
+                                        <option value="6">June</option>
+                                        <option value="7">July</option>
+                                        <option value="8">August</option>
+                                        <option value="9">September</option>
+                                        <option value="10">October</option>
+                                        <option value="11">November</option>
+                                        <option value="12">December</option>
+                                    </select>
+                                    <i data-lucide="chevron-down" class="select-chevron"></i>
+                                </div>
+
+                                <div class="select-wrap">
+                                    <select id="dobDay" class="form-select" required>
+                                        <option value="" disabled selected>Day</option>
+                                    </select>
+                                    <i data-lucide="chevron-down" class="select-chevron"></i>
+                                </div>
+
+                                <div class="select-wrap">
+                                    <select id="dobYear" class="form-select" required>
+                                        <option value="" disabled selected>Year</option>
+                                    </select>
+                                    <i data-lucide="chevron-down" class="select-chevron"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Field 4: College / University (Searchable) -->
+                        <div class="form-group">
+                            <label class="form-label">College / University</label>
+                            <div class="searchable-wrap" id="collegeWrap">
+                                <button type="button" class="college-trigger" id="collegeTrigger" onclick="toggleCollegeDropdown()">
+                                    <i data-lucide="landmark" class="input-icon"></i>
+                                    <span id="selectedCollegeText" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 88%;">Search your college or university</span>
+                                    <i data-lucide="chevron-down" class="select-chevron"></i>
+                                </button>
+                                <input type="hidden" id="collegeValue" required>
+
+                                <!-- Dropdown Menu -->
+                                <div class="college-dropdown" id="collegeDropdown">
+                                    <div class="college-search-box">
+                                        <i data-lucide="search"></i>
+                                        <input type="text" id="collegeSearchInput" placeholder="Search your university..." oninput="filterColleges(this.value)">
+                                    </div>
+                                    <div class="college-list" id="collegeList"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Custom College Input (Shows when 'Other' is selected) -->
+                        <div class="form-group" id="otherCollegeGroup" style="display: none;">
+                            <label class="form-label" for="otherCollegeInput">Enter your College / University name</label>
+                            <div class="input-wrap">
+                                <i data-lucide="building-2" class="input-icon"></i>
+                                <input type="text" id="otherCollegeInput" class="form-input" placeholder="Type your college name (e.g. Apex, Subodh, etc.)" oninput="handleOtherCollegeInput(this.value)">
+                            </div>
+                        </div>
+
+                        <!-- Fields 5 & 6: Course & Year of Study (Compact 2-Column Grid) -->
+                        <div class="course-year-grid">
+                            <div class="form-group">
+                                <label class="form-label" for="courseSelect">Course</label>
+                                <div class="select-wrap has-icon">
+                                    <i data-lucide="book-open" class="input-icon"></i>
+                                    <select id="courseSelect" class="form-select" required>
+                                        <option value="" disabled selected>Course</option>
+                                        <option value="btech-cse">B.Tech - CS</option>
+                                        <option value="btech-ece">B.Tech - ECE</option>
+                                        <option value="btech-mech">B.Tech - Mech</option>
+                                        <option value="bcom-hons">B.Com (Hons)</option>
+                                        <option value="bba">BBA / BMS</option>
+                                        <option value="bca">BCA / B.Sc</option>
+                                        <option value="ba-econ">B.A. Economics</option>
+                                        <option value="mbbs">MBBS / Medical</option>
+                                        <option value="law">B.A. LL.B</option>
+                                        <option value="design">B.Des / Arch</option>
+                                        <option value="pg">MBA / M.Tech</option>
+                                        <option value="other">Other Degree</option>
+                                    </select>
+                                    <i data-lucide="chevron-down" class="select-chevron"></i>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="yearSelect">Year of Study</label>
+                                <div class="select-wrap has-icon">
+                                    <i data-lucide="graduation-cap" class="input-icon"></i>
+                                    <select id="yearSelect" class="form-select" required>
+                                        <option value="" disabled selected>Year</option>
+                                        <option value="1">1st Year</option>
+                                        <option value="2">2nd Year</option>
+                                        <option value="3">3rd Year</option>
+                                        <option value="4">4th Year</option>
+                                        <option value="5">5th Year / PG</option>
+                                    </select>
+                                    <i data-lucide="chevron-down" class="select-chevron"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CTA Button -->
+                        <button type="submit" class="submit-btn" id="submitBtn">
+                            <span>Request Access</span>
+                            <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+                        </button>
+
+                        <!-- Privacy Microcopy -->
+                        <div class="privacy-note">
+                            <i data-lucide="lock" class="privacy-lock"></i>
+                            <div class="privacy-text">
+                                <span>Your information stays private and is used only for campus verification.</span>
+                                <span>Access will be granted after our review.</span>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+
+                <!-- Success State Overlay -->
+                <div id="successContent" class="success-view" style="display: none;">
+                    <div class="success-icon-ring">
+                        <i data-lucide="check" style="width: 32px; height: 32px; stroke-width: 2.8;"></i>
+                    </div>
+                    <h3 class="success-title">Verification Requested!</h3>
+                    <p class="success-desc">
+                        Thanks <strong id="confirmedName" style="color: var(--ink);">Aarav</strong>! You're in line for priority verification at <strong id="confirmedCollege" style="color: var(--ink);">your university</strong>.
+                    </p>
+                    <div class="success-eta-badge">
+                        <i data-lucide="clock" style="width: 14px; height: 14px;"></i>
+                        <span>Expected review time: ~2 hours</span>
+                    </div>
+                    <a href="/" class="success-home-btn">
+                        <span>Return to Campus Home</span>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // 1. Initialize Lucide Icons
+        lucide.createIcons();
+
+        // 2. Populate Date selects (Day 1-31, Year 1996-2010)
+        (function initDateSelects() {
+            const daySelect = document.getElementById('dobDay');
+            for (let i = 1; i <= 31; i++) {
+                const opt = document.createElement('option');
+                opt.value = i;
+                opt.textContent = i;
+                daySelect.appendChild(opt);
+            }
+
+            const yearSelect = document.getElementById('dobYear');
+            const currentYear = 2026;
+            for (let y = currentYear - 16; y >= currentYear - 30; y--) {
+                const opt = document.createElement('option');
+                opt.value = y;
+                opt.textContent = y;
+                yearSelect.appendChild(opt);
+            }
+        })();
+
+        // 3. Username Availability Checker
+        let userTimer = null;
+        function checkUsernameAvailability(val) {
+            const pill = document.getElementById('usernamePill');
+            const textEl = document.getElementById('usernamePillText');
+            const cleaned = val.trim().toLowerCase().replace(/[^a-z0-9._]/g, '');
+            document.getElementById('username').value = cleaned;
+
+            clearTimeout(userTimer);
+
+            if (!cleaned) {
+                pill.className = 'username-pill available';
+                textEl.textContent = 'Username available';
+                return;
+            }
+
+            if (cleaned.length < 3) {
+                pill.className = 'username-pill invalid';
+                textEl.textContent = 'Min. 3 chars';
+                return;
+            }
+
+            pill.className = 'username-pill checking';
+            textEl.textContent = 'Checking...';
+
+            userTimer = setTimeout(() => {
+                const reserved = ['admin', 'root', 'nex', 'nexbook', 'official', 'support'];
+                if (reserved.includes(cleaned)) {
+                    pill.className = 'username-pill invalid';
+                    textEl.textContent = 'Unavailable';
+                } else {
+                    pill.className = 'username-pill available';
+                    textEl.textContent = 'Username available';
+                }
+            }, 250);
+        }
+
+        // 4. Searchable College Dropdown (All Major Jaipur Colleges & Universities)
+        const collegesList = [
+            "Malaviya National Institute of Technology (MNIT), Jaipur",
+            "Manipal University Jaipur (MUJ)",
+            "University of Rajasthan (UniRaj), Jaipur",
+            "JECRC University, Jaipur",
+            "JECRC Foundation (Engineering College), Jaipur",
+            "LNM Institute of Information Technology (LNMIIT), Jaipur",
+            "SKIT (Swami Keshvanand Institute of Tech.), Jaipur",
+            "Poornima University, Jaipur",
+            "Poornima College of Engineering (PCE), Jaipur",
+            "Poornima Institute of Engineering & Technology (PIET)",
+            "Amity University Rajasthan, Jaipur",
+            "Birla Institute of Technology (BIT Mesra), Jaipur Campus",
+            "Banasthali Vidyapith, Jaipur / Niwai",
+            "Jaipur National University (JNU), Jaipur",
+            "NIMS University Rajasthan, Jaipur",
+            "Apex University, Jaipur",
+            "Vivekananda Global University (VGU), Jaipur",
+            "Suresh Gyan Vihar University (SGVU), Jaipur",
+            "Maharani College (University of Rajasthan), Jaipur",
+            "Maharaja College (University of Rajasthan), Jaipur",
+            "Commerce College (University of Rajasthan), Jaipur",
+            "Rajasthan College (University of Rajasthan), Jaipur",
+            "St. Xavier's College, Jaipur",
+            "Kanoria PG Mahila Mahavidyalaya, Jaipur",
+            "The IIS University (ICG), Jaipur",
+            "SS Jain Subodh PG College, Jaipur",
+            "Arya College of Engineering & IT (ACEIT), Jaipur",
+            "Arya Institute of Engineering & Technology (AIET), Jaipur",
+            "Arya College of Pharmacy, Jaipur",
+            "Anand International College of Engineering, Jaipur",
+            "Shankara Institute of Technology, Jaipur",
+            "Apex Institute of Management & Science, Jaipur",
+            "Biyani Girls College / Biyani Group, Jaipur",
+            "Poddar Group of Institutions, Jaipur",
+            "Pearl Academy, Jaipur",
+            "Arch College of Design & Business, Jaipur",
+            "SMS Medical College, Jaipur",
+            "RUHS (Rajasthan University of Health Sciences), Jaipur",
+            "Mahatma Gandhi University of Medical Sciences (MGUMST), Jaipur",
+            "National Institute of Ayurveda (NIA), Jaipur",
+            "ICFAI University, Jaipur",
+            "Apex Law College, Jaipur",
+            "University Law College (UniRaj), Jaipur",
+            "Indian Institute of Crafts & Design (IICD), Jaipur",
+            "Other / College Not Listed"
+        ];
+
+        function renderColleges(items) {
+            const listEl = document.getElementById('collegeList');
+            listEl.innerHTML = '';
+            items.forEach(c => {
+                const item = document.createElement('div');
+                const isOther = c.startsWith("Other") || c.includes("add custom college");
+                item.className = 'college-item' + (isOther ? ' is-other' : '');
+                if (isOther) {
+                    item.innerHTML = `<span style="display:inline-flex;align-items:center;gap:6px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg> ${c}</span>`;
+                } else {
+                    item.textContent = c;
+                }
+                item.onclick = () => selectCollege(c);
+                listEl.appendChild(item);
+            });
+        }
+
+        renderColleges(collegesList);
+
+        function toggleCollegeDropdown() {
+            const dd = document.getElementById('collegeDropdown');
+            const trigger = document.getElementById('collegeTrigger');
+            const isOpen = dd.classList.contains('active');
+
+            if (isOpen) {
+                dd.classList.remove('active');
+                trigger.classList.remove('open');
+            } else {
+                dd.classList.add('active');
+                trigger.classList.add('open');
+                setTimeout(() => document.getElementById('collegeSearchInput').focus(), 50);
+            }
+        }
+
+        function filterColleges(query) {
+            const q = query.toLowerCase().trim();
+            if (!q) {
+                renderColleges(collegesList);
+                return;
+            }
+            const filtered = collegesList.filter(c => c.toLowerCase().includes(q));
+            if (filtered.length > 0) {
+                if (!filtered.includes("Other / College Not Listed")) {
+                    filtered.push("Other / College Not Listed");
+                }
+                renderColleges(filtered);
+            } else {
+                renderColleges(["No university found — tap to add custom college", "Other / College Not Listed"]);
+            }
+        }
+
+        function selectCollege(name) {
+            const trigger = document.getElementById('collegeTrigger');
+            const otherGroup = document.getElementById('otherCollegeGroup');
+            const otherInput = document.getElementById('otherCollegeInput');
+
+            if (name.startsWith("Other") || name.includes("add custom college")) {
+                document.getElementById('selectedCollegeText').textContent = "Other / College Not Listed";
+                document.getElementById('collegeValue').value = otherInput.value.trim() || "Other";
+                trigger.classList.add('has-value');
+                document.getElementById('collegeDropdown').classList.remove('active');
+                trigger.classList.remove('open');
+
+                otherGroup.style.display = 'flex';
+                lucide.createIcons();
+                setTimeout(() => otherInput.focus(), 80);
+            } else {
+                document.getElementById('selectedCollegeText').textContent = name;
+                document.getElementById('collegeValue').value = name;
+                trigger.classList.add('has-value');
+                document.getElementById('collegeDropdown').classList.remove('active');
+                trigger.classList.remove('open');
+
+                otherGroup.style.display = 'none';
+                otherInput.value = '';
+            }
+        }
+
+        function handleOtherCollegeInput(val) {
+            const trimmed = val.trim();
+            document.getElementById('collegeValue').value = trimmed || "Other";
+        }
+
+        document.addEventListener('click', (e) => {
+            const wrap = document.getElementById('collegeWrap');
+            if (wrap && !wrap.contains(e.target)) {
+                document.getElementById('collegeDropdown').classList.remove('active');
+                document.getElementById('collegeTrigger').classList.remove('open');
+            }
+        });
+
+        // 5. Submit Handler
+        function handleOnboardingSubmit(e) {
+            e.preventDefault();
+
+            const fullName = document.getElementById('fullName').value.trim();
+            const collegeVal = document.getElementById('collegeValue').value.trim();
+            const otherGroup = document.getElementById('otherCollegeGroup');
+            const otherInput = document.getElementById('otherCollegeInput');
+
+            let finalCollege = collegeVal;
+            if (otherGroup && otherGroup.style.display !== 'none') {
+                if (!otherInput.value.trim()) {
+                    alert('Please enter your College / University name.');
+                    otherInput.focus();
+                    return;
+                }
+                finalCollege = otherInput.value.trim();
+            }
+
+            if (!finalCollege || finalCollege === 'Other') {
+                alert('Please select or enter your College / University to continue.');
+                toggleCollegeDropdown();
+                return;
+            }
+
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            btn.innerHTML = `<span>Verifying Details...</span>`;
+
+            setTimeout(() => {
+                document.getElementById('confirmedName').textContent = fullName.split(' ')[0] || fullName;
+                document.getElementById('confirmedCollege').textContent = finalCollege.split('(')[0].trim() || finalCollege;
+
+                document.getElementById('formContent').style.display = 'none';
+                document.getElementById('successContent').style.display = 'flex';
+                lucide.createIcons();
+            }, 700);
+        }
+    </script>
+
+</body>
+
+</html>

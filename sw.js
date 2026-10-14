@@ -1,5 +1,5 @@
 // Nexbook Ultra-Fast Cache - v8.0
-const CACHE_NAME = 'nexbook-cache-v143';
+const CACHE_NAME = 'nexbook-cache-v144';
 
 
 const ASSETS_TO_CACHE = [
@@ -44,6 +44,11 @@ const ASSETS_TO_CACHE = [
   '/images/imgi_70_nexmaplogo%20(1).png',
   '/images/imgi_186_heroimage%20(1).webp',
   '/images/imgi_2_nex%20(1).jpg',
+  '/about-us',
+  '/about-us.html',
+  '/nex-onboarding',
+  '/nex-onboarding.html',
+  '/buy-books',
   '/buy-books.html',
   '/claude.html',
   '/images/Claude%20Academy/calude%20illustration.avif',
@@ -142,12 +147,23 @@ self.addEventListener('fetch', (event) => {
 
       // B. अगर नहीं है, तो इंटरनेट से लाओ और भविष्य के लिए सेव कर लो
       return fetch(event.request).then((networkResponse) => {
-        // चेक करें कि रिस्पॉन्स सही है या नहीं
+        // Check if response is 404 for extensionless clean URL (e.g. /about-us)
+        if (networkResponse && networkResponse.status === 404 && !url.pathname.includes('.')) {
+          return fetch(url.pathname + '.html' + url.search).then((htmlResp) => {
+            if (htmlResp && htmlResp.status === 200) {
+              const clone = htmlResp.clone();
+              caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+              return htmlResp;
+            }
+            return networkResponse;
+          }).catch(() => networkResponse);
+        }
+
         if (!networkResponse || networkResponse.status !== 200 || (networkResponse.type !== 'basic' && networkResponse.type !== 'cors')) {
           return networkResponse;
         }
 
-        // नई फाइल को कैश में क्लोन करके डाल दें
+        // Save fresh file to cache
         const responseToCache = networkResponse.clone();
         caches.open(CACHE_NAME).then((cache) => {
           cache.put(event.request, responseToCache);

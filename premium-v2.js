@@ -81,8 +81,24 @@
                 items.push(`<i class="nb-ticker__dot"></i><b>${tag}</b> ${sub.replace(/\s*\(.*?\)/g, '')} <span>${kinds[k++ % kinds.length]}</span>`);
             });
         });
-        const extras = ['<i class="nb-ticker__dot"></i><b>Free books</b> <span>hand delivery on campus</span>', '<i class="nb-ticker__dot"></i><b>AcademyX</b> <span>2,50,000+ free courses</span>', '<i class="nb-ticker__dot"></i><b>Thinkly AI</b> <span>summarise · quiz · explain</span>', '<i class="nb-ticker__dot"></i><b>Sell a book</b> <span>listed in under a minute</span>', '<i class="nb-ticker__dot"></i><b>NEXBOOK</b> <span>39,000+ active students</span>', '<i class="nb-ticker__dot"></i><b>Study material</b> <span>PYQs &amp; notes for every subject</span>', '<i class="nb-ticker__dot"></i><b>Buy books</b> <span>seniors\' books, half the price</span>', '<i class="nb-ticker__dot"></i><b>Join groups</b> <span>connect with your batch</span>', '<i class="nb-ticker__dot"></i><b>Leaderboard</b> <span>top contributors this week</span>', '<i class="nb-ticker__dot"></i><b>Quiz mode</b> <span>Thinkly AI · instant practice</span>'];
-        const list = (items.length ? items : []).concat(extras).sort(() => 0.5 - Math.sin(items.length)).slice(0, 28);
+        const googleItem = '<svg style="width:12px;height:12px;vertical-align:-1px;display:inline-block;margin-right:5px;" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg><b>Google for Startups</b> <span>Immersion India \'26 Cohort</span>';
+        const dotItem = '<img src="images/Emblem_of_India_with_transparent_background-2.avif" alt="" style="height:14px;width:auto;vertical-align:-2px;display:inline-block;margin-right:5px;" /><b>DoT 5G Hackathon</b> <span>National Top 50 · Govt. of India</span>';
+        const extras = [
+            googleItem,
+            dotItem,
+            '<i class="nb-ticker__dot"></i><b>Free books</b> <span>hand delivery on campus</span>',
+            '<i class="nb-ticker__dot"></i><b>AcademyX</b> <span>2,50,000+ free courses</span>',
+            '<i class="nb-ticker__dot"></i><b>Thinkly AI</b> <span>summarise · quiz · explain</span>',
+            '<i class="nb-ticker__dot"></i><b>Sell a book</b> <span>listed in under a minute</span>',
+            '<i class="nb-ticker__dot"></i><b>NEXBOOK</b> <span>44,000+ active students</span>',
+            '<i class="nb-ticker__dot"></i><b>Study material</b> <span>PYQs &amp; notes for every subject</span>',
+            '<i class="nb-ticker__dot"></i><b>Buy books</b> <span>seniors\' books, half the price</span>',
+            '<i class="nb-ticker__dot"></i><b>Join groups</b> <span>connect with your batch</span>',
+            '<i class="nb-ticker__dot"></i><b>Leaderboard</b> <span>top contributors this week</span>',
+        ];
+        const featured = [googleItem, dotItem];
+        const remaining = (items.length ? items : []).concat(extras).slice(0, 24);
+        const list = featured.concat(remaining);
         const html = list.map((t) => `<span class="nb-ticker__item">${t}</span>`).join('<i class="nb-ticker__sep"></i>');
         const wrap = el('div', 'nb-ticker', `<span class="nb-ticker__live"><i class="nb-ticker__pulse"></i>Live</span><div class="nb-ticker__track">${html}${html}</div>`);
         wrap.setAttribute('aria-hidden', 'true'); hero.insertAdjacentElement('afterend', wrap);

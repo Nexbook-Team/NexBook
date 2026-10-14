@@ -1,1 +1,1 @@
-{"name":"nexbook","version":"1.0.0","private":true,"scripts":{"build":"tailwindcss -i tailwind-source.css -o tailwind-build.css --minify","watch":"tailwindcss -i tailwind-source.css -o tailwind-build.css --watch"},"devDependencies":{"tailwindcss":"^3.4.19"}}
+{"name":"nexbook","version":"1.0.0","private":true,"scripts":{"dev":"python3 dev-server.py","build":"tailwindcss -i tailwind-source.css -o tailwind-build.css --minify","watch":"tailwindcss -i tailwind-source.css -o tailwind-build.css --watch"},"devDependencies":{"tailwindcss":"^3.4.19"}}

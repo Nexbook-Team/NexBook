@@ -885,10 +885,10 @@
                             <div>
                                 <div class="lbl">Community</div>
                                 <div class="nbd-comm">
-                                    <a href="https://nexamigo.tech" target="_blank" rel="noopener noreferrer" class="nbd-card">
+                                    <a href="/nex-onboarding" class="nbd-card">
                                         <span class="nbd-cic"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
                                         <span class="nbd-ct"><strong>NeX Community</strong><small>Connect. Share. Learn together.</small></span>
-                                        <svg class="nbd-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                                        <svg class="nbd-ext" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                                     </a>
                                     <a href="https://t.me/TheNEXBOOK" target="_blank" rel="noopener noreferrer" class="nbd-card">
                                         <span class="nbd-cic"><svg viewBox="0 0 24 24"><path d="M22 3L2 10.5l6 2M22 3l-4 17-8.5-7.5M22 3L8 12.5v6l3.5-4"/></svg></span>

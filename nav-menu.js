@@ -149,7 +149,7 @@ document.addEventListener('DOMContentLoaded', function () {
         pgComingSoonBtn.addEventListener('click', (e) => {
             e.preventDefault();
             e.stopPropagation();
-            window.location.href = 'https://nexstays.netlify.app';
+            window.location.href = 'https://nexstay.nexbook.tech';
         });
     }
 

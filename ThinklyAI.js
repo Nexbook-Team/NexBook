@@ -194,8 +194,45 @@
 
     // (FIX 4 removed since index.html fully handles close button)
 
+    // 📱 Mobile scroll guard — track touch start position to detect scroll vs tap
+    let _touchStartY = 0;
+    let _touchStartX = 0;
+    let _didScroll = false;
+    let pressT = null;
 
-    bot.addEventListener('click', (e)=>{
+    bot.addEventListener('touchstart', (e) => {
+        _touchStartY = e.touches[0].clientY;
+        _touchStartX = e.touches[0].clientX;
+        _didScroll = false;
+        pressT = setTimeout(() => { showExpression('sleepy'); }, 700);
+    }, { passive: true });
+
+    bot.addEventListener('touchmove', (e) => {
+        const dy = Math.abs(e.touches[0].clientY - _touchStartY);
+        const dx = Math.abs(e.touches[0].clientX - _touchStartX);
+        // If finger moved more than 10px in any direction, treat as scroll
+        if (dy > 10 || dx > 10) {
+            _didScroll = true;
+            clearTimeout(pressT);
+        }
+    }, { passive: true });
+
+    bot.addEventListener('touchend', () => {
+        clearTimeout(pressT);
+        if (!_didScroll) {
+            setTimeout(() => { showExpression('happy'); }, 700);
+        }
+    }, { passive: true });
+
+    bot.addEventListener('click', (e) => {
+        // Block click if it was triggered by a scroll gesture on mobile
+        if (_didScroll) {
+            e.preventDefault();
+            e.stopPropagation();
+            _didScroll = false;
+            return false;
+        }
+
         e.preventDefault();
         e.stopPropagation();
         
@@ -204,7 +241,7 @@
         bot.style.transform = 'scale(1.1) translateY(-5px)';
         showExpression('excited');
         
-        setTimeout(()=>{ 
+        setTimeout(() => { 
             bot.style.transform = 'scale(1) translateY(0) rotate(0)';
             bot.style.animation = 'emo-minimal-bounce 3s ease-in-out infinite'; 
         }, 150);
@@ -222,9 +259,6 @@
         });
     }
 
-    let pressT = null;
-    bot.addEventListener('touchstart', ()=>{ pressT = setTimeout(()=>{ showExpression('sleepy'); }, 700); });
-    bot.addEventListener('touchend', ()=>{ clearTimeout(pressT); setTimeout(()=>{ showExpression('happy'); }, 700); });
 
     function emotionCycle(){
         const commonEmotions = ['happy', 'excited', 'wink', 'mischievous', 'laugh', 'love', 'surprised', 'curious', 'playful', 'thinking', 'confused', 'bored', 'shocked', 'sideEye'];

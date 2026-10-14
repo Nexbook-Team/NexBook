@@ -8,7 +8,7 @@
     const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
-    const USERS = '39,000+';
+    const USERS = '44,000+';
     const data = () => (typeof courseData !== 'undefined' ? courseData : (window.courseData || {}));
     const geoAvatar = (n) => (window.NB_PREMIUM && window.NB_PREMIUM.geoAvatar) ? window.NB_PREMIUM.geoAvatar(n) : '';
     const onReady = (fn) => (document.readyState === 'loading') ? document.addEventListener('DOMContentLoaded', fn, { once: true }) : fn();

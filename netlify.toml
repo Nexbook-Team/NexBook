@@ -60,3 +60,93 @@
   for = "/*.webp"
   [headers.values]
     Cache-Control = "public, max-age=2592000, stale-while-revalidate=86400"
+
+# ── Clean URL rewrites & redirects (no .html in URL bar) ───────────────────
+[[redirects]]
+  from = "/about-us.html"
+  to = "/about-us"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/about-us"
+  to = "/about-us.html"
+  status = 200
+
+[[redirects]]
+  from = "/nex-onboarding.html"
+  to = "/nex-onboarding"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/nex-onboarding"
+  to = "/nex-onboarding.html"
+  status = 200
+
+[[redirects]]
+  from = "/buy-books.html"
+  to = "/buy-books"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/buy-books"
+  to = "/buy-books.html"
+  status = 200
+
+[[redirects]]
+  from = "/aiexampatternanalyzer.html"
+  to = "/aiexampatternanalyzer"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/aiexampatternanalyzer"
+  to = "/aiexampatternanalyzer.html"
+  status = 200
+
+[[redirects]]
+  from = "/terms-and-conditions.html"
+  to = "/terms-and-conditions"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/terms-and-conditions"
+  to = "/terms-and-conditions.html"
+  status = 200
+
+[[redirects]]
+  from = "/privacy-policy.html"
+  to = "/privacy-policy"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy-policy"
+  to = "/privacy-policy.html"
+  status = 200
+
+[[redirects]]
+  from = "/claude.html"
+  to = "/claude"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/claude"
+  to = "/claude.html"
+  status = 200
+
+[[redirects]]
+  from = "/coat.html"
+  to = "/coat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/coat"
+  to = "/coat.html"
+  status = 200
+
