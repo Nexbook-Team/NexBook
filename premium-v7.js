@@ -80,7 +80,7 @@
         const ov = document.createElement('div'); ov.className = 'nb-synov';
         ov.innerHTML = `<div class="nb-syn-topbadge">
                 <img src="images/Emblem_of_India_with_transparent_background-2.avif" alt="State Emblem of India" />
-                <span>National Top 50 · DoT 5G Hackathon '26 · Govt. of India</span>
+                <span>National Top 50 · DoT 5G '26 · Govt. of India</span>
             </div>
             <span class="k"><i></i>AcademyX · Synapse AI</span>
             <h3>Synapse, your personal<br>AI <em>classroom.</em><span class="ul"></span></h3>

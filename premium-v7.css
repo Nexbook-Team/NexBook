@@ -550,7 +550,7 @@ html.nb-no-motion .nb-split__art img { animation: none; }
     .synapse-ai-promo .synapse-card-shell.nb-synimg { aspect-ratio: auto; }
     .synapse-card-shell.nb-synimg > .nb-synbg { position: relative; aspect-ratio: 1536 / 1024; object-position: 70% center; }
     .synapse-card-shell.nb-synimg > .nb-synov { position: relative; width: 100%; max-width: none; background: #fdfdfb; padding: 22px 22px 26px; }
-    .nb-synov .nb-syn-topbadge { position: static; margin-bottom: 14px; }
+    .nb-synov .nb-syn-topbadge { position: static; margin-bottom: 14px; white-space: normal; line-height: 1.35; font-size: 0.62rem; padding: 5px 11px; max-width: 100%; }
 }
 
 /* Recognition styles (Hero, Footer) */

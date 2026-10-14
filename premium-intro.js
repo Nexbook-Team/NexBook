@@ -339,10 +339,12 @@
 
     /* ---------- Tour teaser card (bottom) — tap to open the handbook ---------- */
     function teaser() {
+        if (window.innerWidth < 768 || matchMedia('(max-width: 767px)').matches) return;
         if ($('#nb-tour-teaser') || $('#nb-intro')) return;
         const t = el('div'); t.id = 'nb-tour-teaser';
         t.innerHTML = `
         <style>
+        @media (max-width: 767px) { #nb-tour-teaser { display: none !important; visibility: hidden !important; pointer-events: none !important; } }
         #nb-tour-teaser{position:fixed;inset:0;z-index:9990;display:flex;align-items:center;justify-content:center;font-family:Inter,system-ui,sans-serif;opacity:0;transition:opacity .5s cubic-bezier(.22,1,.36,1);pointer-events:none;}
         #nb-tour-teaser.is-in{opacity:1;pointer-events:auto;}
         #nb-tour-teaser .tzr-dim{position:absolute;inset:0;background:rgba(17,17,16,0.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);}
@@ -396,7 +398,7 @@
         const force = params.get('intro') === '1'; const skip = params.get('intro') === '0';
         if (force) { LS.set('nb-intro-done', ''); }
         personalise();
-        if (!LS.get('nb-intro-done') && !skip) { setTimeout(teaser, 1200); }
+        if (!LS.get('nb-intro-done') && !skip && window.innerWidth >= 768 && !matchMedia('(max-width: 767px)').matches) { setTimeout(teaser, 1200); }
         else { setTimeout(returnNote, 1800); }
         window.NB_INTRO = { open: () => { $('#nb-intro')?.remove(); $('#nb-tour-teaser')?.remove(); build(); }, tour: coach };
     });
