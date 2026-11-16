@@ -71,6 +71,7 @@
 
     /* ---------- 3. Live campus ticker (built from real catalogue data) ---------- */
     function ticker() {
+        return; // Disabled in favor of unified prestige marquee #marquee-section
         const hero = $('#top'); if (!hero || $('.nb-ticker')) return;
         const data = (typeof courseData !== 'undefined') ? courseData : (window.courseData || {}); const items = [];
         const kinds = ['PYQs &amp; notes', 'Past papers', 'Notes &amp; syllabus', 'Solved PYQs', 'Assignments', 'Practicals'];
