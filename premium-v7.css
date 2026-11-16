@@ -1834,3 +1834,126 @@ body:has(#profileDashboardModal.is-visible) .mobile-nav-container {
 #profileDashboardModal .nbd {
     padding-bottom: 90px !important;
 }
+
+/* ========================================================
+   PRESTIGE LAUREL MARQUEE STRIP (Hero Trust Banner)
+   ======================================================== */
+.nb-prestige-marquee-wrap {
+    position: relative;
+    width: 100%;
+    background: #ffffff;
+    border-top: 1px solid rgba(17, 17, 16, 0.08);
+    border-bottom: 1px solid rgba(17, 17, 16, 0.08);
+    overflow: hidden;
+    padding: 14px 0;
+    z-index: 20;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 50px, #000 calc(100% - 50px), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 50px, #000 calc(100% - 50px), transparent 100%);
+}
+.nb-prestige-marquee-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    animation: nbPrestigeScroll 32s linear infinite;
+    will-change: transform;
+}
+.nb-prestige-marquee-wrap:hover .nb-prestige-marquee-track {
+    animation-play-state: paused;
+}
+@keyframes nbPrestigeScroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .nb-prestige-marquee-track { animation: none; overflow-x: auto; }
+}
+.nb-prestige-marquee-group {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+.nb-badge-unit {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 24px;
+    flex-shrink: 0;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease;
+}
+.nb-badge-unit:hover {
+    transform: translateY(-1px);
+}
+.nb-laurel {
+    flex-shrink: 0;
+    width: 19px;
+    height: 38px;
+    display: block;
+}
+.nb-laurel.right {
+    transform: scaleX(-1);
+}
+.nb-badge-content {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+}
+.nb-badge-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.nb-badge-icon img {
+    height: 30px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+}
+.nb-badge-icon svg {
+    display: block;
+}
+.nb-badge-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+    white-space: nowrap;
+}
+.nb-badge-text h4,
+.nb-badge-text .nb-stat {
+    font-family: var(--font-display, 'Playfair Display', serif);
+    font-weight: 800;
+    font-size: 0.98rem;
+    line-height: 1.15;
+    color: #111110;
+    margin: 0;
+    letter-spacing: -0.01em;
+}
+.nb-badge-text span {
+    font-family: var(--font-ui, Inter, system-ui);
+    font-weight: 600;
+    font-size: 0.72rem;
+    line-height: 1.25;
+    color: rgba(17, 17, 16, 0.62);
+    letter-spacing: 0.01em;
+}
+.nb-badge-divider {
+    height: 34px;
+    width: 1px;
+    background: rgba(17, 17, 16, 0.12);
+    margin: 0 4px;
+    flex-shrink: 0;
+}
+@media (max-width: 640px) {
+    .nb-prestige-marquee-wrap { padding: 11px 0; }
+    .nb-badge-unit { padding: 0 14px; gap: 8px; }
+    .nb-badge-content { gap: 8px; }
+    .nb-laurel { width: 15px; height: 30px; }
+    .nb-badge-icon img { height: 24px; }
+    .nb-badge-icon svg { transform: scale(0.9); }
+    .nb-badge-text h4, .nb-badge-text .nb-stat { font-size: 0.88rem; }
+    .nb-badge-text span { font-size: 0.65rem; }
+    .nb-badge-divider { height: 24px; }
+}
