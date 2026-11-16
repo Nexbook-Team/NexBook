@@ -11,7 +11,7 @@ if (startIndex !== -1 && endIndex !== -1) {
   const replacement = `<!-- NEW: Synapse AI Promo Card -->
     <div class="relative w-full mx-auto p-4 sm:p-6 lg:p-8" style="background-color: transparent;">
         <!-- Card Container with onClick Redirect and Wider Desktop Layout -->
-        <div onclick="window.open('https://ai.nexbook.tech', '_blank')" class="relative w-full max-w-[420px] md:max-w-[860px] mx-auto rounded-[2.5rem] md:rounded-[3rem] p-8 md:p-12 apple-dark-glass cursor-pointer group transition-transform duration-700 ease-out md:hover:scale-[1.01]">
+        <div onclick="window.open('https://nexbookai.com', '_blank')" class="relative w-full max-w-[420px] md:max-w-[860px] mx-auto rounded-[2.5rem] md:rounded-[3rem] p-8 md:p-12 apple-dark-glass cursor-pointer group transition-transform duration-700 ease-out md:hover:scale-[1.01]">
             <style>
                 /* Apple Pro Typography settings */
                 .apple-dark-glass {

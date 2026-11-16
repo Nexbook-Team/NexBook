@@ -1,6 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script>
+      (function() {
+        try {
+          var loc = window.location;
+          var cleanPath = loc.pathname.replace(/\.html$/, '');
+          if (cleanPath === '/index') cleanPath = '/';
+          var targetHash = loc.hash;
+          if (targetHash || loc.pathname.endsWith('.html')) {
+            history.replaceState(null, '', cleanPath + loc.search);
+          }
+          document.addEventListener('click', function(e) {
+            var a = e.target.closest('a');
+            if (!a) return;
+            var href = a.getAttribute('href');
+            if (!href) return;
+            if (href === '#' || href === '#_') { e.preventDefault(); return; }
+            if (href.startsWith('#')) {
+              e.preventDefault();
+              var targetId = href.replace(/^#/, '');
+              if (targetId === 'top') { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+              else { var el = document.getElementById(targetId) || document.querySelector(href); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+              if (window.location.hash) history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
+          }, { passive: false });
+          window.addEventListener('hashchange', function() { try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch(e) {} });
+        } catch(e) {}
+      })();
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NEXBOOK - Official Verification Portal</title>
@@ -365,7 +393,7 @@
                 </div>
                 
                 <div class="text-center md:text-right space-y-2 sm:space-y-3 text-xs sm:text-sm text-slate-500 font-medium">
-                    <p><span class="font-bold text-slate-800">Website:</span> <a href="#" class="hover:text-blue-600 transition-colors">www.nexbook.tech</a></p>
+                    <p><span class="font-bold text-slate-800">Website:</span> <a href="#" class="hover:text-blue-600 transition-colors">www.nexbookai.com</a></p>
                     <p><span class="font-bold text-slate-800">Email:</span> <a href="mailto:contact@nexbook.tech" class="hover:text-blue-600 transition-colors">contact@nexbook.tech</a></p>
                     <p><span class="font-bold text-slate-800">Startup India Recognized</span> .</p>
                     <p><span class="font-bold text-slate-800">Registered as MSME</span> .</p>
@@ -647,7 +675,7 @@
       <button type="button" id="dockSearchToggle" class="mobile-nav-item flex-1 flex flex-col items-center justify-center py-2 px-1 text-slate-500 min-h-[52px] touch-manipulation mobile-nav-no-highlight" data-item="search" aria-label="Search" aria-expanded="false">
         <div class="relative icon-wrapper"><svg class="w-7 h-7 z-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" /></svg></div>
       </button>
-      <a href="https://ai.nexbook.tech" target="_blank" rel="noopener noreferrer" class="mobile-nav-item flex-1 flex flex-col items-center justify-center py-2 px-1 text-slate-500 min-h-[52px] touch-manipulation mobile-nav-no-highlight" data-item="think" aria-label="Thinkly AI">
+      <a href="https://nexbookai.com" target="_blank" rel="noopener noreferrer" class="mobile-nav-item flex-1 flex flex-col items-center justify-center py-2 px-1 text-slate-500 min-h-[52px] touch-manipulation mobile-nav-no-highlight" data-item="think" aria-label="Thinkly AI">
         <div class="relative icon-wrapper"><svg class="w-7 h-7 z-10" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.898 20.562L16.25 21.75l-.648-1.188a2.25 2.25 0 01-1.47-1.47l-1.188-.648 1.188-.648a2.25 2.25 0 011.47-1.47l.648-1.188.648 1.188a2.25 2.25 0 011.47 1.47l1.188.648-1.188.648a2.25 2.25 0 01-1.47 1.47z" /></svg></div>
       </a>
       <a href="#" id="mobileProfileBtn" class="mobile-nav-item flex-1 flex flex-col items-center justify-center py-2 px-1 text-slate-500 min-h-[52px] touch-manipulation mobile-nav-no-highlight" data-item="profile" aria-label="Profile">

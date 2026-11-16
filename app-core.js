@@ -1213,7 +1213,7 @@ function renderLegalAboutModal() {
     content.innerHTML = `
         <div class="p-8 text-center">
             <h2 class="text-3xl font-bold logo-font mb-4">NEXBOOK</h2>
-            <p class="text-gray-500 mb-8">Copyright © 2026, NEXBOOK.tech</p>
+            <p class="text-gray-500 mb-8">Copyright © 2026, nexbookai.com</p>
             <div class="border-t pt-6">
                 <button id="legalInfoLink" class="font-semibold text-black hover:underline">Legal Information</button>
             </div>
@@ -5752,9 +5752,9 @@ document.addEventListener('DOMContentLoaded', () => {
             // --- NEW: Add History State for Back Button Support ---
             // यह ब्राउज़र को बताता है कि हम एक नए "पेज" पर हैं, बिना रिलोड किए
             if (!window.thinklyHistoryPushed) {
-                window.history.pushState({ thinklyExpanded: true }, '', '#thinkly-expanded');
+                window.history.pushState({ thinklyExpanded: true }, '', window.location.pathname + window.location.search);
                 window.thinklyHistoryPushed = true;
-                console.log('📱 History state pushed: #thinkly-expanded');
+                console.log('📱 History state pushed');
             }
 
             // Show pills in expanded view if no chat history

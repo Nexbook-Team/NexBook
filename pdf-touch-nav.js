@@ -77,8 +77,8 @@
             frame.src = url;
             overlay.style.display = "block";
 
-            // Push history state so back button closes the overlay
-            history.pushState({ type: 'pdf', scrollY }, '', '#pdf');
+            // Push history state so back button closes the overlay without hash in URL
+            history.pushState({ type: 'pdf', scrollY }, '', window.location.pathname + window.location.search);
         }
     }
 

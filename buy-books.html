@@ -1,9 +1,57 @@
 <!doctype html>
 <html lang="en"> <!-- Dark mode class removed -->
 <head>
+  <script>
+    (function() {
+      try {
+        var loc = window.location;
+        var cleanPath = loc.pathname.replace(/\.html$/, '');
+        if (cleanPath === '/index') cleanPath = '/';
+        var targetHash = loc.hash;
+        if (targetHash || loc.pathname.endsWith('.html')) {
+          history.replaceState(null, '', cleanPath + loc.search);
+        }
+        var scrollTargetId = (targetHash && targetHash.length > 1 && targetHash !== '#_') 
+          ? targetHash.replace(/^#/, '') 
+          : sessionStorage.getItem('nb_scroll_to');
+        if (scrollTargetId) {
+          sessionStorage.removeItem('nb_scroll_to');
+          var doScroll = function() {
+            try {
+              var el = document.getElementById(scrollTargetId) || document.querySelector('#' + scrollTargetId);
+              if (el) setTimeout(function() { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
+            } catch(e) {}
+          };
+          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', doScroll, { once: true });
+          else doScroll();
+        }
+        document.addEventListener('click', function(e) {
+          var a = e.target.closest('a');
+          if (!a) return;
+          var href = a.getAttribute('href');
+          if (!href) return;
+          if (href === '#' || href === '#_') { e.preventDefault(); return; }
+          if (href.startsWith('#')) {
+            e.preventDefault();
+            var targetId = href.replace(/^#/, '');
+            if (targetId === 'top') {
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+              var el = document.getElementById(targetId) || document.querySelector(href);
+              if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            if (window.location.hash) history.replaceState(null, '', window.location.pathname + window.location.search);
+          }
+        }, { passive: false });
+        window.addEventListener('hashchange', function() {
+          try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch(e) {}
+        });
+      } catch(e) {}
+    })();
+  </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <link rel="canonical" href="https://nexbook.tech/buy-books" />
+  <link rel="canonical" href="https://nexbookai.com/buy-books" />
   <title>Buy Books — NEXBOOK | College Books &amp; Study Material</title>
   
   <!-- Tailwind CSS --><link rel="stylesheet" href="tailwind-build.css">
@@ -1823,7 +1871,7 @@
           </svg>
         </div>
       </button>
-      <a href="https://ai.nexbook.tech" target="_blank" rel="noopener noreferrer" class="mobile-nav-item flex-1 flex flex-col items-center justify-center py-2 px-1 text-slate-500 min-h-[52px] touch-manipulation mobile-nav-no-highlight" data-item="think" aria-label="Thinkly AI">
+      <a href="https://nexbookai.com" target="_blank" rel="noopener noreferrer" class="mobile-nav-item flex-1 flex flex-col items-center justify-center py-2 px-1 text-slate-500 min-h-[52px] touch-manipulation mobile-nav-no-highlight" data-item="think" aria-label="Thinkly AI">
         <div class="relative icon-wrapper">
           <svg class="w-7 h-7 z-10" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.898 20.562L16.25 21.75l-.648-1.188a2.25 2.25 0 01-1.47-1.47l-1.188-.648 1.188-.648a2.25 2.25 0 011.47-1.47l.648-1.188.648 1.188a2.25 2.25 0 011.47 1.47l1.188.648-1.188.648a2.25 2.25 0 01-1.47 1.47z" />

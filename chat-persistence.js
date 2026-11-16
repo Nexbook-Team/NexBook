@@ -486,14 +486,14 @@ window.shareTextFromChat = function (index) {
     const textContent = tempDiv.textContent || tempDiv.innerText || '';
 
     // Simple share - Just text and link
-    const shareText = `${textContent}\n\n🌐 NEXBOOK.tech`;
+    const shareText = `${textContent}\n\n🌐 nexbookai.com`;
 
     if (navigator.share) {
         // Use Web Share API if available
         navigator.share({
             title: '🎓STUDENTS – THIS IS FOR YOU 🔥',
             text: shareText,
-            url: 'https://NEXBOOK.tech'
+            url: 'https://nexbookai.com'
         }).then(() => {
             if (typeof showToast === 'function') {
                 showToast('✅ Shared successfully!');

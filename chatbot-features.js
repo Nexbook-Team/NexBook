@@ -1067,8 +1067,8 @@ Keep the answer clean, short, and structured.`;
             tempDiv.innerHTML = msg.text;
             const textContent = tempDiv.textContent || tempDiv.innerText;
 
-            // Prepare share data with NEXBOOK.tech link
-            const shareText = textContent + '\n\nNEXBOOK.tech';
+            // Prepare share data with nexbookai.com link
+            const shareText = textContent + '\n\nnexbookai.com';
             const shareData = {
                 title: 'NEXBOOKAI Chat',
                 text: shareText

@@ -333,7 +333,7 @@
 
                 // E. History State (Skip for nested to keep back button logic simple)
                 if (!isNested) {
-                    history.pushState({ modal: modalId }, '', window.location.pathname + '#view');
+                    history.pushState({ modal: modalId }, '', window.location.pathname + window.location.search);
                 }
             },
 
@@ -5265,9 +5265,9 @@
                     // --- NEW: Add History State for Back Button Support ---
                     // यह ब्राउज़र को बताता है कि हम एक नए "पेज" पर हैं, बिना रिलोड किए
                     if (!window.thinklyHistoryPushed) {
-                        window.history.pushState({ thinklyExpanded: true }, '', '#thinkly-expanded');
+                        window.history.pushState({ thinklyExpanded: true }, '', window.location.pathname + window.location.search);
                         window.thinklyHistoryPushed = true;
-                        console.log('📱 History state pushed: #thinkly-expanded');
+                        console.log('📱 History state pushed');
                     }
                     
                     // Show pills in expanded view if no chat history

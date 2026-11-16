@@ -1,9 +1,9 @@
-# robots.txt for NEXBOOK (https://nexbook.tech)
+# robots.txt for NEXBOOK (https://nexbookai.com)
 User-agent: *
 Allow: /
 
 # Host
-Host: https://nexbook.tech
+Host: https://nexbookai.com
 
 # Sitemap
-Sitemap: https://nexbook.tech/sitemap.xml
+Sitemap: https://nexbookai.com/sitemap.xml

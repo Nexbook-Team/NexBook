@@ -149,7 +149,7 @@ document.addEventListener('DOMContentLoaded', function () {
         pgComingSoonBtn.addEventListener('click', (e) => {
             e.preventDefault();
             e.stopPropagation();
-            window.location.href = 'https://nexstay.nexbook.tech';
+            window.location.href = 'https://pg.nexbookai.com';
         });
     }
 

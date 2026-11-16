@@ -657,7 +657,7 @@ document.addEventListener('DOMContentLoaded', () => {
             console.log('📤 Share clicked:', { fileName, type, degree, subject });
 
             // 1. Create a "Deep Link" to your website with parameters
-            const baseUrl = 'https://NEXBOOK.tech';
+            const baseUrl = 'https://nexbookai.com';
             const shareUrl = `${baseUrl}/?section=${encodeURIComponent(type)}&degree=${encodeURIComponent(degree || '')}&subject=${encodeURIComponent(subject || '')}`;
 
             // 2. Create the Powerful Share Message with Full Details
@@ -677,7 +677,7 @@ Padhai ki tension khatam! 🥳 Sab kuch ek hi jagah:
 🎁 A Gift for every Students.
 
 🔗 Tap to Access Everything:
-👉 NEXBOOK.tech
+👉 nexbookai.com
 
 🔗 View & Download here: ${shareUrl}`;
 

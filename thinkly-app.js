@@ -921,8 +921,8 @@ Now, directly reply to the user's latest message based on the rules above.`;
             tempDiv.innerHTML = msg.text;
             const textContent = tempDiv.textContent || tempDiv.innerText;
             
-            // Prepare share data with nexbook.tech link
-            const shareText = textContent + '\n\nnexbook.tech';
+            // Prepare share data with nexbookai.com link
+            const shareText = textContent + '\n\nnexbookai.com';
             const shareData = {
                 title: 'Nexbook AI Chat',
                 text: shareText

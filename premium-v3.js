@@ -248,7 +248,7 @@
         x.font = '600 40px Inter, system-ui'; x.fillStyle = 'rgba(17,17,16,0.65)'; x.fillText(`${title} · ${books} books donated`, 80, 570);
         x.fillStyle = '#f5c542'; x.fillRect(80, 620, 240, 14);
         x.fillStyle = '#111110'; x.font = '500 34px Inter, system-ui'; x.fillText('Give a book. Change a semester.', 80, 720);
-        x.font = '700 34px Inter, system-ui'; x.fillText('nexbook.tech', 80, 960); x.font = '500 28px Inter, system-ui'; x.fillStyle = 'rgba(17,17,16,0.6)'; x.fillText(`${USERS} active students`, 80, 1005);
+        x.font = '700 34px Inter, system-ui'; x.fillText('nexbookai.com', 80, 960); x.font = '500 28px Inter, system-ui'; x.fillStyle = 'rgba(17,17,16,0.6)'; x.fillText(`${USERS} active students`, 80, 1005);
         return new Promise((res) => c.toBlob(res, 'image/png'));
     }
     function shareCards() {
@@ -259,7 +259,7 @@
             $$('.nb-share', modal).forEach((b) => b.remove());
             const btn = el('button', 'nb-share', '<svg viewBox="0 0 24 24"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 15V3M8 7l4-4 4 4"/></svg>Share my rank'); btn.type = 'button';
             btn.onclick = async () => { btn.textContent = 'Making card…'; const blob = await makeCard({ name, title: badgeName, books, rank }); const file = new File([blob], `nexbook-rank-${rank}.png`, { type: 'image/png' });
-                if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: 'My NEXBOOK rank', text: `I'm #${rank} on the NEXBOOK leaderboard — ${books} books donated. nexbook.tech` }); } catch {} }
+                if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: 'My NEXBOOK rank', text: `I'm #${rank} on the NEXBOOK leaderboard — ${books} books donated. nexbookai.com` }); } catch {} }
                 else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
                 btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Card ready'; };
             badge.insertAdjacentElement('afterend', btn); return r;

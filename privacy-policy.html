@@ -1,6 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script>
+      (function() {
+        try {
+          var loc = window.location;
+          var cleanPath = loc.pathname.replace(/\.html$/, '');
+          if (cleanPath === '/index') cleanPath = '/';
+          if (loc.hash || loc.pathname.endsWith('.html')) {
+            history.replaceState(null, '', cleanPath + loc.search);
+          }
+          document.addEventListener('click', function(e) {
+            var a = e.target.closest('a');
+            if (!a) return;
+            var href = a.getAttribute('href');
+            if (href === '#' || href === '#_') { e.preventDefault(); }
+          }, { passive: false });
+        } catch(e) {}
+      })();
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy Policy - Nexbook</title>
@@ -71,7 +89,7 @@
 
             <div class="border-t border-gray-200 pt-8">
                 <p class="content-text">
-                    Nexbook ("we," "our," or "us") is dedicated to safeguarding the privacy and digital sovereignty of its user base. This Privacy Policy delineates the protocols governing the acquisition, retention, utilization, and disclosure of personal and technical data when engaging with our digital ecosystem, accessible via <strong>nexbook.tech</strong>, including but not limited to NexBook, Thinkly AI, NEX Social, NEXSTAY, and associated student marketplace utilities.
+                    Nexbook ("we," "our," or "us") is dedicated to safeguarding the privacy and digital sovereignty of its user base. This Privacy Policy delineates the protocols governing the acquisition, retention, utilization, and disclosure of personal and technical data when engaging with our digital ecosystem, accessible via <strong>nexbookai.com</strong>, including but not limited to NexBook, Thinkly AI, NEX Social, NEXSTAY, and associated student marketplace utilities.
                 </p>
                 <div class="border-l-4 border-gray-400 pl-6 my-4">
                     <p class="font-semibold text-gray-900">By accessing or utilizing the Platform, you explicitly consent to the data practices described in this Policy.</p>

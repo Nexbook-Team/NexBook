@@ -147,8 +147,8 @@
             thinklyHero.classList.add('skip-home');
             expandedView.classList.add('visible');
             
-            // 📱 FIX 2: Push precise history state safely.
-            history.pushState({ thinklyExpanded: true }, '', '#thinkly-ai');
+            // 📱 FIX 2: Push precise history state safely without hash in URL bar
+            history.pushState({ thinklyExpanded: true }, '', window.location.pathname + window.location.search);
             
             requestAnimationFrame(() => {
                 document.documentElement.style.overflow = "hidden";

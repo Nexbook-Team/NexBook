@@ -39,7 +39,7 @@ Student Productivity Platform
 
 ## 🚀 Live Demo
 
-[Visit NexBook Live](https://nexbook.tech)
+[Visit NexBook Live](https://nexbookai.com)
 
 ---
 
@@ -113,6 +113,8 @@ This project is licensed under the MIT License.
 **Saurav Thakur**
 - GitHub: [sauravthakurq](https://github.com/sauravthakurq)
 - LinkedIn: [sauravthakurq](https://www.linkedin.com/in/sauravthakurq/)
+- Work / Inquiries: [hello@sauravthakur.in](mailto:hello@sauravthakur.in)
+- Recognition: Google for Startups Immersion '26 | DoT 5G Hackathon National Top 50 | Official Judge @ CODE-E-MANIPAL 2.0 (Manipal Univ. Jaipur)
 
 ---
 

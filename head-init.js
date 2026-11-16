@@ -1,37 +1,126 @@
-// === Clean URL Bar: Instantly remove .html and bare # ===
+// === Clean URL Bar: No .html and NO # in address bar across entire site ===
 (function normalizeUrlBar() {
     try {
         const loc = window.location;
         let path = loc.pathname;
-        let changed = false;
-
         if (path.endsWith('.html')) {
             path = path.replace(/\.html$/, '');
             if (path === '/index') path = '/';
-            changed = true;
         }
 
-        let hash = loc.hash;
-        if (hash === '#' || hash === '#_') {
-            hash = '';
-            changed = true;
+        const initialHash = loc.hash;
+        // Instantly clean the address bar of any .html or #hash before first paint
+        if (loc.pathname.endsWith('.html') || initialHash) {
+            window.history.replaceState(null, '', path + loc.search);
         }
 
-        if (changed) {
-            const cleanUrl = path + loc.search + hash;
-            window.history.replaceState(null, '', cleanUrl);
+        // If landing with a target hash (e.g. #recognition or #browse-courses), scroll smoothly
+        if (initialHash && initialHash.length > 1 && initialHash !== '#_') {
+            const scrollToInitial = () => {
+                try {
+                    const targetId = initialHash.replace(/^#/, '');
+                    const targetEl = document.getElementById(targetId) || document.querySelector(initialHash);
+                    if (targetEl) {
+                        setTimeout(() => {
+                            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }, 80);
+                    }
+                } catch (e) {}
+            };
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', scrollToInitial, { once: true });
+            } else {
+                scrollToInitial();
+            }
         }
 
-        // Prevent empty hash # from appending on link clicks
+        // Check if coming from a cross-page link that saved a scroll target
+        const pendingScroll = sessionStorage.getItem('nb_scroll_to');
+        if (pendingScroll) {
+            sessionStorage.removeItem('nb_scroll_to');
+            const handlePendingScroll = () => {
+                try {
+                    const el = document.getElementById(pendingScroll) || document.querySelector('#' + pendingScroll);
+                    if (el) {
+                        setTimeout(() => {
+                            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }, 100);
+                    }
+                } catch (e) {}
+            };
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', handlePendingScroll, { once: true });
+            } else {
+                handlePendingScroll();
+            }
+        }
+
+        // Global link interceptor: Prevent # from EVER showing in URL bar
         document.addEventListener('click', (e) => {
             const a = e.target.closest('a');
-            if (a) {
-                const href = a.getAttribute('href');
-                if (href === '#' || href === '#_') {
-                    e.preventDefault();
+            if (!a) return;
+            const href = a.getAttribute('href');
+            if (!href) return;
+
+            // Empty or placeholder hashes
+            if (href === '#' || href === '#_') {
+                e.preventDefault();
+                return;
+            }
+
+            // In-page hash link (e.g. #browse-courses, #academy-x, #study-material, #top)
+            if (href.startsWith('#')) {
+                e.preventDefault();
+                const targetId = href.replace(/^#/, '');
+                if (targetId === 'top') {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                    const el = document.getElementById(targetId) || document.querySelector(href);
+                    if (el) {
+                        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
                 }
+                if (window.location.hash) {
+                    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+                }
+                return;
+            }
+
+            // Cross-page link with hash (e.g. /about-us#recognition, /#study-material)
+            if (href.includes('#')) {
+                const parts = href.split('#');
+                const targetPath = parts[0].replace(/\.html$/, '') || '/';
+                const targetHash = parts[1];
+                const currentPath = window.location.pathname.replace(/\.html$/, '') || '/';
+
+                // If pointing to current page
+                if (targetPath === '' || targetPath === currentPath || (targetPath === '/' && currentPath === '/')) {
+                    e.preventDefault();
+                    if (targetHash) {
+                        const el = document.getElementById(targetHash) || document.querySelector('#' + targetHash);
+                        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                    if (window.location.hash) {
+                        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+                    }
+                    return;
+                }
+
+                // If navigating to another page with a hash: save scroll target & navigate clean
+                e.preventDefault();
+                if (targetHash) {
+                    sessionStorage.setItem('nb_scroll_to', targetHash);
+                }
+                window.location.href = targetPath;
             }
         }, { passive: false });
+
+        // Extra safeguard: catch any accidental hash changes
+        window.addEventListener('hashchange', () => {
+            try {
+                window.history.replaceState(null, '', window.location.pathname + window.location.search);
+            } catch (e) {}
+        });
     } catch (e) {}
 })();
 

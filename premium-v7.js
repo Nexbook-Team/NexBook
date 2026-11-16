@@ -179,7 +179,7 @@
         setActive(initTab);
         let lastTab = initTab;
 
-        const ROUTES = { home: '/', buy: '/buy-books', think: 'https://ai.nexbook.tech', profile: null };
+        const ROUTES = { home: '/', buy: '/buy-books', think: 'https://nexbookai.com', profile: null };
         items.forEach((it) => {
             if (it.dataset.item === 'search') return;
             it.addEventListener('click', (e) => {
