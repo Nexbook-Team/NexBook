@@ -126,6 +126,8 @@
     <link rel="prefetch" href="claude.html" as="document">
     <link rel="prefetch" href="images/Claude%20Academy/1f0c01a6ca740b8ff8f7115f3c6a27fd073e9fe6fb13e5e62e25674ccf4678d1.avif" as="image">
     <link rel="prefetch" href="images/Claude%20Academy/0dca448548420a9b473b0a3a6f4fed630d5ac920d6b3825a7df990f815225998.avif" as="image">
+    <!-- PWA Install Popup Image: Preload so it displays with 0ms delay -->
+    <link rel="preload" href="images/install.avif" as="image" type="image/avif">
     <!-- Compiled Tailwind CSS (replaces CDN, eliminates render-blocking JS) -->
     <link rel="stylesheet" href="tailwind-build.css">
     <!-- NEXBOOK design system -->
@@ -176,7 +178,7 @@
 
 
     <!-- ========================================
-         PWA INSTALL POPUP (Shows after 5 seconds)
+         PWA INSTALL POPUP (Shows after 7 seconds once image is loaded)
          ======================================== -->
     <div id="pwa-install-popup">
         <div class="nbp__card">
@@ -196,7 +198,7 @@
                 <span class="nbp__hand">free forever · under 2 MB<svg viewBox="0 0 54 20"><path d="M3 10h44M40 4l8 6-8 6"/></svg></span>
             </div>
             <div class="nbp__right">
-                <img class="nbp__illus" src="images/install.avif" alt="Install NEXBOOK App" aria-hidden="true" loading="lazy" decoding="async" width="1392" height="1130">
+                <img class="nbp__illus" src="images/install.avif" alt="Install NEXBOOK App" aria-hidden="true" loading="eager" fetchpriority="high" decoding="async" width="1392" height="1130">
                 <div class="nbp__phone" aria-hidden="true">
                     <div class="nbp__screen">
                         <div class="s-nav"><img src="images/website%20hero%20logo.avif" alt="NEXBOOK" style="height:14px;width:auto;"><i></i></div>

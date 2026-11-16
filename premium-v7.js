@@ -99,7 +99,7 @@
     const start = () => { run(); setTimeout(run, 900); };
     (document.readyState === 'loading') ? document.addEventListener('DOMContentLoaded', start, { once: true }) : start();
 })();
-/* Premium install popup: auto-show once, close handlers */
+/* Premium install popup: auto-show once after 7s and ONLY after image is loaded */
 (function () {
     const KEY = 'nbp-install-dismissed';
     const run = () => {
@@ -112,7 +112,28 @@
         let installed = false, dismissed = 0;
         try { installed = localStorage.getItem('NEXBOOK-pwa-installed') === 'true' || localStorage.getItem('pwa-installed') === 'true'; dismissed = parseInt(localStorage.getItem(KEY) || '0', 10); } catch {}
         const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-        if (!installed && !standalone && Date.now() - dismissed > 86400000 * 3) setTimeout(show, 7000);
+        
+        if (!installed && !standalone && Date.now() - dismissed > 86400000 * 3) {
+            const whenReady = () => {
+                const img = pop.querySelector('.nbp__illus');
+                if (!img || (img.complete && img.naturalWidth > 0)) {
+                    show();
+                } else {
+                    let called = false;
+                    const trigger = () => {
+                        if (!called) {
+                            called = true;
+                            show();
+                        }
+                    };
+                    img.addEventListener('load', trigger, { once: true });
+                    img.addEventListener('error', trigger, { once: true });
+                    // Safety fallback: if network is slow/offline, show after 5s max wait
+                    setTimeout(trigger, 5000);
+                }
+            };
+            setTimeout(whenReady, 7000);
+        }
     };
     (document.readyState === 'loading') ? document.addEventListener('DOMContentLoaded', run, { once: true }) : run();
 })();
