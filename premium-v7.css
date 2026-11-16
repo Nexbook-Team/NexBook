@@ -2552,13 +2552,15 @@ body:has(#profileDashboardModal.is-visible) .mobile-nav-container {
 .nb-cf-bottom-banner {
     position: relative;
     width: 100%;
-    min-height: 290px;
+    min-height: 380px;
+    height: 48vh;
+    max-height: 540px;
     overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
     z-index: 2;
-    margin-top: 10px;
+    margin-top: 0;
 }
 
 .nb-cf-banner-bg {
@@ -2567,6 +2569,7 @@ body:has(#profileDashboardModal.is-visible) .mobile-nav-container {
     pointer-events: none;
 }
 
+.nb-cf-banner-bg picture,
 .nb-cf-banner-img {
     width: 100%;
     height: 100%;
@@ -2578,7 +2581,8 @@ body:has(#profileDashboardModal.is-visible) .mobile-nav-container {
 .nb-cf-banner-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, #08090b 0%, rgba(8,9,11,0.25) 25%, rgba(8,9,11,0.08) 50%, rgba(8,9,11,0.5) 80%, #08090b 100%);
+    background: linear-gradient(180deg, #08090b 0%, rgba(8,9,11,0.3) 18%, rgba(8,9,11,0) 45%, rgba(8,9,11,0.2) 75%, #08090b 100%);
+    pointer-events: none;
 }
 
 .nb-cf-banner-center {
@@ -2587,11 +2591,12 @@ body:has(#profileDashboardModal.is-visible) .mobile-nav-container {
     display: flex;
     align-items: center;
     justify-content: center;
+    margin-top: 40px;
 }
 
 .nb-cf-appicon-logo {
-    width: 135px;
-    height: 135px;
+    width: 140px;
+    height: 140px;
     border-radius: 30px;
     object-fit: cover;
     box-shadow: 0 16px 45px rgba(0,0,0,0.65), 0 0 55px rgba(235, 140, 45, 0.45);
@@ -2606,12 +2611,12 @@ body:has(#profileDashboardModal.is-visible) .mobile-nav-container {
 
 .nb-cf-appicon-glow-ring {
     position: absolute;
-    width: 170px;
-    height: 170px;
+    width: 180px;
+    height: 180px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(235,140,45,0.4) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(235,140,45,0.45) 0%, transparent 70%);
     pointer-events: none;
-    filter: blur(20px);
+    filter: blur(22px);
 }
 
 /* 6. Copyright Section */
@@ -2687,12 +2692,16 @@ body:has(#profileDashboardModal.is-visible) .mobile-nav-container {
         grid-column: span 2;
     }
     .nb-cf-bottom-banner {
-        min-height: 200px;
+        min-height: 260px;
+        height: 38vh;
+    }
+    .nb-cf-banner-center {
+        margin-top: 20px;
     }
     .nb-cf-appicon-logo {
-        width: 105px;
-        height: 105px;
-        border-radius: 22px;
+        width: 110px;
+        height: 110px;
+        border-radius: 24px;
     }
     .nb-cf-copyright-wrap {
         flex-direction: column;
