@@ -1931,9 +1931,20 @@ body:has(#profileDashboardModal.is-visible) .mobile-nav-container {
 
 .nb-laurel {
     flex-shrink: 0;
-    width: 18px;
-    height: 36px;
+    width: 22px;
+    height: 40px;
     display: block;
+}
+
+/* Keep marquee laurels in the badge flow; the community-card laurels use
+   absolute positioning and otherwise override this shared class. */
+.nb-prestige-marquee-group .nb-laurel {
+    position: static;
+    inset: auto;
+    width: 22px;
+    height: 40px;
+    pointer-events: none;
+    z-index: auto;
 }
 
 .nb-laurel.right {
@@ -2005,7 +2016,7 @@ body:has(#profileDashboardModal.is-visible) .mobile-nav-container {
     .nb-prestige-marquee-wrap { padding: 12px 0; }
     .nb-badge-unit { padding: 0 14px; gap: 8px; }
     .nb-badge-content { gap: 8px; }
-    .nb-laurel { width: 14px; height: 28px; }
+    .nb-laurel, .nb-prestige-marquee-group .nb-laurel { width: 14px; height: 28px; }
     .nb-badge-icon img { height: 22px; }
     .nb-badge-icon svg { transform: scale(0.9); }
     .nb-badge-text h4, .nb-badge-text .nb-stat { font-size: 0.84rem !important; }
