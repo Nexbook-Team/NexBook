@@ -2044,6 +2044,18 @@ body:has(#profileDashboardModal.is-visible) .mobile-nav-container {
     flex-shrink: 0;
 }
 
+/* Keep the marquee focused on recognition; study-library counters stay in
+   the page content instead of competing with the achievement badges. */
+.nb-prestige-marquee-group .nb-badge-unit[href="#study-material"],
+.nb-prestige-marquee-group .nb-badge-unit[href="#study-material"] + .nb-badge-divider {
+    display: none;
+}
+
+/* The active-user mark uses the same gold treatment as the laurels. */
+.nb-prestige-marquee-group .nb-badge-unit[href="/about-us"] .nb-badge-icon svg {
+    stroke: #cca038;
+}
+
 @media (max-width: 640px) {
     .nb-prestige-marquee-wrap { padding: 12px 0; }
     .nb-badge-unit { grid-template-columns: 14px auto 14px; padding: 0 14px; column-gap: 8px; }
