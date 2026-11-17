@@ -386,7 +386,16 @@
             <button class="x" type="button" aria-label="Dismiss tour"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         </div>`;
         document.body.appendChild(t);
-        requestAnimationFrame(() => requestAnimationFrame(() => t.classList.add('is-in')));
+        // Reveal the teaser only after its illustration is ready, so the card
+        // and image enter together instead of showing an empty image slot.
+        const teaserImage = $('.art img', t);
+        const reveal = () => requestAnimationFrame(() => requestAnimationFrame(() => t.classList.add('is-in')));
+        if (teaserImage && !teaserImage.complete) {
+            teaserImage.addEventListener('load', reveal, { once: true });
+            teaserImage.addEventListener('error', reveal, { once: true });
+        } else {
+            reveal();
+        }
         const dismiss = (open) => { t.classList.add('is-out'); setTimeout(() => { t.remove(); document.documentElement.style.overflow = ''; document.body.style.overflow = ''; document.body.style.overflowY = ''; document.body.classList.remove('modal-open'); }, 550); if (open) { setTimeout(build, 300); } else { LS.set('nb-intro-done', '1'); } };
         $('.tzr', t).addEventListener('click', () => dismiss(true));
         $('.x', t).addEventListener('click', (e) => { e.stopPropagation(); dismiss(false); });

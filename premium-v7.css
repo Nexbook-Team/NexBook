@@ -2244,7 +2244,13 @@ body:has(#profileDashboardModal.is-visible) .mobile-nav-container {
 }
 
 .nb-cf-card:hover .nb-cf-card-img {
-    transform: scale(1.04);
+    transform: none;
+}
+
+.nb-cf-manipal-logo {
+    width: 30px;
+    height: 20px;
+    object-fit: contain;
 }
 
 .nb-cf-card-fade {
@@ -2742,6 +2748,11 @@ body:has(#profileDashboardModal.is-visible) .mobile-nav-container {
         gap: 20px;
         margin-top: 95px;
     }
+    .nb-cf-card-image-wrap { height: 150px; }
+    .nb-cf-card-body { padding: 16px 18px 18px; }
+    .nb-cf-card-title { font-size: 1.12rem; margin-bottom: 7px; }
+    .nb-cf-card-desc { font-size: 0.78rem; line-height: 1.4; margin-bottom: 14px; }
+    .nb-cf-card-footer { padding-top: 12px; }
     .nb-cf-strip-wrap {
         flex-direction: column;
         gap: 20px;
