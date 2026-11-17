@@ -1894,8 +1894,9 @@ body:has(#profileDashboardModal.is-visible) .mobile-nav-container {
     will-change: transform;
 }
 
+/* The recognition ticker keeps moving while hovered, like a true marquee. */
 .nb-prestige-marquee-wrap:hover .nb-prestige-marquee-track {
-    animation-play-state: paused;
+    animation-play-state: running;
 }
 
 @keyframes nbPrestigeScroll {
@@ -1931,8 +1932,8 @@ body:has(#profileDashboardModal.is-visible) .mobile-nav-container {
 
 .nb-laurel {
     flex-shrink: 0;
-    width: 22px;
-    height: 40px;
+    width: 18px;
+    height: 36px;
     display: block;
 }
 
@@ -1941,8 +1942,8 @@ body:has(#profileDashboardModal.is-visible) .mobile-nav-container {
 .nb-prestige-marquee-group .nb-laurel {
     position: static;
     inset: auto;
-    width: 22px;
-    height: 40px;
+    width: 18px;
+    height: 36px;
     pointer-events: none;
     z-index: auto;
 }
