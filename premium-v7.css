@@ -583,7 +583,7 @@ html.nb-no-motion .nb-split__art img { animation: none; }
 /* Recognition styles (Hero, Footer) */
 .nb-hero-award {
     display: inline-flex; align-items: center; gap: 9px;
-    padding: 7px 18px; border-radius: 999px; margin-bottom: 22px;
+    padding: 8px 18px; border-radius: 999px; margin-bottom: 22px;
     font: 600 0.84rem/1 var(--font-ui, Inter, system-ui);
     color: #111110 !important; background: rgba(255,255,255,0.95) !important;
     border: 1px solid rgba(17,17,16,0.12) !important;
@@ -591,6 +591,19 @@ html.nb-no-motion .nb-split__art img { animation: none; }
     backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
     text-decoration: none !important; transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
     cursor: pointer;
+}
+.nb-hero-award .g-brand,
+.nb-hero-award .g-sub {
+    line-height: 1.05;
+    text-align: left;
+}
+.nb-hero-award .g-brand { font-weight: 700; }
+.nb-student-chip {
+    display: block;
+    width: min(100%, 520px);
+    height: auto;
+    margin: 0 auto 12px;
+    border-radius: 999px;
 }
 .nb-hero-award:hover {
     transform: translateY(-1px);
