@@ -1915,10 +1915,12 @@ body:has(#profileDashboardModal.is-visible) .mobile-nav-container {
 }
 
 .nb-badge-unit {
-    display: inline-flex;
+    display: inline-grid;
+    grid-template-columns: 18px auto 18px;
     align-items: center;
-    gap: 12px;
-    padding: 0 22px;
+    justify-items: center;
+    column-gap: 12px;
+    padding: 0 18px;
     flex-shrink: 0;
     text-decoration: none;
     color: inherit;
@@ -1971,6 +1973,7 @@ body:has(#profileDashboardModal.is-visible) .mobile-nav-container {
     display: inline-flex;
     align-items: center;
     gap: 12px;
+    min-width: 0;
 }
 
 .nb-badge-icon {
@@ -2030,7 +2033,7 @@ body:has(#profileDashboardModal.is-visible) .mobile-nav-container {
 
 @media (max-width: 640px) {
     .nb-prestige-marquee-wrap { padding: 12px 0; }
-    .nb-badge-unit { padding: 0 14px; gap: 8px; }
+    .nb-badge-unit { grid-template-columns: 14px auto 14px; padding: 0 14px; column-gap: 8px; }
     .nb-badge-content { gap: 8px; }
     .nb-laurel, .nb-prestige-marquee-group .nb-laurel { width: 14px; height: 28px; }
     .nb-badge-icon img { height: 22px; }
