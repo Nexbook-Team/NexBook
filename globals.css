@@ -5,6 +5,7 @@
 /* ================= Apple-Style Scrolling ================= */
         html {
             min-height: 100%;
+            overflow-x: hidden;
             scroll-behavior: auto;
             scrollbar-gutter: stable;
             -webkit-overflow-scrolling: touch;
