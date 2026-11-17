@@ -605,6 +605,14 @@ html.nb-no-motion .nb-split__art img { animation: none; }
     margin: 0 auto 12px;
     border-radius: 999px;
 }
+.nb-hero-chip-image {
+    display: block;
+    width: min(100%, 540px);
+    height: auto;
+    margin: 0 auto 22px;
+    border-radius: 999px;
+    object-fit: contain;
+}
 .nb-hero-award:hover {
     transform: translateY(-1px);
     box-shadow: 0 8px 22px -6px rgba(0,0,0,0.14) !important;
