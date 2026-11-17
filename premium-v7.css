@@ -2277,6 +2277,14 @@ body:has(#profileDashboardModal.is-visible) .mobile-nav-container {
     flex-shrink: 0;
 }
 
+.nb-badge-icon .nb-manipal-logo {
+    display: block;
+    width: 52px;
+    height: 30px;
+    object-fit: contain;
+    object-position: center;
+}
+
 .nb-cf-card-title {
     font-family: var(--font-display, 'Playfair Display', Georgia, serif);
     font-size: 1.34rem;
@@ -2376,6 +2384,12 @@ body:has(#profileDashboardModal.is-visible) .mobile-nav-container {
     display: flex;
     align-items: center;
     gap: 12px;
+}
+.nb-cf-strip-manipal-logo {
+    display: block;
+    width: 58px;
+    height: 32px;
+    object-fit: contain;
 }
 
 .nb-cf-strip-icon-svg {
