@@ -177,6 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Open Menu Function
     function openMenu() {
+        mobileMenu.classList.remove('hidden');
         mobileMenu.classList.remove('translate-x-full');
         mobileMenu.classList.add('translate-x-0');
         menuOverlay.classList.remove('hidden');
@@ -188,6 +189,11 @@ document.addEventListener('DOMContentLoaded', () => {
     function closeMenu() {
         mobileMenu.classList.add('translate-x-full');
         mobileMenu.classList.remove('translate-x-0');
+        setTimeout(() => {
+            if (mobileMenu.classList.contains('translate-x-full')) {
+                mobileMenu.classList.add('hidden');
+            }
+        }, 300);
         menuOverlay.classList.add('hidden');
         body.classList.remove('overflow-hidden');
         if (hamburgerBtn) hamburgerBtn.classList.remove('active');

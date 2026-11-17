@@ -1,6 +1,30 @@
-/* ============================================= */
+/* ============================= */
 /* styles.css - Extracted inline styles          */
-/* ============================================= */
+/* ============================= */
+
+/* ======================== */
+/* Mobile Drawer Fix        */
+/* ======================== */
+#mobileMenu {
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+}
+
+#mobileMenu.hidden {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+@media (min-width: 768px) {
+    #mobileMenu, #menu-overlay {
+        display: none !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+    }
+}
 
 /* ======================== */
 /* PWA Install Popup        */

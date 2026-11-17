@@ -144,17 +144,32 @@
 #mobileMenu #menu-nav li:nth-child(10) { animation-delay: 0.4s; }
 #mobileMenu #menu-nav li:nth-child(11) { animation-delay: 0.44s; }
 #mobileMenu #menu-nav li:nth-child(12) { animation-delay: 0.48s; }
+#mobileMenu {
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+}
+@media (min-width: 768px) {
+    #mobileMenu, #menu-overlay {
+        display: none !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+    }
+}
 #mobileMenu.translate-x-full {
     transform: translateX(100%) !important;
     translate: 100% 0 !important;
     visibility: hidden !important;
     pointer-events: none !important;
+    display: none !important;
 }
 #mobileMenu.translate-x-0 {
     transform: translateX(0) !important;
     translate: 0 0 !important;
     visibility: visible !important;
     pointer-events: auto !important;
+    display: block !important;
 }
 #mobileMenu.translate-x-full #menu-nav li { animation: none; opacity: 1; transform: none; }
 
@@ -1312,6 +1327,8 @@ html.nb-no-motion .nb-fb__map .route { animation: none; }
     border: 0 !important; border-radius: 0 !important; box-shadow: none !important; padding: 20px !important;
     display: none; align-items: center; justify-content: center; z-index: 2147483000 !important;
     opacity: 0; transition: opacity 0.35s ease !important;
+    /* Keep the install card interactive without blocking page scrolling. */
+    pointer-events: none !important;
 }
 #pwa-install-popup.nbp-on { display: flex !important; opacity: 1; }
 .nbp__card {
@@ -1319,6 +1336,7 @@ html.nb-no-motion .nb-fb__map .route { animation: none; }
     background: #fdfbf6; border: 1px solid rgba(17,17,16,0.1); border-radius: 28px;
     box-shadow: 0 50px 100px -40px rgba(0,0,0,0.5);
     display: grid; grid-template-columns: 1.05fr 1fr; align-items: center;
+    pointer-events: auto;
     animation: nbModalRise 0.6s cubic-bezier(0.22,1,0.36,1) both;
 }
 .nbp__card::after { content: ""; position: absolute; top: -1px; right: 40px; width: 15px; height: 38px; background: #dc2626; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%); }

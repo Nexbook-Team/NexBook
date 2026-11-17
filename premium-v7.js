@@ -104,7 +104,14 @@
     const KEY = 'nbp-install-dismissed';
     const run = () => {
         const pop = document.getElementById('pwa-install-popup'); if (!pop) return;
-        const show = () => { pop.style.display = 'flex'; requestAnimationFrame(() => pop.classList.add('nbp-on')); };
+        const show = () => {
+            pop.style.display = 'flex';
+            // The backdrop must never become a page-wide scroll blocker.
+            pop.style.pointerEvents = 'none';
+            const card = pop.querySelector('.nbp__card');
+            if (card) card.style.pointerEvents = 'auto';
+            requestAnimationFrame(() => pop.classList.add('nbp-on'));
+        };
         const hide = () => { pop.classList.remove('nbp-on'); setTimeout(() => { pop.style.display = 'none'; }, 350); try { localStorage.setItem(KEY, String(Date.now())); } catch {} };
         window.nbpShowInstall = show;
         document.getElementById('pwa-close-btn')?.addEventListener('click', hide);
