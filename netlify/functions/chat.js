@@ -13,8 +13,11 @@ exports.handler = async (event) => {
 
   try {
     const { message, messages, model } = JSON.parse(event.body || "{}") || {};
-    const defaultModel = "llama-3.1-8b-instant";
-    const requestedModel = model || defaultModel;
+    const defaultModel = "qwen/qwen3.8-27b";
+    let requestedModel = model || defaultModel;
+    if (requestedModel === "llama-3.1-8b-instant") {
+      requestedModel = defaultModel;
+    }
 
     let reply = null;
 

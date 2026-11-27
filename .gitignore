@@ -6,3 +6,6 @@ build/
 *.log
 index.html.backup
 .vercel
+
+# Local Netlify folder
+.netlify

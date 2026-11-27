@@ -1,7 +1,7 @@
 // === Block 11 ===
         // --- GLOBAL VARIABLES FOR CHATBOT FEATURES ---
         let isVoiceActive = false;
-        window.THINKLY_DEFAULT_TEXT_MODEL = window.THINKLY_DEFAULT_TEXT_MODEL || 'llama-3.1-8b-instant';
+        window.THINKLY_DEFAULT_TEXT_MODEL = window.THINKLY_DEFAULT_TEXT_MODEL || 'qwen/qwen3.8-27b';
         window.THINKLY_VISION_MODEL = window.THINKLY_VISION_MODEL || 'meta-llama/llama-4-scout-17b-16e-instruct';
 
         const THINKLY_DEFAULT_TTS_LANG = 'hi-IN';
