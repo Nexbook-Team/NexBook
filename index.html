@@ -62,20 +62,20 @@
     <meta property="og:title" content="NEXBOOK — Official Website | Study More. Spend Less." />
     <meta property="og:description" content="Books, notes, PYQs, courses and AI — everything a student needs, all in one place." />
     <meta property="og:url" content="https://nexbookai.com/" />
-    <meta property="og:image" content="https://nexbookai.com/images/preiview1.avif" />
-    <meta property="og:image:secure_url" content="https://nexbookai.com/images/preiview1.avif" />
+    <meta property="og:image" content="https://nexbookai.com/og-image.png" />
+    <meta property="og:image:secure_url" content="https://nexbookai.com/og-image.png" />
     <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1712" />
-    <meta property="og:image:height" content="900" />
+    <meta property="og:image:width" content="1733" />
+    <meta property="og:image:height" content="907" />
     <meta property="og:image:alt" content="NEXBOOK — Official Website" />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="NEXBOOK — Official Website | Study More. Spend Less." />
     <meta name="twitter:description" content="Your campus. Your resources. Your future. Books, notes, PYQs and AI." />
-    <meta name="twitter:image" content="https://nexbookai.com/images/preiview1.avif" />
+    <meta name="twitter:image" content="https://nexbookai.com/og-image.png" />
 
-    <title>NEXBOOK — Official Website | Student Marketplace, Notes &amp; Campus AI</title>
+    <title>NEXBOOK — Student Marketplace, Notes, PYQs &amp; Campus AI</title>
 
     <!-- Structured Data (JSON-LD) for Google Knowledge Graph & Brand Authority -->
     <script type="application/ld+json">
@@ -89,18 +89,30 @@
           "name": "NEXBOOK",
           "alternateName": ["NexBook", "nexbook", "NEXBOOK AI", "Nexbook AI", "nexbookai", "nexbookai.com", "Nexbook India"],
           "description": "AI-powered student ecosystem with 44,000+ active users, uniting Thinkly AI, Synapse AI, NexStay accommodation discovery, and academic resources.",
-          "inLanguage": "en-US"
+          "inLanguage": "en-US",
+          "publisher": {
+            "@id": "https://nexbookai.com/#organization"
+          }
         },
         {
           "@type": "Organization",
           "@id": "https://nexbookai.com/#organization",
           "name": "NEXBOOK",
+          "alternateName": ["NexBook", "nexbook", "NEXBOOK AI"],
           "legalName": "NEXBOOK Technologies",
           "url": "https://nexbookai.com/",
+          "email": "hello@sauravthakur.in",
           "logo": {
             "@type": "ImageObject",
-            "url": "https://nexbookai.com/images/website%20hero%20logo.avif"
+            "url": "https://nexbookai.com/app-icon.png"
           },
+          "sameAs": [
+            "https://github.com/Nexbook-Team",
+            "https://github.com/sauravthakurq/NexBook",
+            "https://linkedin.com/in/sauravthakurq",
+            "https://x.com/SauravThakurx",
+            "https://www.youtube.com/@SauravThakurx"
+          ],
           "founder": {
             "@type": "Person",
             "name": "Saurav Thakur",
@@ -120,6 +132,24 @@
             "NexStay Accommodation",
             "Student Marketplace",
             "Academic Notes & PYQs"
+          ]
+        },
+        {
+          "@type": "WebApplication",
+          "@id": "https://nexbookai.com/#webapp",
+          "name": "NEXBOOK",
+          "url": "https://nexbookai.com/",
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "Web",
+          "description": "Unified student platform for college books, previous year question papers (PYQs), curated notes, Thinkly AI study tools, QuizAI, MindSnap flashcards, MindMap, and NexStay PGs.",
+          "creator": {
+            "@id": "https://nexbookai.com/#organization"
+          },
+          "hasPart": [
+            { "@type": "WebApplication", "name": "NexStay PG & Hostel Discovery", "url": "https://pg.nexbookai.com/" },
+            { "@type": "WebApplication", "name": "QuizAI by NEXBOOK", "url": "https://quiz.nexbookai.com/" },
+            { "@type": "WebApplication", "name": "MindSnap Flashcards by NEXBOOK", "url": "https://mindsnap.nexbookai.com/" },
+            { "@type": "WebApplication", "name": "MindMap (NEX Flow) by NEXBOOK", "url": "https://mindmap.nexbookai.com/" }
           ]
         }
       ]
@@ -512,7 +542,7 @@
 
                     <!-- Help and Support -->
                     <li>
-                        <a href="mailto:contact@nexbook.tech"
+                        <a href="mailto:hello@sauravthakur.in"
                             class="flex items-center space-x-3 px-4 py-3 rounded-lg text-base font-medium text-gray-800 hover:bg-gray-100 hover:text-black transition-colors duration-200 button-animation">
                             <i data-lucide="help-circle" class="h-5 w-5"></i>
                             <span>Help and Support</span>
@@ -2191,7 +2221,8 @@
                     </a>
 
                     <!-- PG -->
-                    <button id="pgComingSoonBtn"
+                    <a href="https://pg.nexbookai.com" target="_blank" rel="noopener noreferrer"
+                        id="pgComingSoonBtn"
                         class="flex flex-col items-center justify-center bg-white border border-gray-200 rounded-[28px] py-8 active:scale-95 hover:-translate-y-1.5 hover:shadow-[0_12px_40px_rgba(0,0,0,0.08)] transition-all duration-300 cursor-pointer shadow-[0_4px_20px_rgba(0,0,0,0.03)] group touch-pan-y">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -2200,7 +2231,7 @@
                             <polyline points="9 22 9 12 15 12 15 22" />
                         </svg>
                         <span class="text-sm font-bold text-gray-800 tracking-wide uppercase">PG Room</span>
-                    </button>
+                    </a>
                 </div>
             </div>
         </section>
@@ -2749,7 +2780,7 @@
                                     <circle cx="50" cy="50" r="8" fill="white" />
                                 </svg>
                             </div>
-                            <h1 class="text-[22px] text-white font-medium tracking-tight">Synapse AI</h1>
+                            <div class="text-[22px] text-white font-medium tracking-tight" role="heading" aria-level="3">Synapse AI</div>
                         </div>
 
                         <!-- Main Heading (Silver Gradient) -->
@@ -4612,9 +4643,9 @@
                         <div class="text-sm text-gray-500 text-center md:text-left">&copy; 2026 NeX Social. Built for
                             the future of campus life.</div>
                         <div class="flex gap-6">
-                            <a href="#" class="text-gray-500 hover:text-white transition-colors">Instagram</a>
-                            <a href="#" class="text-gray-500 hover:text-white transition-colors">Twitter</a>
-                            <a href="#" class="text-gray-500 hover:text-white transition-colors">Contact</a>
+                            <a href="https://github.com/Nexbook-Team" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-white transition-colors">GitHub</a>
+                            <a href="https://x.com/SauravThakurx" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-white transition-colors">Twitter</a>
+                            <a href="mailto:hello@sauravthakur.in" class="text-gray-500 hover:text-white transition-colors">Contact</a>
                         </div>
                     </div>
                 </footer>
@@ -4854,35 +4885,34 @@
                     <p class="nb-cf-brand-desc">The campus platform built by students, for students &mdash; books, study material and AI, in one place.</p>
                     <div class="nb-cf-socials">
                         <!-- GitHub -->
-                        <a href="https://github.com/sauravthakurq/NexBook" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                        <a href="https://github.com/Nexbook-Team" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                             <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
                                 <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
                             </svg>
                         </a>
                         <!-- LinkedIn -->
-                        <a href="https://linkedin.com/in/sauravthakur" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <a href="https://linkedin.com/in/sauravthakurq" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                             <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
                                 <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.62 1.62 0 1 0 0-3.24 1.62 1.62 0 0 0 0 3.24m1.39 9.74v-8.37H5.07v8.37h2.78z"/>
                             </svg>
                         </a>
                         <!-- YouTube -->
-                        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                        <a href="https://www.youtube.com/@SauravThakurx" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
                             <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
                                 <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
                             </svg>
                         </a>
                         <!-- X (Twitter) -->
-                        <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
+                        <a href="https://x.com/SauravThakurx" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
                             <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
                                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
                             </svg>
                         </a>
-                        <!-- Instagram -->
-                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                        <!-- Email -->
+                        <a href="mailto:hello@sauravthakur.in" aria-label="Email NEXBOOK">
                             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-                                <rect x="2" y="2" width="20" height="20" rx="5" />
-                                <circle cx="12" cy="12" r="4" />
-                                <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none" />
+                                <rect x="2" y="4" width="20" height="16" rx="2" />
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                             </svg>
                         </a>
                     </div>
@@ -4892,10 +4922,12 @@
                 <div class="nb-cf-col">
                     <h4 class="nb-cf-col-title">Product</h4>
                     <ul class="nb-cf-col-list">
-                        <li><a href="#browse-courses">Marketplace</a></li>
-                        <li><a href="#sellBookBtnHero" class="sell-book-footer">Sell a Book</a></li>
-                        <li><a href="#study-material">Study Library</a></li>
-                        <li><a href="https://nexbookai.com">Thinkly AI</a></li>
+                        <li><a href="/buy-books">Marketplace</a></li>
+                        <li><a href="https://pg.nexbookai.com" target="_blank" rel="noopener noreferrer">NexStay PG</a></li>
+                        <li><a href="https://quiz.nexbookai.com" target="_blank" rel="noopener noreferrer">QuizAI</a></li>
+                        <li><a href="https://mindsnap.nexbookai.com" target="_blank" rel="noopener noreferrer">MindSnap</a></li>
+                        <li><a href="https://mindmap.nexbookai.com" target="_blank" rel="noopener noreferrer">MindMap</a></li>
+                        <li><a href="/claude">Claude Academy</a></li>
                     </ul>
                 </div>
 
@@ -4905,7 +4937,7 @@
                     <ul class="nb-cf-col-list">
                         <li><a href="/about-us">About</a></li>
                         <li><a href="/nex-onboarding">Join NEX</a></li>
-                        <li><a href="mailto:contact@nexbook.tech">Contact</a></li>
+                        <li><a href="mailto:hello@sauravthakur.in">Contact</a></li>
                         <li><a href="/about-us#careers">Careers</a></li>
                     </ul>
                 </div>

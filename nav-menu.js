@@ -143,15 +143,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // PG Button - Redirect to exstays
-    const pgComingSoonBtn = document.getElementById('pgComingSoonBtn');
-    if (pgComingSoonBtn) {
-        pgComingSoonBtn.addEventListener('click', (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            window.location.href = 'https://pg.nexbookai.com';
-        });
-    }
+    // PG Button is now an <a href="https://pg.nexbookai.com" target="_blank"> tag for native new-tab & SEO crawlability
 
     console.log('✅ Free Resources Card Connected! Direct modal opening (NO SCROLL) enabled.');
 });
